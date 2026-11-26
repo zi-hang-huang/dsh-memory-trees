@@ -64,7 +64,7 @@ test("propose returns a proposal and writes nothing", async () => {
   assert.ok(res.reason.includes("apply=true"), "reason tells the model how to confirm");
 });
 
-test("apply writes the node and bumps the revision; flags a restart", async () => {
+test("apply writes the node and bumps the revision; no restart needed", async () => {
   const store = makeStore();
   const tool = makeTool(store);
 
@@ -77,7 +77,9 @@ test("apply writes the node and bumps the revision; flags a restart", async () =
   assert.equal(res.ok, true);
   assert.equal(res.action, "applied");
   assert.equal(res.revision, 1);
-  assert.equal(res.needsRestart, true, "self changes need a restart to take effect");
+  // Not a restart: `publishSelf` re-reads the store and re-renders on every step, so
+  // this session's next step already carries the new node (verified live).
+  assert.equal(res.needsRestart, false, "self changes are live within the same session");
   assert.equal(store.writes.length, 1);
 
   const written = store.nodes;

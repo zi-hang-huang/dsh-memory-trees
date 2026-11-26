@@ -72,7 +72,7 @@ dsh plugin --profile <你的 profile> add D:\path\to\dsh-memory
 | `memory_fetch` | 分页取回被折叠的大块原文（折叠时留下 `seq` 指针；可带 `sessionId` 跨会话取） |
 | `memory_organize` | 把"其实是同一件事"的工作组合并（两段式：先 `dryRun` 出方案，用户确认后再 `apply`） |
 | `memory_split` | 反向操作：把被过度合并的工作组拆成子组 |
-| `memory_propose_self` | **向用户提议**修改「自我认知」（每轮注入的人格/长期硬约束）。两段式：先不提 `apply` 出提案（不写盘），用户明确同意后再带 `apply:true` 写入；同标题则原地更新，不新增。写入后需重启会话才生效 |
+| `memory_propose_self` | **向用户提议**修改「自我认知」（每轮注入的人格/长期硬约束）。两段式：先不提 `apply` 出提案（不写盘），用户明确同意后再带 `apply:true` 写入；同标题则原地更新，不新增。写入**当场生效**（下一步的注入块即含新条目），无需重启 |
 
 ## 配置
 

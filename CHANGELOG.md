@@ -16,10 +16,10 @@
   - 长度守卫沿用 `tree.js` 的 `MAX_TITLE(120)` / `MAX_BODY(600)`；kind 非法回落 `preference`。
 - **`lib/index.js`**：在 `selfEnabled === true` 时注册该工具；注册失败**fail-soft**（写 `~/.dsh/storages/memory-self-tool-register-error.txt` 并从日志告警），绝不拖垮 `memory_stats`/`memory_save`/召回等其它工具。
 - **验证（不是「看起来对」）**：
-  - 新增 `test/self-tool.test.js` 8 条：提案零写盘 / 应用写盘并 bump revision+标记需重启 / 同标题更新不增数 / 满 24 拒绝且零写盘 / kind 回落 / 超长正文拒绝 / 陈旧 revision 被拒。
+  - 新增 `test/self-tool.test.js` 8 条：提案零写盘 / 应用写盘并 bump revision（`needsRestart:false`，当场生效）/ 同标题更新不增数 / 满 24 拒绝且零写盘 / kind 回落 / 超长正文拒绝 / 陈旧 revision 被拒。
   - **用 asar 里的真实 `@deepseek-ai/dsh-tools` 跑 `defineTool` 编译通过**（`parameterSchemaSpecToJsonSchema` 输出 `required:["title","body"]`，`defineTool` 返回工具对象），并加了反例证明 `required:false` 会抛 `parameters.x.required must be true when present`——说明这个「静默不激活」的坑确实存在且本工具没踩。上一次因 `required:false` 导致「1 entry did not activate」的教训在此固化。
   - 全量 **464 项 / 463 通过 / 0 失败 / 1 跳过**（新增 8 条）。
-- **已知行为**：写入后**本会话不生效**，需重启（self 发布路径读盘、不实时刷；与设置页编辑一致）。
+- **已知行为（v14.1 更正）**：写入后**当场生效，无需重启**——`publishSelf` 每个 `agent/pre-step` 都调 `readSelfOverride()` 重读同一个 store 文件并重渲染，文本变了就 `replace` 掉 surface 上的 `memory:self` 消息。v14 初版把 `needsRestart` 硬编码为 `true` 并在 reason 里写「下一会话生效」，是**错的**；已实机验证：会话中途写入的节点出现在下一轮的注入块里。同步修正了 README、本条测试断言与返回值。
 
 ### Added — v13：侧栏「上下文组成」与 LTM 页支持展开看全文
 

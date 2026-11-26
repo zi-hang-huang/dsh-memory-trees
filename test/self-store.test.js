@@ -214,3 +214,54 @@ test("publishSelf: no store → falls back to the surface copy (unchanged behavi
   assert.equal(seen.length, 1);
   assert.match(seen[0].content[0].text, /SURFACE/);
 });
+
+// ---------------------------------------------------------------------------
+// v14.1 regression: a mid-session write is live on the NEXT step, not after a
+// restart. This drives the real chain end-to-end — the tool writes a real file,
+// then publishSelf's production reader (readSelfOverride) picks it up and the
+// rendered text on the surface changes. If someone reintroduces a cache, a
+// snapshot-at-boot, or a "needsRestart" gate that actually skips re-reading,
+// this test fails.
+// ---------------------------------------------------------------------------
+
+test("v14.1: a write made mid-session reaches the surface on the next publish (no restart)", async () => {
+  const file = tmpFile();
+  // Start from defaults, published to the surface.
+  const before = defaultSelfNodes();
+  const agent = fakeAgent(before);
+  agent.session.surface.nodes = [1, 2];
+  // deriveEventMessage returns the event as-is, so the fake event must BE a full
+  // message: textOfMessage reads `.content`, and the up-to-date check compares that
+  // text. A source-only stub makes the compare always fail and masks the real logic.
+  agent.session.eventAt = (seq) =>
+    seq === 2
+      ? { type: "system/message" }
+      : {
+          source: { kind: "memory:self", zone: "self", rev: 1, nodes: before },
+          content: [{ type: "text", text: renderSelf(before) }],
+        };
+  const seen = [];
+  agent.session.append = (type, message, opts) => seen.push({ message, opts });
+
+  // Step N: nothing to replace yet (text already matches the surface copy).
+  publishSelf(agent, { selfPublished: 0, selfReplaced: 0 }, null, {
+    loadOverride: () => readSelfOverride(file),
+  });
+  assert.equal(seen.length, 0, "identical text must not be republished");
+
+  // Mid-session write through the REAL store (not a stub).
+  writeSelfOverride(
+    [...before, payload("安装前询问", "安装任何软件之前先询问用户")],
+    undefined,
+    file,
+  );
+
+  // Step N+1: publishSelf re-reads the store and replaces the surface message.
+  publishSelf(agent, { selfPublished: 0, selfReplaced: 0 }, null, {
+    loadOverride: () => readSelfOverride(file),
+  });
+  assert.equal(seen.length, 1, "the new node must reach the surface within the same session");
+  assert.match(seen[0].message.content[0].text, /安装前询问/);
+  // And it replaces in place rather than appending a second copy.
+  assert.equal(seen[0].opts?.surfaceOp?.op ?? seen[0].opts?.surfaceOp, "replace");
+});
