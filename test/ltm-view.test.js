@@ -89,6 +89,60 @@ test("buildLtmView: groups members and reports pivot summary", () => {
   assert.equal(x.members.length, 2);
 });
 
+// --- v13: full body carried to the page + /record lazy fetch ---------------
+
+test("buildLtmView: members carry id + FULL body (not sliced to the 80-char summary)", () => {
+  const longBody = "长".repeat(1300);
+  const store = tempStore([rec("a", { work: "work:x", title: "一条很长的记录", body: longBody })]);
+  const v = buildLtmView(store);
+  const m = v.works.find((w) => w.name === "work:x").members[0];
+  assert.equal(m.id, "a");
+  assert.equal(m.body, longBody, "full body is shipped, not the 80-char preview");
+});
+
+test("buildLtmView: pivotBody is the unsliced work-summary body", () => {
+  const body = "节".repeat(240);
+  const store = tempStore([
+    rec("a", { work: "work:x", title: "m1" }),
+    rec("p", { work: "work:x", kind: "work-summary", title: "x", body }),
+  ]);
+  const w = buildLtmView(store).works.find((x) => x.name === "work:x");
+  assert.equal(w.pivotSummary.length, 80, "preview still capped");
+  assert.equal(w.pivotBody, body, "full pivot body available for expansion");
+});
+
+test("readRecord: returns the full body by id; null for id of a work-summary or missing", async () => {
+  const { readRecord } = await import("../lib/ltm-view.js");
+  const body = "正文".repeat(500);
+  const store = tempStore([rec("a", { title: "t", body, work: "w" })]);
+  const got = readRecord("a", store);
+  assert.equal(got.ok, true);
+  assert.equal(got.body, body);
+  assert.equal(readRecord("nope", store), null);
+  assert.equal(readRecord("", store), null);
+});
+
+test("server: GET /record?id= returns full body; 404 for unknown", async () => {
+  const body = "记".repeat(900);
+  const store = tempStore([rec("a", { title: "t", body, work: "w" })]);
+  const handle = startLtmViewServer({ port: 0, store });
+  let port = handle.port;
+  for (let i = 0; i < 50 && !port; i++) {
+    await new Promise((r) => setTimeout(r, 20));
+    port = handle.port;
+  }
+  try {
+    const ok = await fetch(`http://127.0.0.1:${port}/record?id=a`);
+    assert.equal(ok.status, 200);
+    assert.equal((await ok.json()).body, body);
+
+    const miss = await fetch(`http://127.0.0.1:${port}/record?id=ghost`);
+    assert.equal(miss.status, 404);
+  } finally {
+    handle.close();
+  }
+});
+
 test("server: GET /recall?q= returns JSON preview; GET / serves HTML", async () => {  const store = tempStore([rec("a", { title: "专利预审答复", body: "预审答复的核心打法与实操要点", work: "work:专利" })]);
   const handle = startLtmViewServer({ port: 0, store });
   assert.ok(handle, "server should start");

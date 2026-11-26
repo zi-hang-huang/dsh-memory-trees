@@ -138,3 +138,39 @@ test("buildContextDetail: uses tokensOf when provided", () => {
   const detail = buildContextDetail([1], derive, () => 42);
   assert.equal(detail.totalTokens, 42);
 });
+
+// --- v13: expand-in-place carries full text ---------------------------------
+
+test("rowOf: carries the full text (v13) alongside the short preview", () => {
+  const long = "甲".repeat(3045);
+  const row = rowOf(5, { role: "user", source: { kind: "memory" }, content: [{ type: "text", text: long }] });
+  assert.equal(row.preview.length, 160, "preview stays the compact one-liner");
+  assert.equal(row.text.length, 3045, "text carries the whole body for expansion");
+  assert.equal(row.truncated, false);
+});
+
+test("rowOf: caps a pathological body at TEXT_MAX and flags truncated", () => {
+  const huge = "乙".repeat(25000);
+  const row = rowOf(6, { role: "user", source: { kind: "user" }, content: [{ type: "text", text: huge }] });
+  assert.equal(row.text.length, 20000);
+  assert.equal(row.truncated, true);
+  assert.equal(row.chars, 25000, "chars still reports the true size");
+});
+
+test("buildContextDetail: over the snapshot budget, later rows degrade to preview-only", () => {
+  // 40 rows × 20000 chars = 800k > 600k budget → roughly 30 fit, rest degrade.
+  const one = "丙".repeat(20000);
+  const seqs = Array.from({ length: 40 }, (_, i) => i);
+  const derive = () => ({ role: "user", source: { kind: "user" }, content: [{ type: "text", text: one }] });
+  const detail = buildContextDetail(seqs, derive);
+  const rows = detail.buckets.flatMap((b) => b.rows);
+  const withText = rows.filter((r) => r.text && r.text.length > 0).length;
+  const degraded = rows.filter((r) => r.text === "" && r.truncated === true).length;
+  assert.equal(withText, 30, "total carried text stays within ~600k");
+  assert.equal(degraded, 10);
+  // Every degraded row keeps its preview and true char count (nothing silently lost).
+  for (const r of rows.filter((x) => x.text === "")) {
+    assert.ok(r.preview.length > 0 || r.chars === 0);
+    assert.equal(r.chars, 20000);
+  }
+});

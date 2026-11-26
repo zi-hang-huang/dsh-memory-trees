@@ -4,6 +4,18 @@
 
 ## [Unreleased]
 
+### Added — v13：侧栏「上下文组成」与 LTM 页支持展开看全文
+
+> **一句话**：之前两处都看不全——LTM 页**根本没把正文发出来**（只发 `title.slice(0,80)` + 80 字摘要），侧栏则被 `preview.slice(0,160)` + CSS 单行省略裁掉。现在两处都能点击就地展开完整原文（限高内部滚动、保留换行缩进）。
+
+- **LTM 页数据层（`lib/ltm-view.js`）**：`buildLtmView` 的 `members[]` 补发 `id` + **完整 `body`**（上限 `BODY_MAX=40000` 字符，防单条巨型记录撑爆响应；真实库最长仅 1306 字），`title` 上限由 80 提到 400；`works[]` 新增 `pivotBody`（未截断的 work 摘要）。实测 571 条成员全部带 body，`/data.json` 约 218 KB。
+- **新增 `GET /record?id=`**：按 id 取单条完整正文（只读、跳过 archived/superseded），供极端超 `BODY_MAX` 的记录懒加载全文，`BODY_MAX` 永不真正藏字。新增导出 `readRecord(id, store)`。
+- **LTM 页前端**：成员行、work 摘要行可点击，在原位下方展开全文块（`.bodybox`：`pre-wrap` 保留换行、`max-height:340px` 内滚）；折叠态标题单行省略（`.mline .tt`），展开态换行显示完整标题；标签「全文/收起」「展开全文/收起」。
+- **侧栏上下文（`lib/context-detail.js`）**：`rowOf` 新增 `text`（完整正文，上限 `TEXT_MAX=20000`）与 `truncated`；`preview` 仍是 160 字单行。`buildContextDetail` 加**总预算** `SNAPSHOT_CHAR_BUDGET=600000`：逐行累计，超预算的后续行退化为「仅 preview」（`text` 置空、`truncated=true`），防止每步重建的快照无限膨胀（实测 82 行 ≈ 145k 字，预算处 30 行 × 20000 字触发降级）。
+- **侧栏前端（`lib/client.js`）**：`renderRow` 改为可点击展开（`openRows` 状态），展开态 `pre-wrap` + 限高内滚，出现「全文/收起」；超出预算的行显示「已截断——完整内容可在 LTM 页看」。上下文标题行加「在 LTM 页看全文 ↗」直达链接。
+- **测试**：全量 449 项 / 448 通过 / 0 失败 / 1 跳过（新字段为增量，旧断言不变）。
+- **已知边界**：侧栏单条上限 20000 字、整份快照 60 万字，超出会降级为 preview（避免把超大上下文快照塞进 /context.json）；LTM 页单条上限 40000 字，超出走 `/record` 懒加载。两者对真实数据（单条最长 1306 字）均不触发。
+
 ### Added — v12 阶段 1：向量召回（可选第 4 路信号，默认关闭）
 
 > **一句话**：给 LTM 召回加了**语义**这一路（bge-small-zh-v1.5 量化，512 维），补纯词法跨不过的「多大↔24 岁」这类零字面重合的鸿沟。**默认关闭**，装上依赖并开启才生效；装不上则静默退回纯词法，绝不抛错。全集 714 题实测 **+5.32pp（64.21%→69.53%）**，McNemar p=1e-4。
