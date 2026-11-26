@@ -139,6 +139,24 @@
         # 两个计数——两者都为 0 说明后端没起来或 query 没命中。
         sessionRecallEnabled: true
 
+        # --- v12 向量召回（第 4 路语义信号）---------------------------------
+        #
+        # 默认全部关闭，行为与旧版逐字节一致。要开启需三步：
+        #   1) 在本插件目录 `npm i @huggingface/transformers@^4.3.2`（optionalDep，装不上则整条向量路自动不投票）
+        #   2) recallStrategy: hybrid+vector
+        #   3) embeddingEnabled: true
+        # 全集 714 题实测 64.21%→69.53%（+5.32pp，McNemar p=1e-4）；纯向量会在精确标识符上崩，故只做补充。
+        # 详见 bench/REPORT-VECTOR-FULL.md。
+        #
+        # recallStrategy: bm25            # bm25（默认）| hybrid | hybrid+vector | vector
+        # embeddingEnabled: false         # 开向量后端（需先装 optionalDependency）
+        # vectorWeight: 3                 # 向量路投几票；3=与 3 路词法等权。别改小，w=1 会掉分
+        # vectorMinCos: 0.30              # 向量入池余弦门槛
+        # recallMinDice: 0.05             # hybrid 的 unigram-Dice 门槛（向量路径用此值；老的 hybrid 默认 0.2 不变）
+        # recallMinLcs: 2
+        # embeddingModel: Xenova/bge-small-zh-v1.5
+        # embeddingMaxNewPerCall: 256     # 每轮增量预热的编码上限
+
         # v6 memory_save: 直接、不依赖折叠地写一条事实进 LTM（模型随时可记）。
         # 写入走 mergeLtm + diffForWrite，和 promote 同一条写路径；id 是内容哈希，所以
         # 手动保存和之后自动 promote 同一段文字会合并成一条记录，不会重复。

@@ -1,6 +1,6 @@
 {
   "name": "dsh-memory",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "DeepSeek Harness 记忆架构：短期记忆 / 长期记忆 / 自我认知三棵记忆树，以 surface 折叠驱动上下文。",
   "type": "module",
   "main": "lib/index.js",
@@ -14,6 +14,7 @@
     "./subject": "./lib/subject.js",
     "./ltm-domain": "./lib/ltm-domain.js",
     "./ltm-store": "./lib/ltm-store.js",
+    "./embedder": "./lib/embedder.js",
     "./package.json": "./package.json"
   },
   "files": [
@@ -41,6 +42,9 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "zod": ">=3.22.0"
+  },
+  "optionalDependencies": {
+    "@huggingface/transformers": "^4.3.2"
   },
   "keywords": [
     "dsh-plugin",
