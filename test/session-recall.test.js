@@ -99,6 +99,52 @@ test("renderRecallBlock is silent when there is nothing usable", () => {
   assert.equal(renderRecallBlock(null), "");
 });
 
+// --- Regression: the answer is mid-event, not at the head -------------------
+//
+// Measured failure this pins down (MemoryAgentBench AR+CR, 100 probes): the correct
+// event was selected 35% of the time but the rendered block contained the answer 0% of
+// the time, because the answer sat at char 837–8926 of a ~10 KB event while the excerpt
+// always took the first 600 chars. Two bugs, two tests.
+
+test("renderRecallBlock centres the excerpt on a query term, not the head", () => {
+  const needle = "zebrafish";
+  const before = "filler ".repeat(400); // ~2.8 KB of text before the answer
+  const after = "more filler ".repeat(400);
+  const text = `${before}${needle} is the answer ${after}`;
+
+  const block = renderRecallBlock([{ seq: 5, title: "chunk", text, terms: [needle] }], 600);
+  assert.ok(block.includes(needle), "the matched term must survive a 600-char excerpt of a 5KB event");
+  assert.ok(block.includes("…"), "a centred excerpt is marked as a slice");
+  assert.ok(
+    block.includes("…") && block.indexOf("zebrafish") > 0,
+    "it must be a window around the term, not a head slice that misses it",
+  );
+});
+
+test("renderRecallBlock falls back to a head excerpt when no terms are supplied", () => {
+  const text = `${"x".repeat(2000)}`;
+  const block = renderRecallBlock([{ seq: 6, title: "chunk", text }], 300);
+  assert.ok(block.length < 400, "no terms → still bounded by the cap");
+});
+
+test("selectRecall prices the rendered excerpt, so topK is not dead", () => {
+  // Six ~10 KB events all matching. Charging full bodies against a 1200-token budget
+  // would admit exactly one; pricing excerpts should admit several.
+  const big = "needle ".repeat(1200); // ~8.4 KB each
+  const candidates = Array.from({ length: 6 }, (_, i) => ({
+    seq: i,
+    title: "chunk",
+    text: big,
+    terms: ["needle"],
+    score: 10 - i,
+  }));
+  const selected = selectRecall(candidates, { budget: 1200, eventChars: 600 });
+  assert.ok(selected.length >= 3, `expected several excerpts to fit 1200 tokens, got ${selected.length}`);
+  // And the rendered block must stay within the budget (allow small slack for framing).
+  const block = renderRecallBlock(selected, 600);
+  assert.ok(block.length < 4000, `block should be budget-sized, got ${block.length} chars`);
+});
+
 test("recallFromCandidates respects the master switch", () => {
   const candidates = [{ seq: 1, title: "t", text: "something" }];
   assert.deepEqual(recallFromCandidates(candidates, { enabled: false }), { selected: [], block: "" });
