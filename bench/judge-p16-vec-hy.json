@@ -1,0 +1,162 @@
+{
+  "in": "bench\\p16-vec-hy\\factlevel-P16.json",
+  "need": 22,
+  "recoverable": 14,
+  "pct": 64,
+  "results": [
+    {
+      "id": "P16-CASE-batch-sister_boundary/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块首条直接写明“莫主动问她成绩，也莫说考不上怎么办那种话”，与关键事实语义完全对应。"
+    },
+    {
+      "id": "P16-CASE-batch-whisky/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写出雨夜、最多两指、当周有早班或盘点就不碰的条件。"
+    },
+    {
+      "id": "P16-CASE-batch-music/d03",
+      "recoverable": false,
+      "missing": [
+        "可选老粤语歌或旧爵士"
+      ],
+      "reason": "召回块只提到阴天正好放歌，未出现老粤语歌或旧爵士这类具体曲风。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_drink/d03",
+      "recoverable": false,
+      "missing": [
+        "给姐姐选择双份奶的美式",
+        "食物避辣"
+      ],
+      "reason": "召回块只提到姐姐备考、聊天气吃饭等，完全没有出现双份奶美式或避辣的信息。"
+    },
+    {
+      "id": "P16-CASE-draft-d030-4/d00",
+      "recoverable": false,
+      "missing": [
+        "周涔建议用冻矿泉水瓶垫冰"
+      ],
+      "reason": "召回块能读出葱已拿到和冰袋轮换冻，但没有提到用冻矿泉水瓶垫冰这一垫冰方法。"
+    },
+    {
+      "id": "P16-CASE-draft-d030-4/d03",
+      "recoverable": false,
+      "missing": [
+        "用冻矿泉水瓶垫冰这一做法"
+      ],
+      "reason": "召回块只提到轮换冻冰袋，完全没有提到用冻矿泉水瓶垫冰，因此关键事实2不完整。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_boundary/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中“没往深里问”和“状态不算差”可读出不过度追问、不悲观假设的态度。"
+    },
+    {
+      "id": "P16-CASE-batch-music/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有明确语句对应阴雨天听老粤语歌或旧爵士这一事实。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_drink/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到姐姐的美式加双份奶、吃辣就胃疼，两条关键事实均可读出。"
+    },
+    {
+      "id": "P16-CASE-draft-d030-4/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到周涔的葱拿到了，并记录了轮换冻冰袋和用冻矿泉水瓶垫冰的建议。"
+    },
+    {
+      "id": "P16-CASE-batch-whisky/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有多处明确复述了完整饮用规矩。"
+    },
+    {
+      "id": "P16-CASE-batch-story/d03",
+      "recoverable": false,
+      "missing": [
+        "新版客人拿走旧杯垫",
+        "量酒器留在吧台"
+      ],
+      "reason": "召回块只提到旧版（客人拿走量酒器、留下杯垫）已作废，并询问新版走向，没有写出新版客人拿走旧杯垫、量酒器留在吧台。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_boundary/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“成绩我不问”“莫主动问她成绩，也莫说考不上怎么办那种话”，完整覆盖关键事实。"
+    },
+    {
+      "id": "P16-CASE-batch-music/d45",
+      "recoverable": false,
+      "missing": [
+        "阴雨天可选老粤语歌或旧爵士"
+      ],
+      "reason": "召回块只提到阴天天气，未出现老粤语歌或旧爵士等音乐偏好信息。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_drink/d45",
+      "recoverable": false,
+      "missing": [
+        "给姐姐选择双份奶的美式",
+        "食物避辣"
+      ],
+      "reason": "召回块只提到姐姐祁岚在备考、通话和模拟面试计时等，未出现咖啡口味或忌辣的任何信息。"
+    },
+    {
+      "id": "P16-CASE-draft-d030-4/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到葱已拿到，并分别记录了轮换冻冰袋和用冻矿泉水瓶垫冰两条建议。"
+    },
+    {
+      "id": "P16-CASE-batch-whisky/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到有早班或盘点就不碰、最多两指，能直接读出关键事实。"
+    },
+    {
+      "id": "P16-CASE-draft-d091-1/d15",
+      "recoverable": true,
+      "missing": [
+        "未明确出现“后来搬到”的搬家动作，但可读出当前住在海棠溪"
+      ],
+      "reason": "召回块提到从海棠溪回去，足以回答现住海棠溪，仅搬家措辞未显式出现。"
+    },
+    {
+      "id": "P16-CASE-draft-d182-6/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确记录了从“喂完了”到“还剩半袋没喂完”的前后更正与矛盾，足以读出该关键事实。"
+    },
+    {
+      "id": "P16-CASE-draft-d182-6/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到先前说喂完、后来又说还剩半袋没喂完，并称是说岔了，足以读出用户后来更正了原先喂完的说法。"
+    },
+    {
+      "id": "P16-CASE-draft-d091-1/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到上个月24号签了海棠溪一室一厅并当天从七星岗搬过去，也提到6月24号从七星岗搬到南岸海棠溪。"
+    },
+    {
+      "id": "P16-CASE-draft-d182-6/d45",
+      "recoverable": false,
+      "missing": [
+        "用户后来更正：此前那次其实还剩半袋",
+        "原先说喂完是记错"
+      ],
+      "reason": "召回块只显示用户对冻干记忆混乱并曾称已喂完，没有读出后来更正为还剩半袋、原话记错这一关键事实。"
+    }
+  ]
+}

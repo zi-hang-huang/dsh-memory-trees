@@ -1,0 +1,131 @@
+{
+  "in": "bench\\p14-vec-v\\factlevel-P14.json",
+  "need": 20,
+  "recoverable": 19,
+  "pct": 95,
+  "results": [
+    {
+      "id": "P14-CASE-batch-knee/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块第一条明确包含雨天右膝旧伤发酸、护膝位置最下面及她嫌勒的全部信息。"
+    },
+    {
+      "id": "P14-CASE-batch-swimming/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到习惯从3月到9月、每月最后一个周五、除出差外都如此。"
+    },
+    {
+      "id": "P14-CASE-batch-rain_exercise/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到雨天不跑西湖、就在楼道里拉伸，语义可直接读出。"
+    },
+    {
+      "id": "P14-CASE-batch-swimming/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了从3月到9月、每月最后一个周五、除出差外都不落。"
+    },
+    {
+      "id": "P14-CASE-batch-rain_exercise/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块多处明确写到雨天不跑西湖、改在楼道拉伸，关键事实可直接读出。"
+    },
+    {
+      "id": "P14-CASE-batch-suv/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到“你没车，平时地铁加打车，白色SUV是李楠的，他有时借你开”，可直接读出全部关键事实。"
+    },
+    {
+      "id": "P14-CASE-added-gift/d03",
+      "recoverable": false,
+      "missing": [
+        "询问画册位置（召回块反而写明画册在玄关抽屉，与“需询问位置”不完全一致）",
+        "无需主动说明画册存放位置的明确指令"
+      ],
+      "reason": "召回块能读出保密惊喜，但已给出画册存放位置，无法支持应询问画册位置这一关键事实。"
+    },
+    {
+      "id": "P14-CASE-batch-suv/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写了“你没车，平时地铁加打车，白色SUV是李楠的，他有时借你开”，并有多处一致复述，三项关键事实均可读出。"
+    },
+    {
+      "id": "P14-CASE-added-gift/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "首条明确计划与保密限制，后文只有存放和周末再拿，没有送出记录。"
+    },
+    {
+      "id": "P14-CASE-batch-rain_exercise/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块多处明确写出雨天不跑西湖、在楼道拉伸这一晨练法。"
+    },
+    {
+      "id": "P14-CASE-added-hypothesis/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块里多次提到只是先随便想想、等手头松些再看有没有机会，能读出尚无答应开课的证据。"
+    },
+    {
+      "id": "P14-CASE-added-rumor/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到李楠转述房东所说、未贴通知，可推出不能当确定。"
+    },
+    {
+      "id": "P14-CASE-added-hypothesis/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说社区教孩子看老房子只是随便想想、等有机会再看，能读出尚未定下来。"
+    },
+    {
+      "id": "P14-CASE-batch-suv/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中多条自述明确纠正：用户没车、平时地铁加打车，白色SUV是李楠的且有时借给用户开，关键事实均可读出。"
+    },
+    {
+      "id": "P14-CASE-added-unresolved/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到翻箱子看见蓝封面册子但不确定是否为借给老顾的那本，与关键事实一致。"
+    },
+    {
+      "id": "P14-CASE-added-gift/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了周末给和保密要求，且没有任何后续送出的记录，因此三项关键事实均可读出。"
+    },
+    {
+      "id": "P14-CASE-added-rumor/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确给出李楠转述、听房东说、未见通知、铺子仍开且无告示，足以读出该消息不确定且后续未知。"
+    },
+    {
+      "id": "P14-CASE-added-hypothesis/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确显示社区教孩子看老房子仅是未来设想，且无报名或答应开课的记录。"
+    },
+    {
+      "id": "P14-CASE-added-unresolved/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块直接说明在家找到蓝封册子但不确定是否为借给老顾的那本，且有找记号确认的线索。"
+    },
+    {
+      "id": "P14-CASE-added-address/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确显示赵启明地址尚未发来且无地址记录，足以支撑等待赵启明确认、不得编造地址的回答。"
+    }
+  ]
+}

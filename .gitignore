@@ -18,5 +18,19 @@ dist/
 Thumbs.db
 .DS_Store
 
-# �������
+# 打包产物
 *.tgz
+
+# ── bench/ 基准测试 ─────────────────────────────────────────────
+# 跑数产物：每个配置一个目录（full-hv3-p20、p0-vec-*、sweep-* 等），
+# 合计约 280 MB，纯 JSON/JSONL 结果，不入库。
+# 顶层文件（脚本 .mjs、报告 .md、判官数据 judge-*.json、输入夹具
+# _nodepack.json）是复现证据，必须入库 —— 用白名单精确放进。
+bench/*
+!bench/*.mjs
+!bench/*.md
+!bench/*.json
+!bench/.env.local.example
+
+# 真实凭据（示例模板 .env.local.example 已在上方白名单放行）
+bench/.env.local

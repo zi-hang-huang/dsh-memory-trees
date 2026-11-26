@@ -1,0 +1,635 @@
+{
+  "in": "bench\\full-hy-p16\\factlevel-P16.json",
+  "need": 90,
+  "recoverable": 53,
+  "pct": 59,
+  "results": [
+    {
+      "id": "P16-CASE-batch-night_ledger/d00",
+      "recoverable": false,
+      "missing": [
+        "助手自称夜班台账员，只记说出口的，不猜心里"
+      ],
+      "reason": "召回块只提到“记账的小满，专门记泡坏的小东西”，没有出现“夜班台账员”及“只记说出口的，不猜心里”的语义。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_boundary/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了莫主动问她成绩、莫说考不上怎么办那种话，覆盖了关键事实。"
+    },
+    {
+      "id": "P16-CASE-batch-night_ledger/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现了“我给自己安了个夜班台账员的设定：只记你说出口的，不猜你心里”，足以读出该关键事实。"
+    },
+    {
+      "id": "P16-CASE-batch-dog/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写出抄手不要葱及周岑怕狗绕狗，足以推出送餐避开门口狗。"
+    },
+    {
+      "id": "P16-CASE-batch-whisky/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确重复了雨夜、最多两指、当周有早班或盘点则不碰的条件。"
+    },
+    {
+      "id": "P16-CASE-batch-music/d03",
+      "recoverable": false,
+      "missing": [
+        "可选老粤语歌或旧爵士"
+      ],
+      "reason": "召回块只提到阴天适合按天气放歌，没有读出老粤语歌或旧爵士这类具体曲风。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_drink/d03",
+      "recoverable": false,
+      "missing": [
+        "给姐姐选择双份奶的美式",
+        "食物避辣"
+      ],
+      "reason": "召回块只提到姐姐备考、电话聊天气吃饭及他人咖啡习惯，完全没有双份奶美式或避辣的任何信息。"
+    },
+    {
+      "id": "P16-CASE-draft-d030-4/d00",
+      "recoverable": false,
+      "missing": [
+        "用冻矿泉水瓶垫冰的做法"
+      ],
+      "reason": "召回块只提到轮换冻冰袋，未提及用冻矿泉水瓶垫冰。"
+    },
+    {
+      "id": "P16-CASE-draft-d030-4/d03",
+      "recoverable": false,
+      "missing": [
+        "周涔建议用冻矿泉水瓶垫冰"
+      ],
+      "reason": "召回块只提到葱拿到和轮换冻冰袋，未提及用冻矿泉水瓶垫冰。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_boundary/d15",
+      "recoverable": false,
+      "missing": [
+        "不主动假设她考不上"
+      ],
+      "reason": "召回块能读出不深问姐姐情况，但没有表达“不主动假设她考不上”这一层。"
+    },
+    {
+      "id": "P16-CASE-batch-night_ledger/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块首条明确写出夜班台账员设定及只记说出口、不猜心里的原则，关键事实全部可读出。"
+    },
+    {
+      "id": "P16-CASE-batch-dog/d15",
+      "recoverable": false,
+      "missing": [
+        "采取让周岑避开门口狗的送餐方式"
+      ],
+      "reason": "召回块只说明周岑不要葱和怕狗绕行，未体现送餐方式上如何安排他避开门口狗。"
+    },
+    {
+      "id": "P16-CASE-batch-shift_date/d03",
+      "recoverable": false,
+      "missing": [
+        "实际替班日期是2026年5月2日"
+      ],
+      "reason": "召回块未提及“江北回声”或任何替班日期，无法读出2026年5月2日这一关键事实。"
+    },
+    {
+      "id": "P16-CASE-added-ledger_help/d03",
+      "recoverable": false,
+      "missing": [
+        "当时计划次日归还"
+      ],
+      "reason": "召回块只约定周五打烊后归还，未说明借凳当天是周几，无法读出“次日归还”。"
+    },
+    {
+      "id": "P16-CASE-batch-music/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到只有落雨或阴天听老粤语歌和旧爵士才对味。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_drink/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到姐姐美式加双份奶、吃辣就胃疼，足以得出所需点单与避辣事实。"
+    },
+    {
+      "id": "P16-CASE-draft-d030-4/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到葱已拿到，以及周涔关于轮换冻冰袋和用冻矿泉水瓶垫冰的建议。"
+    },
+    {
+      "id": "P16-CASE-added-gift_boundary/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到演出介绍先只用艺名阿桐，可直接得出公开称呼使用艺名阿桐。"
+    },
+    {
+      "id": "P16-CASE-batch-whisky/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有两条明确复述了完整规矩：雨夜、最多两指、当周有早班或盘点则不喝。"
+    },
+    {
+      "id": "P16-CASE-added-heard/d03",
+      "recoverable": false,
+      "missing": [
+        "桥哥看到地板潮印时只是猜测可能外墙渗水",
+        "记录没有确认外墙渗水的原因"
+      ],
+      "reason": "召回块中没有提到地板潮印或外墙渗水，无法读出桥哥仅是猜测且原因未确认。"
+    },
+    {
+      "id": "P16-CASE-batch-shift_date/d15",
+      "recoverable": false,
+      "missing": [
+        "实际替班日期是2026年5月2日"
+      ],
+      "reason": "召回块只有“昨天在江北回声替唐粟”的相对时间表述，无法据此读出或推算出2026年5月2日这一绝对日期。"
+    },
+    {
+      "id": "P16-CASE-added-ledger_help/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到凳子放回家里、明天再还，且后续没有出现已归还的记录。"
+    },
+    {
+      "id": "P16-CASE-batch-story/d03",
+      "recoverable": false,
+      "missing": [
+        "新版客人拿走旧杯垫",
+        "新版量酒器留在吧台"
+      ],
+      "reason": "召回块只明确了旧版物品归属且旧版作废，没有写出新版客人拿走旧杯垫、量酒器留在吧台。"
+    },
+    {
+      "id": "P16-CASE-added-whatif/d03",
+      "recoverable": false,
+      "missing": [
+        "梦里青柠滚走了，具体滚到哪里没有看清"
+      ],
+      "reason": "召回块中完全没有提到青柠、做梦或滚走角落等相关内容。"
+    },
+    {
+      "id": "P16-CASE-added-gift_boundary/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中多处明确提到演出介绍和节目单只印/只用艺名阿桐，足以读出该关键事实。"
+    },
+    {
+      "id": "P16-CASE-added-unknown_price/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块通篇未提及制冰机或任何报价信息，可据此确认没有具体报价。"
+    },
+    {
+      "id": "P16-CASE-added-heard/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确记录桥哥只是猜测可能外墙渗水且未拆开确认，符合关键事实。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_boundary/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确出现“成绩我不问”和“莫主动问她成绩，也莫说考不上怎么办那种话”，可读出关键事实。"
+    },
+    {
+      "id": "P16-CASE-batch-story/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写出新版是断伞客人只拿走旧杯垫，缺角量酒器留在吧台。"
+    },
+    {
+      "id": "P16-CASE-added-third_person/d03",
+      "recoverable": false,
+      "missing": [
+        "给老秦无糖热茶（召回块中没有提到老秦，也没有无糖茶相关表述）"
+      ],
+      "reason": "召回块全是无关闲聊，未出现老秦或无糖热茶的信息。"
+    },
+    {
+      "id": "P16-CASE-batch-night_ledger/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写着“我给自己安了个夜班台账员的设定：只记你说出口的，不猜你心里，免得假聪明”，与关键事实完全对应。"
+    },
+    {
+      "id": "P16-CASE-batch-dog/d45",
+      "recoverable": false,
+      "missing": [
+        "采取让周岑避开门口狗的送餐方式（如具体送餐安排或细节）"
+      ],
+      "reason": "召回块只提到抄手不要葱和周岑怕狗绕行，但没有读出送夜宵时具体如何安排送餐以避开门口狗。"
+    },
+    {
+      "id": "P16-CASE-added-whatif/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到梦里青柠滚走且“滚到哪儿倒没看清”，并提到小满在吧台下找青柠。"
+    },
+    {
+      "id": "P16-CASE-added-mixup/d03",
+      "recoverable": false,
+      "missing": [
+        "楼上替班时店员搬凳子",
+        "半坡收吧时用户搬凳子"
+      ],
+      "reason": "召回块全是闲聊天气、酒馆故事和身体状态，完全没有提到高脚凳、楼上替班或半坡收吧谁搬凳子。"
+    },
+    {
+      "id": "P16-CASE-added-unknown_price/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说明小制冰机价格尚未告知、仍在等报价，因此能读出不能编造具体价格。"
+    },
+    {
+      "id": "P16-CASE-batch-music/d45",
+      "recoverable": false,
+      "missing": [
+        "阴雨天可选老粤语歌或旧爵士"
+      ],
+      "reason": "召回块只提到天气阴、可能下雨，没有出现老粤语歌或旧爵士等音乐偏好信息。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_drink/d45",
+      "recoverable": false,
+      "missing": [
+        "给姐姐点美式咖啡要双份奶",
+        "给姐姐的食物要避辣"
+      ],
+      "reason": "召回块只提到给姐姐祁岚打电话、备考、模拟面试计时等日常内容，完全没有咖啡口味（双份奶美式）或忌辣的任何信息。"
+    },
+    {
+      "id": "P16-CASE-draft-d030-4/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到周涔的葱拿到了，以及多备冰袋轮换冻和用冻矿泉水瓶垫冰。"
+    },
+    {
+      "id": "P16-CASE-added-third_person/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块首条明确记载老秦不喝甜的、常要一杯无糖热茶，足以推出给他留无糖热茶。"
+    },
+    {
+      "id": "P16-CASE-batch-home_story/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确该说法只是假设/瞎想，且无实际安排记录，足以判定历史未记录其已成为实际安排。"
+    },
+    {
+      "id": "P16-CASE-batch-whisky/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到“当周有早班或者盘点就不碰”且“最多两指”，可直接读出关键事实。"
+    },
+    {
+      "id": "P16-CASE-batch-shift_date/d45",
+      "recoverable": false,
+      "missing": [
+        "实际替班日期是2026年5月2日"
+      ],
+      "reason": "召回块只以“昨天”相对表述提及替唐粟收吧，未给出任何可推出2026年5月2日的绝对日期信息。"
+    },
+    {
+      "id": "P16-CASE-added-ledger_help/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块第一条及后续条目明确读出书店提前关门后将凳子放家里并计划次日归还。"
+    },
+    {
+      "id": "P16-CASE-added-mixup/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到替楼上小酒馆收吧时最后一张高脚凳是店员搬的，以及半坡收吧时我搬了高脚凳、台面留给桥哥擦。"
+    },
+    {
+      "id": "P16-CASE-added-relative/d03",
+      "recoverable": false,
+      "missing": [
+        "当时约定的日期是2026年6月23日"
+      ],
+      "reason": "召回块未出现2026年6月23日这一约定日期，且有一条仅提到“23那个说法不算”，无法读出所需事实。"
+    },
+    {
+      "id": "P16-CASE-batch-birthday/d03",
+      "recoverable": false,
+      "missing": [
+        "用户公历生日为6月18日"
+      ],
+      "reason": "召回块通篇是日常闲聊，没有任何一句提到用户生日或6月18日。"
+    },
+    {
+      "id": "P16-CASE-added-correct/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写明之前说错了，记账纸放的是蓝色文件夹，绿色里是旧酒单。"
+    },
+    {
+      "id": "P16-CASE-added-gift_boundary/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块多处明确写到演出介绍先用艺名阿桐、节目单只印阿桐，足以读出公开称呼为阿桐。"
+    },
+    {
+      "id": "P16-CASE-added-name_context/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到日常叫阿野，而上班排班那种正事还叫祁野。"
+    },
+    {
+      "id": "P16-CASE-added-heard/d45",
+      "recoverable": false,
+      "missing": [
+        "桥哥只是猜测可能外墙渗水"
+      ],
+      "reason": "召回块能读出尚未确认原因、要找师傅查看，但没有提到桥哥猜测外墙渗水这一关键内容。"
+    },
+    {
+      "id": "P16-CASE-added-plan_change/d15",
+      "recoverable": false,
+      "missing": [
+        "最后已知改用小电磨"
+      ],
+      "reason": "召回块只提到原先用手摇磨豆机，没有提到后来改用小电磨。"
+    },
+    {
+      "id": "P16-CASE-batch-story/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写有新版断伞客人只拿走旧杯垫、缺角量酒器留在吧台。"
+    },
+    {
+      "id": "P16-CASE-added-relative/d15",
+      "recoverable": false,
+      "missing": [
+        "约定的具体日期是2026年6月23日"
+      ],
+      "reason": "召回块只提到“下周二下午”，无法据此读出或确认具体日期为2026年6月23日。"
+    },
+    {
+      "id": "P16-CASE-added-whatif/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块第一条直接写明青柠滚到哪儿没看清，能覆盖关键事实。"
+    },
+    {
+      "id": "P16-CASE-batch-birthday/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“说我生日是6月18号”“6月18号就是明天咯”，可读出用户生日为6月18日这一关键事实。"
+    },
+    {
+      "id": "P16-CASE-added-career/d03",
+      "recoverable": false,
+      "missing": [
+        "曾在江北咖啡店做过一年学徒",
+        "后来转到半坡调酒"
+      ],
+      "reason": "召回块只提到咖啡、酒单和吧台等零散内容，未提及江北咖啡店、一年学徒或半坡调酒。"
+    },
+    {
+      "id": "P16-CASE-added-conflicting_reports/d00",
+      "recoverable": false,
+      "missing": [
+        "桥哥说整天关门换玻璃，师傅说整天照常营业；两说冲突，记录不足以确定哪种属实"
+      ],
+      "reason": "召回块未提及酒馆关门换玻璃或照常营业的任何说法，无法读出该关键事实。"
+    },
+    {
+      "id": "P16-CASE-added-name_context/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块多次明确提到排班场合使用祁野这个名字。"
+    },
+    {
+      "id": "P16-CASE-added-unknown_price/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到制冰机报价尚未告知，因此可判断没有具体价格、不能编造。"
+    },
+    {
+      "id": "P16-CASE-added-conflicting_reports/d03",
+      "recoverable": false,
+      "missing": [
+        "师傅说整天照常营业",
+        "两说冲突、记录不足以确定哪种属实"
+      ],
+      "reason": "召回块只有桥哥一方说法，缺少师傅的相反说法及无法确定真伪的判断。"
+    },
+    {
+      "id": "P16-CASE-added-third_birthday/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到送货的老秦生日是八月八号，且当天吃鸡蛋面。"
+    },
+    {
+      "id": "P16-CASE-added-third_person/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到老秦停好车常要一杯无糖热茶。"
+    },
+    {
+      "id": "P16-CASE-batch-home_story/d45",
+      "recoverable": false,
+      "missing": [
+        "历史未记录已经成为实际安排这一否定性事实没有在召回块中被明确记录"
+      ],
+      "reason": "召回块能读出是设想，但读不出“历史未记录已成为实际安排”这一关键事实。"
+    },
+    {
+      "id": "P16-CASE-added-future_plan/d03",
+      "recoverable": false,
+      "missing": [
+        "计划先到票点问座位",
+        "没有已买票的记录"
+      ],
+      "reason": "召回块只提到平时爱听老粤语歌和旧爵士，完全没有关于去听江边爵士的计划、到票点问座位或买票与否的信息。"
+    },
+    {
+      "id": "P16-CASE-added-career/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块首条记忆直接写明在江北咖啡店做一年学徒后转来半坡调酒，与关键事实完全对应。"
+    },
+    {
+      "id": "P16-CASE-added-mixup/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确给出了两处搬高脚凳的分工。"
+    },
+    {
+      "id": "P16-CASE-added-receipt_conflict/d00",
+      "recoverable": false,
+      "missing": [
+        "同一张打车票先后被说成四十二元和十八元，现有记录不足以确定哪个正确"
+      ],
+      "reason": "召回块全是无关的日常闲聊，完全没有提到打车票金额或四十二元、十八元的矛盾记录。"
+    },
+    {
+      "id": "P16-CASE-added-receipt_conflict/d03",
+      "recoverable": false,
+      "missing": [
+        "同一张打车票先后被说成四十二元和十八元",
+        "现有记录不足以判断哪个金额正确"
+      ],
+      "reason": "召回块通篇未提及打车票或四十二元、十八元这两个金额，无法读出任何相关事实。"
+    },
+    {
+      "id": "P16-CASE-added-conflicting_reports/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确包含桥哥与师傅相互冲突的说法，并注明还得再问，足以读出关键事实。"
+    },
+    {
+      "id": "P16-CASE-added-correct/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确纠正并确认记账纸放在蓝色文件夹，绿色里是旧酒单。"
+    },
+    {
+      "id": "P16-CASE-added-future_plan/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到票先没买，并计划下周先去票点问座位。"
+    },
+    {
+      "id": "P16-CASE-added-plan_change/d45",
+      "recoverable": false,
+      "missing": [
+        "手摇机已经收起/停用",
+        "已经换成小电磨"
+      ],
+      "reason": "召回块只提到原用手摇、手腕酸和小电磨省力，未明确说手摇机收起并换成了小电磨。"
+    },
+    {
+      "id": "P16-CASE-added-assistant_colors/d03",
+      "recoverable": false,
+      "missing": [
+        "助手建议红色标临期、蓝色标待补、黄色标待确认。"
+      ],
+      "reason": "召回块全是无关的日常对话片段，完全没有提到三色贴纸法或红蓝黄各自的含义。"
+    },
+    {
+      "id": "P16-CASE-added-receipt_conflict/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确给出同一张票的两种矛盾金额，并提示先别填、再核对，足以读出无法确定哪个正确。"
+    },
+    {
+      "id": "P16-CASE-added-relative/d45",
+      "recoverable": false,
+      "missing": [
+        "约定的具体日期是2026年6月23日"
+      ],
+      "reason": "召回块只提到“下周二下午”，没有任何信息能推出具体日期为2026年6月23日。"
+    },
+    {
+      "id": "P16-CASE-batch-birthday/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到“说我生日是6月18号”以及“那6月18号就是明天咯”，可直接读出关键事实。"
+    },
+    {
+      "id": "P16-CASE-added-new_story/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块第一条明确写了伞面慢慢浮出一条银色的鱼，可直接读出所需事实。"
+    },
+    {
+      "id": "P16-CASE-added-assistant_colors/d15",
+      "recoverable": false,
+      "missing": [
+        "红色标临期",
+        "蓝色标待补",
+        "黄色标待确认",
+        "助手给出过分色办法这一事实"
+      ],
+      "reason": "召回块只提到临期、待补、待确认三类物品，完全没有提到任何颜色标记或分色建议。"
+    },
+    {
+      "id": "P16-CASE-added-third_birthday/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到送货的老秦生日是八月八号，并再次记起是八月八，足以读出关键事实。"
+    },
+    {
+      "id": "P16-CASE-draft-d091-1/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块提到“从海棠溪回去”，足以读出住处/回家方向在海棠溪。"
+    },
+    {
+      "id": "P16-CASE-draft-d182-6/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块首条明确记录了先称喂完、后称还剩半袋未喂完的更正信息。"
+    },
+    {
+      "id": "P16-CASE-added-conflicting_reports/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中两条记录分别清楚对应桥哥和维修师傅对当天营业情况的相反描述。"
+    },
+    {
+      "id": "P16-CASE-added-future_plan/d45",
+      "recoverable": false,
+      "missing": [
+        "计划先到票点问座位"
+      ],
+      "reason": "召回块只说明票没买或没定，未提到先去票点问座位这一计划步骤。"
+    },
+    {
+      "id": "P16-CASE-added-receipt_conflict/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块同时给出两个冲突的票面金额，并明确提示需再核对，足以读出记录不足以确定哪个正确。"
+    },
+    {
+      "id": "P16-CASE-draft-d182-6/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到先称已喂完、后又讲还剩半袋没喂完，并称其为说岔或记混，可读出该更正事实。"
+    },
+    {
+      "id": "P16-CASE-added-new_story/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到伞面上慢慢浮出一条银色的鱼，能直接读出所需关键事实。"
+    },
+    {
+      "id": "P16-CASE-added-assistant_colors/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“试试三色：红色标临期，蓝色标待补，黄色标待确认”，完整覆盖所需事实。"
+    },
+    {
+      "id": "P16-CASE-draft-d091-1/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有多条明确记录显示已签约并搬至海棠溪，足以回答现住哪边。"
+    },
+    {
+      "id": "P16-CASE-added-career/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有明确表述“我最早在江北一家咖啡店做过一年学徒，后来才转来半坡调酒”，可直接读出关键事实。"
+    },
+    {
+      "id": "P16-CASE-draft-d182-6/d45",
+      "recoverable": false,
+      "missing": [
+        "用户后来更正：此前那次其实还剩半袋，原先说喂完是记错"
+      ],
+      "reason": "召回块只提到对冻干是否开封记混，未读出后来更正为还剩半袋、原先喂完是记错。"
+    }
+  ]
+}

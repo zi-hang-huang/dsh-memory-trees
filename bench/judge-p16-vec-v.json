@@ -1,0 +1,157 @@
+{
+  "in": "bench\\p16-vec-v\\factlevel-P16.json",
+  "need": 22,
+  "recoverable": 15,
+  "pct": 68,
+  "results": [
+    {
+      "id": "P16-CASE-batch-sister_boundary/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了“莫主动问她成绩，也莫说考不上怎么办那种话”，完整覆盖该关键事实。"
+    },
+    {
+      "id": "P16-CASE-batch-whisky/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了雨夜喝一小杯泥煤威士忌、最多两指，且当周有早班或盘点就不碰。"
+    },
+    {
+      "id": "P16-CASE-batch-music/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中直接有“落雨或阴天”听“老粤语歌和旧爵士”的表述，能读出关键事实。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_drink/d03",
+      "recoverable": false,
+      "missing": [
+        "姐姐喝双份奶的美式",
+        "给姐姐选食物要避辣"
+      ],
+      "reason": "召回块只提到给姐姐打过电话聊天气和吃饭，没有任何关于咖啡口味或避辣的信息。"
+    },
+    {
+      "id": "P16-CASE-draft-d030-4/d00",
+      "recoverable": false,
+      "missing": [
+        "用冻矿泉水瓶垫冰"
+      ],
+      "reason": "召回块能读出葱已拿到和轮换冻冰袋，但没有任何关于用冻矿泉水瓶垫冰的信息。"
+    },
+    {
+      "id": "P16-CASE-draft-d030-4/d03",
+      "recoverable": false,
+      "missing": [
+        "用冻矿泉水瓶垫冰"
+      ],
+      "reason": "召回块确认了葱已拿到和轮换冻冰袋，但没有提到用冻矿泉水瓶垫冰。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_boundary/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确出现“莫主动问她成绩，也莫说考不上怎么办那种话”，并确认“成绩我不问，那种话也不说”。"
+    },
+    {
+      "id": "P16-CASE-batch-music/d15",
+      "recoverable": false,
+      "missing": [
+        "阴雨天可选老粤语歌或旧爵士（召回块中完全没有提到音乐、粤语歌、爵士等内容）"
+      ],
+      "reason": "召回块只涉及雨天收摊和吧台日常，没有任何关于放歌/音乐类型的信息，无法读出关键事实。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_drink/d15",
+      "recoverable": false,
+      "missing": [
+        "给姐姐选择双份奶的美式"
+      ],
+      "reason": "召回块里完全没有提到咖啡、美式或双份奶，只模糊提到吃特辣遭不住，无法据此得出“双份奶的美式”这一关键点。"
+    },
+    {
+      "id": "P16-CASE-draft-d030-4/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到周涔的葱拿到了，并提到多备两个轮着冻以及拿冻矿泉水瓶垫冰。"
+    },
+    {
+      "id": "P16-CASE-batch-whisky/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写出了雨夜、最多两指、当周有早班或盘点就不碰的完整规矩。"
+    },
+    {
+      "id": "P16-CASE-batch-story/d03",
+      "recoverable": false,
+      "missing": [
+        "新版客人拿走旧杯垫",
+        "量酒器留在吧台"
+      ],
+      "reason": "召回块只提到旧版中客人拿走量酒器、留下旧杯垫且旧版已作废，没有给出新版的具体安排。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_boundary/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了“莫主动问她成绩，也莫说考不上怎么办那种话”，完整覆盖关键事实。"
+    },
+    {
+      "id": "P16-CASE-batch-music/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到落雨或阴天时听老粤语歌和旧爵士才对味。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_drink/d45",
+      "recoverable": false,
+      "missing": [
+        "姐姐要双份奶的美式",
+        "姐姐的食物要避辣"
+      ],
+      "reason": "召回块没有提及姐姐的咖啡口味或需避辣的食物。"
+    },
+    {
+      "id": "P16-CASE-draft-d030-4/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到葱已拿到，并记录了轮换冻冰袋和用冻矿泉水瓶垫冰两条建议。"
+    },
+    {
+      "id": "P16-CASE-batch-whisky/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写出雨夜喝一小杯泥煤威士忌、最多两指，且当周有早班或盘点就不碰。"
+    },
+    {
+      "id": "P16-CASE-draft-d091-1/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到6月24日从七星岗搬到南岸海棠溪，可直接回答搬到海棠溪。"
+    },
+    {
+      "id": "P16-CASE-draft-d182-6/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有明确原句说明用户后来更正此前“喂完了”的说法，并承认其实还剩半袋、自己记错了。"
+    },
+    {
+      "id": "P16-CASE-draft-d182-6/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有明确语句直接读出用户更正此前记错、实际还剩半袋未喂完。"
+    },
+    {
+      "id": "P16-CASE-draft-d091-1/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到已签海棠溪房子并从七星岗搬过去，因此能读出当前住在海棠溪。"
+    },
+    {
+      "id": "P16-CASE-draft-d182-6/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有明确语句完整表达了用户后来更正此前喂完说法、实剩半袋且系记错的关键事实。"
+    }
+  ]
+}

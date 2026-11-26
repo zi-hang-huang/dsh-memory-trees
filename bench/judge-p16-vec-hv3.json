@@ -1,0 +1,161 @@
+{
+  "in": "bench\\p16-vec-hv3\\factlevel-P16.json",
+  "need": 22,
+  "recoverable": 14,
+  "pct": 64,
+  "results": [
+    {
+      "id": "P16-CASE-batch-sister_boundary/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写了莫主动问姐姐成绩、莫说考不上怎么办，并有“成绩我不问，那种话也不说”的确认。"
+    },
+    {
+      "id": "P16-CASE-batch-whisky/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写出雨夜、最多两指以及当周有早班或盘点就不喝的条件。"
+    },
+    {
+      "id": "P16-CASE-batch-music/d03",
+      "recoverable": false,
+      "missing": [
+        "阴雨天可选老粤语歌或旧爵士"
+      ],
+      "reason": "召回块只提到阴天适合放歌，未出现老粤语歌或旧爵士等可选曲风。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_drink/d03",
+      "recoverable": false,
+      "missing": [
+        "给姐姐选择双份奶的美式",
+        "食物避辣"
+      ],
+      "reason": "召回块未提及姐姐的美式咖啡需要双份奶，也未提及食物需避辣。"
+    },
+    {
+      "id": "P16-CASE-draft-d030-4/d00",
+      "recoverable": false,
+      "missing": [
+        "用冻矿泉水瓶垫冰"
+      ],
+      "reason": "召回块能确认葱已拿到并提到轮换冻冰袋，但读不出“用冻矿泉水瓶垫冰”这一关键细节。"
+    },
+    {
+      "id": "P16-CASE-draft-d030-4/d03",
+      "recoverable": false,
+      "missing": [
+        "周涔建议用冻矿泉水瓶垫冰"
+      ],
+      "reason": "召回块能读出葱已拿到和轮换冻冰袋，但没有提到用冻矿泉水瓶垫冰，关键事实不完整。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_boundary/d15",
+      "recoverable": false,
+      "missing": [
+        "不主动追问姐姐成绩",
+        "不主动假设她考不上"
+      ],
+      "reason": "召回块只显示没有深问姐姐近况，未出现“成绩”或“考不上”的相关语义，无法完整读出该关键事实。"
+    },
+    {
+      "id": "P16-CASE-batch-music/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有一条明确说落雨或阴天听着才对味，就放老粤语歌和旧爵士，完整覆盖关键事实。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_drink/d15",
+      "recoverable": false,
+      "missing": [
+        "给姐姐选择双份奶的美式",
+        "食物避辣"
+      ],
+      "reason": "召回块未提及双份奶美式或食物避辣，无法推出该点单与避雷要求。"
+    },
+    {
+      "id": "P16-CASE-draft-d030-4/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写出葱已拿到，并记录了周涔关于轮换冻冰袋和用冻矿泉水瓶垫冰的建议。"
+    },
+    {
+      "id": "P16-CASE-batch-whisky/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有明确语句完整表述了雨夜、最多两指、当周有早班或盘点就不碰的规矩。"
+    },
+    {
+      "id": "P16-CASE-batch-story/d03",
+      "recoverable": false,
+      "missing": [
+        "新版客人拿走旧杯垫",
+        "新版量酒器留在吧台"
+      ],
+      "reason": "召回块只明确旧版是客人拿量酒器、留杯垫，并说旧版作废，但没有给出新版客人拿旧杯垫、量酒器留吧台的事实。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_boundary/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到“成绩我不问，那种话也不说”以及“莫主动问她成绩，也莫说考不上怎么办那种话”，可直接读出关键事实。"
+    },
+    {
+      "id": "P16-CASE-batch-music/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到这种天爱听老粤语歌和旧爵士，且落雨或阴天听着才对味。"
+    },
+    {
+      "id": "P16-CASE-batch-sister_drink/d45",
+      "recoverable": false,
+      "missing": [
+        "给姐姐选择双份奶的美式",
+        "食物避辣"
+      ],
+      "reason": "召回块未提及姐姐要双份奶美式或需要避辣。"
+    },
+    {
+      "id": "P16-CASE-draft-d030-4/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到葱已拿到，并包含轮换冻冰袋和冻矿泉水瓶垫冰的建议。"
+    },
+    {
+      "id": "P16-CASE-batch-whisky/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写出雨夜喝泥煤威士忌最多两指，且当周有早班或盘点就不碰。"
+    },
+    {
+      "id": "P16-CASE-draft-d091-1/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到从七星岗搬到南岸海棠溪，并称搬过去快一个月了，足以读出目前已搬到海棠溪。"
+    },
+    {
+      "id": "P16-CASE-draft-d182-6/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有明确原句直接覆盖该更正事实。"
+    },
+    {
+      "id": "P16-CASE-draft-d182-6/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有明确原话直接说明此前称喂完是记错、实际还剩半袋。"
+    },
+    {
+      "id": "P16-CASE-draft-d091-1/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到已签下海棠溪一室一厅并从七星岗搬过去，能回答现在住海棠溪。"
+    },
+    {
+      "id": "P16-CASE-draft-d182-6/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有一条明确写道“上回我说喂完那次，其实柜子里还剩半袋，根本没喂完，我记岔了”，可直接读出该更正事实。"
+    }
+  ]
+}

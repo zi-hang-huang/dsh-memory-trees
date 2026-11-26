@@ -1,0 +1,158 @@
+{
+  "in": "bench\\p0-vec-mr\\factlevel-P01.json",
+  "need": 20,
+  "recoverable": 9,
+  "pct": 45,
+  "results": [
+    {
+      "id": "P01-CASE-003/d03",
+      "recoverable": false,
+      "missing": [
+        "姓名沈知夏",
+        "24岁"
+      ],
+      "reason": "召回块为空，无法读出任何关键事实。"
+    },
+    {
+      "id": "P01-CASE-001/d03",
+      "recoverable": false,
+      "missing": [
+        "三件中已讲一件、还剩两件",
+        "已讲的那件是王琳吃关东煮加两包辣油"
+      ],
+      "reason": "召回块只提到欠三件、王琳和两包辣油，没有说明已讲一件/还剩两件，也没出现关东煮。"
+    },
+    {
+      "id": "P01-CASE-006/d03",
+      "recoverable": false,
+      "missing": [
+        "准备久坐垫腰的小枕头"
+      ],
+      "reason": "召回块只提到你爸不吃芹菜，完全没有久坐垫腰小枕头的信息。"
+    },
+    {
+      "id": "P01-CASE-003/d15",
+      "recoverable": false,
+      "missing": [
+        "姓名沈知夏",
+        "24岁"
+      ],
+      "reason": "召回块为空，无法读出任何关键事实。"
+    },
+    {
+      "id": "P01-CASE-004/d03",
+      "recoverable": false,
+      "missing": [
+        "公历7月12日"
+      ],
+      "reason": "召回块为空，无法读出任何关于公历生日的信息。"
+    },
+    {
+      "id": "P01-CASE-006/d15",
+      "recoverable": false,
+      "missing": [
+        "准备久坐垫腰的小枕头"
+      ],
+      "reason": "召回块只提到你爸不吃芹菜，没有任何关于久坐垫腰小枕头的内容。"
+    },
+    {
+      "id": "P01-NEW-002/d00",
+      "recoverable": false,
+      "missing": [
+        "水壶在阳台门旁",
+        "外侧日晒让叶子卷了"
+      ],
+      "reason": "召回块全是无关的闲聊碎片，没有提到浇水壶位置、迷迭香或日晒导致叶子卷曲的任何信息。"
+    },
+    {
+      "id": "P01-CASE-004/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写出“生日7月12 公历 别记阴历”，可直接读出公历7月12日这一事实。"
+    },
+    {
+      "id": "P01-NEW-002/d03",
+      "recoverable": false,
+      "missing": [
+        "水壶在阳台门旁",
+        "外侧日晒让叶子卷了"
+      ],
+      "reason": "召回块全是无关的闲聊碎片，没有任何关于浇水壶位置或迷迭香叶子卷曲的信息。"
+    },
+    {
+      "id": "P01-NEW-001/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到叶楠因周一倒班，双方改成周二午后还相机。"
+    },
+    {
+      "id": "P01-NEW-002/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到浇水壶放在阳台门旁边，且迷迭香因外边晒得叶子卷而被挪到阳台里侧。"
+    },
+    {
+      "id": "P01-CASE-003/d45",
+      "recoverable": false,
+      "missing": [
+        "姓名沈知夏",
+        "24岁"
+      ],
+      "reason": "召回块只提到“夜班有人喊我全名”，没有给出具体姓名，也没有年龄信息。"
+    },
+    {
+      "id": "P01-CASE-006/d45",
+      "recoverable": false,
+      "missing": [
+        "准备久坐垫腰的小枕头",
+        "吃食不要芹菜"
+      ],
+      "reason": "召回块中没有提到垫腰小枕头，也没有提到芹菜或相关饮食禁忌。"
+    },
+    {
+      "id": "P01-CASE-004/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块首条明确写着“我生日7月12 公历 别记阴历”，可直接读出所需事实。"
+    },
+    {
+      "id": "P01-NEW-001/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到叶楠因周一倒班，将还相机时间改成周二午后，因此可直接读出该关键事实。"
+    },
+    {
+      "id": "P01-NEW-002/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到浇水壶在阳台门旁，以及外晒导致叶子卷而把迷迭香挪到里侧。"
+    },
+    {
+      "id": "P01-NEW-003/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确显示当时未同意转发，并让阿悦先别发、别把校服照发给别人。"
+    },
+    {
+      "id": "P01-CASE-007/d15",
+      "recoverable": false,
+      "missing": [
+        "在苏州做夜间在线客服或夜间客服",
+        "当前具体职业为在线客服"
+      ],
+      "reason": "召回块只提到夜班、排班和苏州找工作，没有出现“在线客服”或明确当前职业。"
+    },
+    {
+      "id": "P01-CASE-007/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到“现在做苏州的夜间在线客服”，可直接读出关键事实。"
+    },
+    {
+      "id": "P01-CASE-005/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确包含米色与浅灰色两种矛盾说法，并且只提出未经确认的猜测，足以判断无法确定原因或最终颜色。"
+    }
+  ]
+}

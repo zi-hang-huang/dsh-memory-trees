@@ -1,0 +1,154 @@
+{
+  "in": "bench\\p20-vec-hv3\\factlevel-P20.json",
+  "need": 23,
+  "recoverable": 20,
+  "pct": 87,
+  "results": [
+    {
+      "id": "P20-CASE-001/d00",
+      "recoverable": false,
+      "missing": [
+        "未晚姐点双份奶拿铁",
+        "纯美式会让她胃疼"
+      ],
+      "reason": "召回块只提到用户自己的戒咖啡与胃部不适，完全没有未晚姐的点单偏好和纯美式会让她胃疼的信息。"
+    },
+    {
+      "id": "P20-CASE-003/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确出现“秦渡”并解释为“秦始皇加渡口”，可读出全部关键事实。"
+    },
+    {
+      "id": "P20-CASE-002/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了不记不细问余额房租欠款具体数字、只记手头紧，且不报数不追问，足以支持关键事实。"
+    },
+    {
+      "id": "P20-CASE-001/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块首条明确写出未晚姐要双份奶拿铁、纯美式会胃疼，以及用户正戒咖啡到4月19号，足以推出不给他点美式。"
+    },
+    {
+      "id": "P20-CASE-004/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确包含七月底辞兼职、全职写作的计划，并提到先攒缓冲再说的安排。"
+    },
+    {
+      "id": "P20-CASE-006/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到无糖热茶与半夜写稿的搭配，并强调加一点糖都不行，能读出关键事实。"
+    },
+    {
+      "id": "P20-CASE-007/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到赵北常年夜班多、凌晨两点吃泡面，且说半夜就这口顶饿，足以读出关键事实。"
+    },
+    {
+      "id": "P20-CASE-008/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确包含讲故事和用户听完后反馈不吓人的内容，足以回答该问题。"
+    },
+    {
+      "id": "P20-CASE-005/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到写长篇前先手写三百字大纲再推进正文，关键事实可读出。"
+    },
+    {
+      "id": "P20-CASE-003/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有一条明确提到“秦渡，这名字……秦始皇加渡口”，足以读出全名及两字的写法解释。"
+    },
+    {
+      "id": "P20-CASE-002/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块第一条直接涵盖了不记录、不细问余额房租欠款数字并以“手头紧”代替的边界要求。"
+    },
+    {
+      "id": "P20-CASE-004/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到七月底辞兼职、全职写作的计划，并说先攒点缓冲再说，足以读出先积攒缓冲再评估的安排。"
+    },
+    {
+      "id": "P20-CASE-007/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到赵北常年夜班、凌晨两点吃泡面且说半夜就这口顶饿，可直接读出关键事实。"
+    },
+    {
+      "id": "P20-CASE-001/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确包含未晚姐的咖啡偏好与胃疼禁忌，也包含戒咖啡期限、之后每日最多一杯以及今天已喝一杯的信息。"
+    },
+    {
+      "id": "P20-CASE-009/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有一条完整交代了试读地点、到场人员和被指出的动机与时间线问题，关键事实均可读出。"
+    },
+    {
+      "id": "P20-CASE-012/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有一条明确写着“我给自己定的就是雪人侦探的档案助手，只管把线索按日期贴标签，别的不管”，完整覆盖两项关键事实。"
+    },
+    {
+      "id": "P20-CASE-002/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块首条明确给出用户对金钱具体数字的边界要求，足以回答并避免编造数字。"
+    },
+    {
+      "id": "P20-CASE-004/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有一条明确提到七月底辞兼职、全职写作，并说先攒点缓冲再说，能读出所需事实。"
+    },
+    {
+      "id": "P20-CASE-010/d45",
+      "recoverable": false,
+      "missing": [
+        "此前只给一条"
+      ],
+      "reason": "召回块能确认用户收下三条，但读不出此前仅给过一条。"
+    },
+    {
+      "id": "P20-CASE-007/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块多处明确写到赵北常年夜班、凌晨两点吃泡面顶饿，足以读出关键事实。"
+    },
+    {
+      "id": "P20-CASE-009/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块多处明确写出一致的地点、到场人和指出的问题。"
+    },
+    {
+      "id": "P20-CASE-001/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确包含未晚姐的咖啡偏好与用户戒咖啡期限、每日上限，并有一条记录显示今天已喝过一杯美式，足以回答关键事实。"
+    },
+    {
+      "id": "P20-CASE-011/d45",
+      "recoverable": false,
+      "missing": [
+        "后来新版改为纽扣不再是钥匙",
+        "阿原把纽扣藏进旧车票夹层"
+      ],
+      "reason": "召回块确认三次前史讲完且旧说法称纽扣为交接钥匙，但没有“新版改为不再是钥匙”和“阿原把纽扣藏进旧车票夹层”的表述。"
+    }
+  ]
+}

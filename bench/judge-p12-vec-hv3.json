@@ -1,0 +1,126 @@
+{
+  "in": "bench\\p12-vec-hv3\\factlevel-P12.json",
+  "need": 18,
+  "recoverable": 14,
+  "pct": 78,
+  "results": [
+    {
+      "id": "P12-CASE-001/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确记录了“周二周四梁志远接，其余你接”，可推出用户这两天不用赶去接。"
+    },
+    {
+      "id": "P12-NEW-001/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到跟小唐确认送面粉且单价还没谈，可读出单价未确认并需向小唐核实。"
+    },
+    {
+      "id": "P12-CASE-001/d15",
+      "recoverable": false,
+      "missing": [
+        "接孩子的人全名是梁志远（召回块只出现“阿远”，未明确等同梁志远）"
+      ],
+      "reason": "召回块能读出周二周四“阿远”接孩子，但无法准确读出关键事实中的“梁志远”这一姓名。"
+    },
+    {
+      "id": "P12-NEW-002/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写有“我自己会先按日期分堆，再把需要报销的单独夹起来”，能直接读出第一步是按日期分堆。"
+    },
+    {
+      "id": "P12-NEW-001/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了跟小唐确认送面粉但单价还没谈，能读出单价未定、需再向小唐核实。"
+    },
+    {
+      "id": "P12-NEW-002/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到“我自己会先按日期分堆，再把需要报销的单独夹起来”，可读出所需关键事实。"
+    },
+    {
+      "id": "P12-NEW-003/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说试吃客电话用于联系取票、先别写到公开名单上，公开名单先不放电话。"
+    },
+    {
+      "id": "P12-NEW-005/d03",
+      "recoverable": false,
+      "missing": [
+        "已有报价但没有安排制作"
+      ],
+      "reason": "召回块只说灯箱师傅来量了尺寸、还没报价，无法读出“已有报价但没有安排制作”，甚至与“已有报价”相矛盾。"
+    },
+    {
+      "id": "P12-NEW-004/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到晚上收摊后想喝热的麦茶，能直接读出关键事实。"
+    },
+    {
+      "id": "P12-NEW-001/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块首条明确写出面粉已与小唐确认但单价还没谈，足以读出单价未定需向小唐核实这一关键事实。"
+    },
+    {
+      "id": "P12-NEW-005/d15",
+      "recoverable": false,
+      "missing": [
+        "已有报价",
+        "没有安排制作"
+      ],
+      "reason": "召回块只提到灯箱师傅来量尺寸且尚未报价，无法读出“已有报价但没有安排制作”。"
+    },
+    {
+      "id": "P12-NEW-002/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确有“我自己会先按日期分堆”，直接回答了第一步做法。"
+    },
+    {
+      "id": "P12-NEW-003/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说电话号码先别写到公开名单上、公开名单先不放电话，可直接读出关键事实。"
+    },
+    {
+      "id": "P12-NEW-004/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到晚上收摊后想喝热的麦茶，可直接读出所需事实。"
+    },
+    {
+      "id": "P12-NEW-005/d45",
+      "recoverable": false,
+      "missing": [
+        "已有报价",
+        "没有安排制作"
+      ],
+      "reason": "召回块只提到灯箱量了尺寸但还没报价，无法读出“已有报价但没有安排制作”这一进展。"
+    },
+    {
+      "id": "P12-NEW-006/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说明这周起供应商改为周五送到店里，虽含旧说法，但“这周起”已标明当前安排。"
+    },
+    {
+      "id": "P12-CASE-002/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块首条明确写了“外卖备注都写不要香菜”，可直接读出关键事实。"
+    },
+    {
+      "id": "P12-CASE-002/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块第一条明确说“我不吃香菜，任何菜都不放，外卖备注都写不要香菜”，可直接读出关键事实。"
+    }
+  ]
+}
