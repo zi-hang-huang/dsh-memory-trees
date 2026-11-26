@@ -341,7 +341,73 @@ test("recall tolerates an empty store and a blank query", () => {
   assert.equal(recall(corpus, null, { enabled: true }).block, "");
 });
 
+// -----------------------------------------------------------------------------
+// Task 10 (v11 / P0): hybrid lexical ranking
+//
+// 词法召回的两堵墙：(1) 查询与记录只共享**单字**不共享 bigram（"我爸" vs "你爸"），
+// (2) 改写把 bigram 打散（"公历7月12日" vs "7月12 公历"）。hybrid 用 unigram-Dice +
+// 最长公共子串补 BM25 的盲区，靠 RRF 融合（无需校准不同分数量纲）。
+// -----------------------------------------------------------------------------
 
+import { unigrams, unigramDice, longestSharedRun, hybridRank } from "../lib/recall.js";
 
+test("unigrams dedups, keeps CJK + alnum, drops punctuation, and tolerates null", () => {
+  assert.deepEqual(unigrams("你你爸爸"), ["你", "爸"]);
+  assert.deepEqual(unigrams("aA a"), ["a"]);
+  assert.deepEqual(unigrams("，。！"), []);
+  assert.deepEqual(unigrams(null), []);
+});
 
+test("unigramDice is symmetric, 0 for disjoint, 1 for identical, length-normalised", () => {
+  assert.equal(unigramDice(["a", "b"], ["b", "a"]), 1);
+  assert.equal(unigramDice(["a"], ["b"]), 0);
+  assert.equal(unigramDice(["a"], []), 0);
+  const ac = unigramDice(["a", "b", "c"], ["a", "b", "x", "y"]); // shared 2, |A|+|B|=7
+  assert.equal(ac, (2 * 2) / 7);
+});
 
+test("longestSharedRun finds a contiguous shared run and handles empties", () => {
+  assert.equal(longestSharedRun("夜班见闻还欠", "欠你三件夜班见闻"), 4); // 夜班见闻
+  assert.equal(longestSharedRun("abc", ""), 0);
+  assert.equal(longestSharedRun("", "x"), 0);
+});
+
+test("hybridRank surfaces a doc that shares only unigrams (BM25 misses it)", () => {
+  // 问句「我爸坐很久」与记录「你爸腰不好」只共享单字 爸，无 bigram；BM25=0，hybrid 能到。
+  const docs = [{ id: "hit", text: "你爸腰就不好，久坐得垫个小枕头" }, { id: "noise", text: "今天天气不错" }];
+  assert.deepEqual(bm25Rank(docs, "我爸明天要坐很久"), [], "bigram BM25 must miss a single-char overlap");
+  const hy = hybridRank(docs, "我爸明天要坐很久");
+  assert.equal(hy[0]?.id, "hit", "hybrid must recover the single-char match");
+});
+
+test("hybridRank recovers a reordered paraphrase via longest shared run", () => {
+  const docs = [{ id: "birth", text: "我生日7月12 公历 别记阴历" }];
+  const hy = hybridRank(docs, "公历7月12日");
+  assert.equal(hy[0]?.id, "birth");
+});
+
+test("hybridRank is deterministic and returns [] for a blank query", () => {
+  const docs = [{ id: "a", text: "x y z" }, { id: "b", text: "x" }];
+  assert.deepEqual(hybridRank(docs, "x"), hybridRank(docs, "x"));
+  assert.deepEqual(hybridRank(docs, ""), []);
+  assert.deepEqual(hybridRank([], "x"), []);
+});
+
+test("selectRecall default strategy is byte-identical to the old bigram path", () => {
+  // 默认（未传 strategy）必须仍走 bigram BM25 + minScore 1.0，不因新增 hybrid 而改变。
+  const store2 = [
+    { id: "r1", title: "retainTokens 预算", body: "15000", archived: false },
+    { id: "noise", title: "无关", body: "今天天气", archived: false },
+  ];
+  const got = selectRecall(store2, "retainTokens", {});
+  assert.deepEqual(got.map((r) => r.id), ["r1"]);
+});
+
+test("selectRecall strategy=hybrid honours the token budget", () => {
+  const many = [
+    { id: "x1", title: "夜班见闻还欠三件", body: "a".repeat(200) },
+    { id: "x2", title: "夜班见闻第二件", body: "b".repeat(200) },
+  ];
+  const got = selectRecall(many, "夜班见闻", { strategy: "hybrid", budget: 10 });
+  assert.equal(got.length, 0, "first record alone exceeds a budget of 10");
+});
