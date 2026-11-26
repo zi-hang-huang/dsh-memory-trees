@@ -94,6 +94,13 @@ dsh plugin --profile <你的 profile> add D:\path\to\dsh-memory
 | `recallTopK` | 5 | 排序后先取几条再裁预算 |
 | `recallMaxExtra` | 2 | 同 `subject` 命名空间的扩展条数；0 关闭 |
 | `sessionRecallEnabled` | `true` | 额外检索**本会话**事件日志，补充原文片段 |
+| `recallStrategy` | `bm25` | 召回排序策略：`bm25` / `hybrid` / `hybrid+vector` / `vector` |
+| `embeddingEnabled` | `false` | 加载可选向量后端（`hybrid+vector`/`vector` 需要它；关则退纯词法） |
+| `vectorWeight` | 3 | 向量路在 RRF 里投几票（3 = 与 3 路词法等权；纯 1 会掉分，别改小） |
+| `vectorMinCos` | 0.30 | 向量路入池余弦门槛 |
+| `recallMinDice` / `recallMinLcs` | 0.05 / 2 | hybrid 的 unigram-Dice 门槛 / 最长公共子串门槛 |
+| `embeddingModel` | `Xenova/bge-small-zh-v1.5` | 向量模型（q8，512 维，约 23MB，运行时下载缓存） |
+| `embeddingMaxNewPerCall` | 256 | 每轮最多新编码多少条（增量预热，避免卡顿） |
 | `selfEnabled` | `true` | 是否发布 `memory:self` |
 | `ltmEnabled` | `true` | 是否启用长期记忆（晋升 + 召回） |
 | `ltmMaxNodes` / `ltmMaxTokens` | 500 / 200000 | 长期记忆的节点与 token 上限 |
@@ -108,6 +115,50 @@ dsh plugin --profile <你的 profile> add D:\path\to\dsh-memory
 本地 **BM25 over 字符二元组**，纯离线的词法检索：**不调模型、不建向量索引、没有额外依赖**，500 条记录上单次查询约 0.05 ms。它擅长命中精确标识符（`retainTokens is 15000`、`--test-concurrency=1`）这类词。
 
 **一个必须说清的限制**：字符二元组不匹配同义改写。「保留」和「保存」共享一个汉字但没有共同的二元组，所以**匹配不上**。设计方向是「宁可漏，不要错配」——误召回的记忆会以权威的口吻出现，那比沉默更糟。
+
+`hybrid` 策略（`strategy: "hybrid"`）在 BM25 之外再融合两路词法信号（unigram Dice、最长公共子串），把同字不同词的漏召回补回一部分，实测 P01 30 题召回率 40% → 50%。但它仍是纯词法，跨不过「多大 ↔ 24」这类零字面重叠的语义鸿沟。
+
+**向量召回（`strategy: "hybrid+vector"`，第 4 路语义信号，v12 阶段 1 已实现，默认关闭）**：用 `bge-small-zh-v1.5`（量化 q8，512 维，约 23MB）把节点和查询编码成向量，余弦相似度作为**第 4 路**并入 RRF。全集 714 题实测召回率 **64.21% → 69.53%（+5.32pp）**、McNemar p=1e-4、6 人物零退化；代价是「装上依赖才生效」。
+- **默认不开**：`embeddingEnabled=false`、`recallStrategy="bm25"`，所以默认行为与旧版**逐字节一致**。
+- **装不上就静默退纯词法**：`@huggingface/transformers` 是 `optionalDependencies`，运行时找不到就整条向量路不投票，召回照常工作、绝不抛错。
+- **向量只补充不替代**：`vectorWeight=3`（等于词法通道数）。纯向量会在精确标识符密集的记忆上崩（P20 掉 9 题）。
+- 设计与实测见 [bench/DESIGN-VECTOR-RECALL.md](bench/DESIGN-VECTOR-RECALL.md)、[bench/REPORT-VECTOR-STAGE0.md](bench/REPORT-VECTOR-STAGE0.md)、[bench/REPORT-VECTOR-FULL.md](bench/REPORT-VECTOR-FULL.md)。
+
+#### 怎么开启（部署四件套）
+
+默认关着。要在**你自己的 profile** 里真跑起来，四样缺一不可——少一样都只是「静默退纯词法」：
+
+| # | 层次 | 做什么 | 怎么核对 |
+|---|---|---|---|
+| 1 | 代码 | profile 里的 `dsh-memory` 是 **0.4.0**（含 `lib/embedder.js`） | 比对源副本 SHA256；`memory_stats` 有 `embeddingReady` 字段即说明代码是新的 |
+| 2 | 运行时 | 装 `@huggingface/transformers`（`optionalDependencies`，不进发布包） | profile 目录 `node_modules/@huggingface/transformers` 存在；`onnxruntime-node` 原生 DLL 在 |
+| 3 | 模型 | `bge-small-zh-v1.5` 落盘到 `~/.dsh-memory-models/Xenova/bge-small-zh-v1.5/` | `onnx/model_quantized.onnx` 存在（约 23MB） |
+| 4 | 配置 | `cordis.patch.yml` 里 `recallStrategy: hybrid+vector` + `embeddingEnabled: true` | `memory_stats` 回读 `recallStrategy` 与 `embeddingEnabled` |
+
+> **本地开发目录（`file:` 依赖）会自动带出 1、2**：把 `dsh-memory` 配成 `file:` 源码目录时，DSH 的安装器会跑 `pnpm install`，既同步最新 `lib/`，又按 `optionalDependencies` 把 `transformers` 装好（`nodeLinker: hoisted`）。只需再补**模型缓存**（3）和**配置**（4）。装完**必须重启桌面端**：模型与配置都在插件加载时生效。
+
+**开启后的实测开销**（本机 Ryzen AI 9 H365 / 31GB / Windows，709 条真实 LTM，稳态中位数）：
+
+| 量 | 值 | 说明 |
+|---|---|---|
+| 模型冷加载 | 0.2–0.5 s（本地缓存命中） | 后台预热，不阻塞一步 |
+| 每步整段召回（encode query + encodeDocs + 排序） | **约 33 ms**（p95 ≈ 63 ms） | 其中向量路**新增约 7 ms**，词法部分是原有开销 |
+| 模型 + 向量常驻内存 | 约 130 MB | 与记录数相关；500 条约 130MB、5000 条约 160MB |
+
+> 早前「每步 4.6ms」是**小规模微基准**（几百条、只计编码+检索差值），不是 709 条上的整段耗时。以本表为准。`ltmMaxNodes` 调得越大，词法那部分随条数线性变长（这是既有成本，非向量引入）；向量路自身只多了向量点积。
+
+
+**「查询侧扩展」（让模型多写几个关键词再检索）已评估并归档为低性价比方案**，见 [bench/DESIGN-QUERY-SIDE.md](bench/DESIGN-QUERY-SIDE.md)。核心论据：工具通道的 `query` 本来就是自由文本、模型随时能写关键词，真正需要它的是自动通道，而自动通道按设计不调模型；且它需要「答案里才有的词」，修得了问法、修不了用词。文档里的优先顺序是「剥空格 + 分词融合」→「hybrid 提为默认」→（可选）补查询上下文 → 最后才是查询侧扩展。
+
+### 摘录是「居中的」，不是「掐头」
+
+被召回的事件往往是**一整个 turn 或一次工具结果**（8–10 KB），答案极少落在开头。早先的实现固定取事件**前 600 字**、却按**全文**算预算：结果是候选选对了（35%），模型看到的块里却一次都没有答案——**实测召回 0%**。现在：
+
+- `excerptAround()` 按查询词（类 IDF 加权）定位最佳命中点，把窗口**居中**切在命中处，两端以 `…` 标记为切片；
+- `selectRecall` **按实际渲染的摘录**计费，并按剩余预算自适应每条长度——所以 `recallTopK` 才真正生效；
+- 无 `terms` 或无命中时**回落到头部截断**，老调用方行为不变。
+
+度量（MemoryAgentBench AR+CR，各 50 题，驱动插件自身生产路径）：真实链路 **0.0% → 45.0%**（AR 78% / CR 12%），默认参数一个没改。瓶颈已不在预算，而在「给出来的东西模型能不能看见」。
 
 ## 成本形态（实测，不是估计）
 
@@ -139,6 +190,7 @@ DSH 设置面板里有一栏独立「记忆」，可直接调 7 个常用字段�
 
 - **规则蒸馏不是摘要**。`rules` 模式下标题是截断加关键词、正文是结构化模板，质量上限低于 `llm` 模式。系统内没有模型可用时会自动回落到 `rules`。
 - **字符二元组召回不认同义改写**（见上文）。语义相似但用词不同的记忆会漏掉。
+- **召回有硬天花板，且两种任务高度不一样**（MemoryAgentBench 实测，驱动生产路径）：单跳定位（AR）约 **78–82%**，其排序上限约 **86%**——剩下那十几个点是 `topK=5` 里压根没有正确块；多跳推理（CR）只有 **12–28%**，因为这类题的答案与问题**没有字面重合**，词法检索天然够不着。**要再往上必须换语义检索（embedding），不是调参能解决的。** 语义检索已在 v12 阶段 1 接入，但实测只把全集从 64.21% 补到 69.53%（+5.32pp），**CR 仍是主瓶颈**——所以这条依然算设计边界，不是待修 bug。
 - **自我认知只能由用户改**。模型没有写权限，这条是故意的。
 - **长期记忆需要宿主的存储栈**。profile 里没有 `storageDomain` 时 LTM 静默降级为不记，折叠与自我认知不受影响。
 - **不新增会话事件类型**。会话层的事件集是封闭的，运行期 `append()` 也设不了 `ignorable` 标记，所以全部表达为 `user/message` + `surfaceOp`——压缩引擎本身也是这么做的。
@@ -157,7 +209,7 @@ node --test test/*.test.js   # 或 npm test；只跑 test/ 下的 *.test.js
 > **跑法坑**：不要用裸 `node --test`。它会把 `test/` 之外的 `.js`（含 `lib/`、`sim/` 等）也当测试文件扫，
 > 一是数字对不上（会混进非测试脚本），二是遇到非 ESM/无断言文件会报错。
 
-当前基线：`test/` 下 26 个 `*.test.js`，**429 项 / 428 通过 / 0 失败 / 1 跳过**（跳过的那条依赖本机真实 DSH profile 状态，按设计 skip）。
+当前基线：`test/` 下 27 个 `*.test.js`，**449 项 / 448 通过 / 0 失败 / 1 跳过**（跳过的那条依赖本机真实 DSH profile 状态，按设计 skip）。
 
 > **开发辅助脚本**：`sim/`、`scripts/` 是作者本地开发用的一次性工具，依赖仓库外的
 > 会话日志目录（默认 `~/.dsh/sessions`，可用 `DSH_SESSIONS_ROOT` 覆盖）。

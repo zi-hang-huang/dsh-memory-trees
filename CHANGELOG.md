@@ -4,7 +4,82 @@
 
 ## [Unreleased]
 
-（暂无待发布变更）
+### Added — v12 阶段 1：向量召回（可选第 4 路信号，默认关闭）
+
+> **一句话**：给 LTM 召回加了**语义**这一路（bge-small-zh-v1.5 量化，512 维），补纯词法跨不过的「多大↔24 岁」这类零字面重合的鸿沟。**默认关闭**，装上依赖并开启才生效；装不上则静默退回纯词法，绝不抛错。全集 714 题实测 **+5.32pp（64.21%→69.53%）**，McNemar p=1e-4。
+
+- **新增 `lib/embedder.js`**（唯一的模型入口）：
+  - **可选依赖**：`@huggingface/transformers` 放进 `optionalDependencies`，运行时 `await import()` 解析；找不到就 `load()` 返回 `false`、`encode*` 返回 `null`，召回自动退回纯词法。**一轮绝不能因为优化缺失而失败。**
+  - **分块编码**：一次 2000 条会把 RSS 顶到约 2.6GB；分块 32 只多花约 1 秒，峰值降一个数量级。
+  - **旁挂缓存（id+rev+文本 作键）**：向量**不写进 record**（退休清 body 会让向量成僵尸，把作废值喂给模型）。rev 或文本一变，键就变，自动重算。
+  - **增量预热**：每次 pre-step 最多编码 `embeddingMaxNewPerCall`（默认 256）条，避免首次冷启动卡住一步；未预热的节点这轮不投票，下一轮继续补，召回随预热**单调改善**。
+- **`lib/recall.js`**：
+  - 新增纯函数 `cosine(a,b)` 与 `vectorRank(docs, queryVector, docVectors, {topK,minCos})`——**同步、确定性**，接收已算好的向量，不自己编码（保住 `recall()` 的同步契约与 provider 缓存）。
+  - `hybridRank` 增加**第 4 路（可选）**：`queryVector && docVectors` 存在时才启用，权重 `vectorWeight`（**默认 3**，不是 1）。**w=1 会让 1 路语义票输给 3 路词法票**（实测掉分）；w=3 = 词法通道数时 +5.32pp、零人物退化。没有向量时结果与 3 路 hybrid **字节级一致**。
+  - `selectRecall` / `recall` 支持 `strategy: "bm25" | "hybrid" | "hybrid+vector" | "vector"` 并透传向量；`hybrid+vector` 无向量时自动退 `hybrid`，`vector` 无向量时也退 `hybrid`。
+- **`lib/index.js`**：
+  - `appendRecall`（异步上下文）先编码 query + 取新鲜 docVectors，再传入仍同步的 `recall()`；编码任何异常都只是没有向量、退纯词法。
+  - `memory_recall` 工具走**同一 strategy + 同一个 embedder**，避免「自动注入块」与「工具调用」两条通道排序漂移。
+  - `memory_stats` 新增诊断字段：`recallStrategy / embeddingEnabled / embeddingReady / embeddingFailed / embeddingCached`，用来一眼分辨「向量召回静默没开」与「正常工作」。
+  - 新增 Config：`recallStrategy`(默认 `bm25`)、`recallMinDice`(0.05)、`recallMinLcs`(2)、`embeddingEnabled`(false)、`vectorWeight`(3)、`vectorMinCos`(0.30)、`embeddingModel`、`embeddingMaxNewPerCall`(256)。**默认路径不变**：不配就是原来的 bm25。
+- **参数与实验逐字对齐**（这是 +5.32pp 能复现的前提）：生产默认值对齐 bench 验证跑——`minDice=0.05, minLcs=2, minCos=0.30, rrfK=60, vectorWeight=3`（注意 `hybridRank` 原有的 `minDice` 默认 0.2 是老的调参，向量路径由 Config 显式传 0.05）。
+- **等价性闸门 `bench/verify-vector-equivalence.mjs`**：随机 400 语料 × 4 组配置 = **1600 组排序**，生产 `hybridRank` 与 bench 的 `hybridPlusVectorRank`（就是产出 +5.32pp 的那份）**逐条一致**。跑：`node bench/verify-vector-equivalence.mjs`。
+- **端到端冒烟 `bench/smoke-stage1.mjs`**（真模型）：词法 0 命中的「我爸多大」→ 融合捞回「24 岁」；精确标识符 `retainTokens` 仍居首；增量预热、rev 失效重编码、缺依赖退纯词法全部通过。
+- **测试**：新增 `test/vector-recall.test.js`（11 条），覆盖 `cosine`/`vectorRank`、无向量零回归、语义补盲、**权重确实乘上去**、`recall()` 透传、`indexText` 一致、缺依赖兜底。全量 **449 项 / 448 通过 / 0 失败 / 1 跳过**。
+- **诚实边界**（不掩盖）：
+  - 只测 6 个中文社交闲聊人物、`bge-small-zh-v1.5` q8 单一模型；换模型/换语种/换领域**必须重测 w**。
+  - 有 **9 题退化（1.84%）**，集中在 P16/P17/P20/P12 这类「同一事实多种措辞、证据碎」的人物——向量偶尔把弱语义邻居挤到第 1 名。是已知残留，未做「词法保护位」优化。
+  - **纯向量不可用**（P20 精确标识符会崩），向量只能**补充**词法，不能替代。
+  - 时延：编码器常驻 + 每步编码 query（约 2ms）+ 检索（约 3ms）；首次冷加载模型约 0.3–7s（本地缓存），已做成后台预热不阻塞。
+- **发布形态**：`files` 仍只有 `cordis.patch.yml` + `lib/`；模型不进包（运行时下载 + 本地缓存）。版本 `0.3.0` → `0.4.0`。
+
+#### 已在 production 启用（2026-11-26，本机 desktop profile 验收）
+
+> 阶段 1 从「默认关闭的可选代码」变成「一个真实 profile 里正在工作的第 4 路信号」。
+
+- **部署四件套**（详见 README「怎么开启」）：① profile 副本为 0.4.0（与源码逐文件 SHA256 全等）；② `@huggingface/transformers@4.3.2` + `onnxruntime-node` 已就位（`nodeLinker: hoisted`，由 `file:` 依赖的 `pnpm install` 带出）；③ `bge-small-zh-v1.5` 缓存于 `~/.dsh-memory-models`（23MB）；④ `cordis.patch.yml`：`recallStrategy: hybrid+vector`、`embeddingEnabled: true`、`vectorWeight: 3`、`vectorMinCos: 0.30`、`recallMinDice: 0.05`。
+- **上线验收（`memory_stats` 实测，重启后回读）**：`embeddingReady: true`、`embeddingFailed: false`、`recallStrategy: "hybrid+vector"`、`embeddingCached: 256`、`recallAttempts: 1`——即模型已常驻并完成首批编码，不是「配了没生效」。
+- **生产路径端到端**：词法 0 命中的「我爸多大年纪了？」→ 融合召回捞出「24 岁」并居首；精确标识符 `retainTokens` 仍稳居 top1（无退化）。
+- **实测开销（709 条真实 LTM，稳态中位数）**：整段召回 **约 33 ms/步（p95 ≈ 63 ms）**，其中**向量路只新增约 7 ms**，其余是原有词法开销；模型+向量常驻约 **130 MB**；冷加载 0.2–0.5 s（本地缓存，后台预热）。
+- **数字口径更正**：早前记录的「每步 4.6 ms」是**小规模微基准**（几百条、仅计编码+检索差值），不是 709 条上的整段耗时——以本节的 33 ms / p95 63 ms 为准，避免后续误读为「几乎零开销」。
+- **测试基线**：全量 **449 项 / 448 通过 / 0 失败 / 1 跳过**（27 个 `*.test.js`）。
+
+### Fixed — 真实召回链路召回率 0%（两处断链，同一个病根）
+
+> **一句话**：这套召回在**真实链路上是 0%**，不是 45%。正确答案在候选里（35%），但模型看到的块里从来没有它。
+
+- **怎么发现的**：先前用「复刻的理想臂」（8k 预算、不截断）量到 45%–55%，那是**上界**，不是实际能力。这次改成驱动**插件自己的生产路径**（`fetchCandidates → recallFromCandidates`）跑 MemoryAgentBench AR+CR（各 50 题、共 100 题），一量就露馅：`recall = 0.0%`。
+- **关键对照数据**：
+  - `inSelectedBeforeExcerpt = 35%` —— 答案**确实进了**候选集；
+  - `answer-in-first-600-chars = 0/50` —— 但渲染出来的 600 字里**一次都没有**答案。
+  - 这是「排序完美、召回为零」的典型签名：检索层没错，输出层把答案裁掉了。
+- **根因（两处，同一个病根：预算按「模型看不到的全文」计费）**：
+  1. **`excerpt()` 永远取事件开头**。被召回的事件是**一整个 turn / 一次工具结果**，普遍 8–10 KB；而答案坐在该事件的**第 837–8926 字符**处，头 600 字根本够不着。
+  2. **`selectRecall` 按事件完整全文计 token**（10 KB ≈ 3600 tok）。`budget = 1200` 时**永远只进 1 条**（且第一条即使超预算也强制放行），于是 `eventChars` 上限与 `topK` 全部**沦为死代码**。
+- **修复**（`lib/session-recall.js`，仅此一个文件）：
+  1. 新增 `excerptAround(text, limit, terms)`：按查询词**类 IDF 加权**（词越长、在本文中越罕见权重越高）选出最佳命中点，把窗口**居中**切在命中词上，起点就近对齐句读边界，两端以 `…` 标记为切片；无 `terms` 或无命中时**回落到原头部截断**（向后兼容）。
+  2. `fetchCandidates` 把 ranker 实际使用的 `terms` 带到每一行；`toCandidate` 透传 `terms`（缺失时不加字段，老调用方行为不变）。
+  3. `selectRecall` 改为**按实际渲染的摘录计费**，并按**剩余预算自适应**每条 `eventChars`（下限 200，剩余不够一个有效片段就 `break`），选中项携带 `excerptChars`。
+  4. `renderRecallBlock` 优先使用 `item.excerptChars`，保证**预算记账与实际渲染一致**。
+- **效果（同一批 100 题、同参数对照）**：
+
+  | 口径 | 总召回 | AR | CR |
+  |---|---|---|---|
+  | 真链路基线（修复前） | **0.0%** | 0.0% | 0.0% |
+  | 修复后（默认参数 `budget=1200, topK=5, eventChars=600`） | **45.0%** | 78% | 12% |
+  | 预算抬到 3600 | 55.0% | 82% | 28% |
+
+  **关键是：一个默认参数都没改**，45 个点全来自修 bug——不来自加预算。
+- **回归测试**（`test/session-recall.test.js` 新增 3 条，钉死这两类断链）：
+  1. 5 KB 事件、答案在中间：600 字摘录必须**含命中词**且带 `…` 切片标记；
+  2. 无 `terms` 时仍**回落到头部截断**且受上限约束（向后兼容）；
+  3. 6 条 ~8 KB 事件、`budget=1200`：必须**进得去 ≥3 条**（证明 `topK` 不再是死代码），且渲染块长度受控。
+- **全量**：`432 项 / 431 通过 / 0 失败 / 1 跳过`。
+- **部署**：`lib/session-recall.js` 已同步到 profile 内置副本 `~/.dsh/profiles/desktop/node_modules/dsh-memory/lib/`（旧版留 `.bak-before-recallfix`），并对安装副本做了加载冒烟测试（`excerptAround` 导出正常、长事件里的 needle 能被 600 字摘录抓到、块长在预算内）。**仍需重启桌面端**：运行中的进程还在跑旧代码。
+- **剩余短板（如实记录，不是待办借口）**：
+  - **CR 12% 是任务属性**：多跳问答的答案与问题**没有字面重合**，纯词法打分天然够不着；抬预算可到 28%，但仍显著低于 AR。
+  - **AR 排序天花板约 86%**：约 14% 的题在 `topK=5` 内根本没有正确块，再往上需要**语义检索（embedding）**，不是调参能解决。
+  - `budget=1200` 是 `plan` 侧 D12 的硬约束，本次**未动**；若要更高召回需显式放宽 recall 区预算。
 
 ## [0.3.0] - 2026-11-13
 
