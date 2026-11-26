@@ -4,6 +4,23 @@
 
 ## [Unreleased]
 
+### Added — v14：`memory_propose_self` —— 模型提议、用户一锤定音的「自我认知」写入
+
+> **一句话**：以前模型对自我认知只有读权限，用户说「以后 Word 都用宋体小四」只能靠人自己开设置页手敲。现在模型可以先出一份**提案**（不写盘），用户点头后一句话落盘。写入链路复用设置页同一个 `writeSelfOverride`（含 revision 乐观锁），两个入口不会互相覆盖。
+
+- **新增 `lib/self-tool.js`**（约 300 行，纯对象、可脱离宿主单测）：
+  - **两段式，不是一次性写**。DSH 工具注册表没有 elicitation/确认钩子（已核 `dsh-tools` 无此表面），所以「一键确认」按 `memory_organize` 同款协议实现：先不带 `apply` 调用 → 只返回提案（`action:"proposed"`，**零写盘**）；用户明确同意后再带 `apply:true` → 落盘（`action:"applied"`）。这样既守住 `renderSelf` 尾部那句「模型只能提议」的契约，又不需要用户手敲。
+  - **增量合并，不整体回传**。设置页的 `/self.update` 要整份节点数组，让模型回传整份 = 一次截断就静默删掉用户的人格文本。本工具只接收它要改的那一条，自己「读 → 合并 → 写」，`expectedRevision` 做并发保护（陈旧 revision 被拒而不是覆盖）。
+  - **同标题即更新**。标题（小写比较）已存在则原地改 `body`/`kind`，不新增——同一个偏好说两遍不会变成两条节点。
+  - **节点数硬上限 24**。`renderSelf` 无预算无淘汰、每轮全量注入，不加闸「再加一条偏好」会把人格写成一面墙。满了明确拒绝并提示去设置页合并/删除。
+  - 长度守卫沿用 `tree.js` 的 `MAX_TITLE(120)` / `MAX_BODY(600)`；kind 非法回落 `preference`。
+- **`lib/index.js`**：在 `selfEnabled === true` 时注册该工具；注册失败**fail-soft**（写 `~/.dsh/storages/memory-self-tool-register-error.txt` 并从日志告警），绝不拖垮 `memory_stats`/`memory_save`/召回等其它工具。
+- **验证（不是「看起来对」）**：
+  - 新增 `test/self-tool.test.js` 8 条：提案零写盘 / 应用写盘并 bump revision+标记需重启 / 同标题更新不增数 / 满 24 拒绝且零写盘 / kind 回落 / 超长正文拒绝 / 陈旧 revision 被拒。
+  - **用 asar 里的真实 `@deepseek-ai/dsh-tools` 跑 `defineTool` 编译通过**（`parameterSchemaSpecToJsonSchema` 输出 `required:["title","body"]`，`defineTool` 返回工具对象），并加了反例证明 `required:false` 会抛 `parameters.x.required must be true when present`——说明这个「静默不激活」的坑确实存在且本工具没踩。上一次因 `required:false` 导致「1 entry did not activate」的教训在此固化。
+  - 全量 **464 项 / 463 通过 / 0 失败 / 1 跳过**（新增 8 条）。
+- **已知行为**：写入后**本会话不生效**，需重启（self 发布路径读盘、不实时刷；与设置页编辑一致）。
+
 ### Added — v13：侧栏「上下文组成」与 LTM 页支持展开看全文
 
 > **一句话**：之前两处都看不全——LTM 页**根本没把正文发出来**（只发 `title.slice(0,80)` + 80 字摘要），侧栏则被 `preview.slice(0,160)` + CSS 单行省略裁掉。现在两处都能点击就地展开完整原文（限高内部滚动、保留换行缩进）。
