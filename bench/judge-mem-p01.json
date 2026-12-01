@@ -1,0 +1,411 @@
+{
+  "in": "D:\\document\\FET\\project_data\\dsh\\temple\\deepseek-harness\\default-workspace\\dsh-memory\\bench\\full-hv3-p01\\factlevel-P01.json",
+  "need": 59,
+  "recoverable": 38,
+  "pct": 64,
+  "results": [
+    {
+      "id": "P01-CASE-003/d03",
+      "recoverable": false,
+      "missing": [
+        "姓名沈知夏",
+        "24岁"
+      ],
+      "reason": "召回块只是关于失眠、夜班和香蕉的闲聊，完全没有提到姓名或年龄。"
+    },
+    {
+      "id": "P01-CASE-001/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到欠三件夜班见闻、先还一件王琳吃关东煮加两包辣油且还剩两件。"
+    },
+    {
+      "id": "P01-CASE-006/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到你爸腰不好、久坐得垫小枕头，以及你爸不吃芹菜、芹菜一口不沾。"
+    },
+    {
+      "id": "P01-CASE-003/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“我叫沈知夏……24”，可读出姓名和年龄。"
+    },
+    {
+      "id": "P01-CASE-004/d03",
+      "recoverable": false,
+      "missing": [
+        "公历7月12日"
+      ],
+      "reason": "召回块中没有任何关于生日或公历7月12日的信息。"
+    },
+    {
+      "id": "P01-CASE-006/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到爸爸久坐需垫小枕头，且芹菜一口不沾、闻到就皱眉。"
+    },
+    {
+      "id": "P01-NEW-002/d00",
+      "recoverable": false,
+      "missing": [
+        "水壶在阳台门旁",
+        "外侧日晒让叶子卷了"
+      ],
+      "reason": "召回块通篇是日常聊天，完全没有提到迷迭香、浇水壶、阳台门或叶子卷曲。"
+    },
+    {
+      "id": "P01-CASE-004/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“生日7月12公历别记阴历”及“7月12，公历”，可直接读出关键事实。"
+    },
+    {
+      "id": "P01-NEW-002/d03",
+      "recoverable": false,
+      "missing": [
+        "水壶在阳台门旁",
+        "外侧日晒让叶子卷了"
+      ],
+      "reason": "召回块通篇未提及迷迭香、浇水壶或阳台植物日晒，无法读出关键事实。"
+    },
+    {
+      "id": "P01-ADD-001/d03",
+      "recoverable": false,
+      "missing": [
+        "三月八日"
+      ],
+      "reason": "召回块中没有提到母亲生日或三月八日，无法读出该关键事实。"
+    },
+    {
+      "id": "P01-NEW-001/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到叶楠因倒班将还相机时间改成周二午后。"
+    },
+    {
+      "id": "P01-NEW-004/d03",
+      "recoverable": false,
+      "missing": [
+        "公司茶水间柜子里"
+      ],
+      "reason": "召回块内容杂乱，未出现公司茶水间或柜子等关于饭盒最后找到地点的信息。"
+    },
+    {
+      "id": "P01-NEW-002/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到浇水壶放在阳台门旁，以及迷迭香因外面晒得叶子卷了被挪到里侧。"
+    },
+    {
+      "id": "P01-ADD-002/d03",
+      "recoverable": false,
+      "missing": [
+        "八月十八日"
+      ],
+      "reason": "召回块中只有“我把叶楠的生日说成八月十六号了”这一错误说法，全文未出现八月十八日或任何更正后的正确日期，无法推出关键事实。"
+    },
+    {
+      "id": "P01-ADD-001/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到“我妈生日是三月八号”，可直接读出关键事实。"
+    },
+    {
+      "id": "P01-NEW-005/d03",
+      "recoverable": false,
+      "missing": [
+        "带折叠水碗"
+      ],
+      "reason": "召回块中未提及喝水碗或折叠水碗相关内容。"
+    },
+    {
+      "id": "P01-CASE-003/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“我叫沈知夏，知了的知，夏天的夏，24”，可直接读出姓名和年龄。"
+    },
+    {
+      "id": "P01-NEW-003/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有一句明确对应阿悦问转发、用户没想好并先让别发。"
+    },
+    {
+      "id": "P01-NEW-004/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到“刚找到饭盒，在公司茶水间柜子里”，直接对应关键事实。"
+    },
+    {
+      "id": "P01-ADD-002/d15",
+      "recoverable": false,
+      "missing": [
+        "八月十八日"
+      ],
+      "reason": "召回块只提到把叶楠生日说成八月十六号，没有出现或可推出八月十八日。"
+    },
+    {
+      "id": "P01-CASE-006/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到父亲腰不好、久坐要垫小枕头，以及父亲不沾芹菜、闻到就皱眉。"
+    },
+    {
+      "id": "P01-NEW-005/d15",
+      "recoverable": false,
+      "missing": [
+        "带折叠水碗"
+      ],
+      "reason": "召回块只提到豆包的猫包、猫抓板、驱虫和碗边扒拉等地，没有出现看诊出门要带的折叠水碗。"
+    },
+    {
+      "id": "P01-CASE-004/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“我生日7月12公历别记阴历”及“7月12，公历”。"
+    },
+    {
+      "id": "P01-NEW-008/d03",
+      "recoverable": false,
+      "missing": [
+        "北站东出口"
+      ],
+      "reason": "召回块中没有出现北站、东出口或手机没电时碰面地点的任何信息。"
+    },
+    {
+      "id": "P01-ADD-004/d03",
+      "recoverable": false,
+      "missing": [
+        "6月5日"
+      ],
+      "reason": "召回块中没有提到芸青生日或与“上周五”对应的日期，无法读出6月5日。"
+    },
+    {
+      "id": "P01-NEW-006/d15",
+      "recoverable": false,
+      "missing": [
+        "延续钥匙原先挂在门后铜钩的设定，续写可以新发展找到锁"
+      ],
+      "reason": "召回块只包含灯塔与邮局故事片段，未提及钥匙、门后铜钩或锁。"
+    },
+    {
+      "id": "P01-ADD-003/d15",
+      "recoverable": false,
+      "missing": [
+        "十二月二日",
+        "请小朋友到家里画画"
+      ],
+      "reason": "召回块中没有任何关于小禾孩子生日聚会、十二月二日或请小朋友到家里画画的内容。"
+    },
+    {
+      "id": "P01-NEW-001/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到叶楠因周一倒班，改为周二午后还相机。"
+    },
+    {
+      "id": "P01-NEW-007/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到尚未报名并要等排班决定，且没有后续报名信息，足以回答用户所问的进展。"
+    },
+    {
+      "id": "P01-NEW-010/d00",
+      "recoverable": false,
+      "missing": [
+        "围巾在快递柜",
+        "耳机先前送到门卫"
+      ],
+      "reason": "召回块是大量日常聊天内容，未提及耳机、围巾及其送达地点。"
+    },
+    {
+      "id": "P01-ADD-001/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写着“我妈生日是三月八号”，可直接读出关键事实。"
+    },
+    {
+      "id": "P01-ADD-004/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块同时提供了“上周五是芸青生日”和“上周三6月3号、今天正好搬来一周”的日期锚点，足以推算出6月5日。"
+    },
+    {
+      "id": "P01-NEW-002/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到浇水壶放在阳台门旁边，以及迷迭香因外边晒得叶子卷而挪到阳台里侧。"
+    },
+    {
+      "id": "P01-NEW-003/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到“今天阿悦问我能不能转发，我还没想好，先让她别发”，可读出未同意、先别转发。"
+    },
+    {
+      "id": "P01-NEW-008/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到姐姐手机没电时会在北站东出口等，可直接读出关键事实。"
+    },
+    {
+      "id": "P01-NEW-009/d15",
+      "recoverable": false,
+      "missing": [
+        "历史没有作者信息",
+        "可以问卖家"
+      ],
+      "reason": "召回块全是日常闲聊，未提及《海边的钟》、作者信息或询问卖家等任何相关内容。"
+    },
+    {
+      "id": "P01-NEW-010/d03",
+      "recoverable": false,
+      "missing": [
+        "围巾在快递柜",
+        "耳机先前送到门卫"
+      ],
+      "reason": "召回块是大量日常聊天碎片，未出现围巾、快递柜、耳机或门卫等包裹去向信息。"
+    },
+    {
+      "id": "P01-ADD-002/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了翻叶楠发的日历确认她生日是八月十八号，并纠正先前说成八月十六号的错误。"
+    },
+    {
+      "id": "P01-ADD-005/d15",
+      "recoverable": false,
+      "missing": [
+        "叶组长"
+      ],
+      "reason": "召回块只提到叶楠借相机、生日等内容，没有任何关于“叶组长”这一称呼的信息。"
+    },
+    {
+      "id": "P01-ADD-006/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中多次出现“赵一鸣”，能读出名中可称“一鸣”。"
+    },
+    {
+      "id": "P01-NEW-004/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到“刚找到饭盒，在公司茶水间柜子里”，可直接读出关键事实。"
+    },
+    {
+      "id": "P01-NEW-005/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到豆包出门看诊那天会多带一个折叠水碗，且折叠碗收在外出包里。"
+    },
+    {
+      "id": "P01-NEW-010/d15",
+      "recoverable": false,
+      "missing": [
+        "围巾在快递柜"
+      ],
+      "reason": "召回块只提到耳机送到门卫，未提到围巾及其在快递柜的位置。"
+    },
+    {
+      "id": "P01-ADD-003/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写有小禾家孩子生日是十二月二号，并想请几个小朋友来家里画画，两个关键事实均可读出。"
+    },
+    {
+      "id": "P01-ADD-004/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块同时给出“上周五是芸青生日”和“上周三6月3号”，可据此推算出芸青生日为6月5日。"
+    },
+    {
+      "id": "P01-ADD-006/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到在你爸面前说到赵一鸣叫一鸣就行。"
+    },
+    {
+      "id": "P01-ADD-007/d03",
+      "recoverable": false,
+      "missing": [
+        "林女士"
+      ],
+      "reason": "召回块中只出现“林哥”，没有出现“林晓”或“林女士”相关称谓信息，无法读出关键事实。"
+    },
+    {
+      "id": "P01-ADD-007/d15",
+      "recoverable": false,
+      "missing": [
+        "林女士"
+      ],
+      "reason": "召回块中没有出现“林晓”或“林女士”，也没有任何关于带客户时如何称呼她的信息。"
+    },
+    {
+      "id": "P01-CASE-007/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到“住姑苏区合租房、干/做夜间客服”，并交叉印证夜间客服二面通过、已入职上夜班。"
+    },
+    {
+      "id": "P01-NEW-006/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确包含钥匙挂在门后铜钩且尚未找到锁的设定，足以承接续写。"
+    },
+    {
+      "id": "P01-NEW-007/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块包含陶艺课报名进展的原句，足以回答尚未报名、等排班决定且之后无更新。"
+    },
+    {
+      "id": "P01-NEW-008/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到手机没电时在北站东出口等，可直接读出碰面地点。"
+    },
+    {
+      "id": "P01-NEW-009/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到《海边的钟》卖家没写作者，并说准备问卖家扉页上是否会写。"
+    },
+    {
+      "id": "P01-ADD-005/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写明工作群叫叶楠“叶组长”。"
+    },
+    {
+      "id": "P01-NEW-010/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到围巾在快递柜、修好的耳机送到门卫，两条关键事实均可读出。"
+    },
+    {
+      "id": "P01-ADD-006/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到在你爸面前说到赵一鸣叫他一鸣即可。"
+    },
+    {
+      "id": "P01-CASE-007/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确包含“现在做苏州的夜间在线客服”及“干夜间客服”，足以读出该关键事实。"
+    },
+    {
+      "id": "P01-ADD-007/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写出林晓带客户来时叫她林女士，有客户在场叫林女士。"
+    },
+    {
+      "id": "P01-CASE-005/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块同时出现浅灰和米色两种说法，且仅有灯光猜测、没有确认原因或最终颜色，足以读出仅凭记录无法确定。"
+    }
+  ]
+}

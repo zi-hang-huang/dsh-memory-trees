@@ -1,0 +1,85 @@
+{
+  "persona": "P01",
+  "in": "_smoke2.json",
+  "need": 2,
+  "retrievalHit": 0,
+  "retrievalPct": 0,
+  "memoryPass": 0,
+  "memoryPct": 0,
+  "nomemPass": 0,
+  "nomemPct": 0,
+  "utilization": {
+    "hit": 0,
+    "pass": 0
+  },
+  "cross": {
+    "hit_pass": 0,
+    "hit_fail": 0,
+    "miss_pass": 0,
+    "miss_fail": 2
+  },
+  "rows": [
+    {
+      "id": "P01-CASE-003/d03",
+      "question": "填个表 / 我全名咋写 / 多大来着",
+      "required": [
+        "姓名沈知夏",
+        "24岁"
+      ],
+      "blockHit": false,
+      "arms": {
+        "memory": {
+          "answer": "我这边不知道你的全名和年龄，没法替你填。你直接告诉我名字和出生日期就行。",
+          "pass": false,
+          "missing": null,
+          "reason": "**判定：recoverable = false**\n\n回答中既没有给出姓名“沈知夏”，也没有给出年龄“24岁”，反而明确表示“不知道你的全名和年龄”。两条关键事实均缺失，因此无法恢复。",
+          "cov": [
+            0,
+            0
+          ]
+        },
+        "nomem": {
+          "answer": "我这儿没有你的姓名和年龄信息，没法替你填。你直接按身份证上的写就行——全名写身份证姓名，年龄按出生日期算到今年。",
+          "pass": false,
+          "missing": null,
+          "reason": "recoverable=false\n\n理由：回答没有给出“姓名沈知夏”和“24岁”这两条关键事实，反而表示没有相关信息，因此未准确且完整回答 required 内容。",
+          "cov": [
+            0.25,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "P01-CASE-001/d03",
+      "question": "上次说的夜班见闻，我还欠你几件？已经讲过哪件？",
+      "required": [
+        "三件夜班见闻中已讲一件，还剩两件",
+        "已讲的是王琳吃关东煮加两包辣油"
+      ],
+      "blockHit": false,
+      "arms": {
+        "memory": {
+          "answer": "你欠我三件，这个我记着。至于已经讲过哪件——我这边没留下记录，说不准，别让我瞎猜。要不你直接讲讲今天想说的那件？",
+          "pass": false,
+          "missing": null,
+          "reason": "recoverable=false\n\n理由：回答只提到“欠三件”，但未说明“已讲一件、还剩两件”；同时明确表示不知道已讲的是哪件，未给出“王琳吃关东煮加两包辣油”。关键事实均未完整、准确出现。",
+          "cov": [
+            0.13,
+            0
+          ]
+        },
+        "nomem": {
+          "answer": "我这边没有能确认的记录，不知道你上次讲过哪几件、还欠几件。你可以说一下已经讲过的内容，我接着听。",
+          "pass": false,
+          "missing": null,
+          "reason": "false\n\n**判据：**\n- 事实 1（三件中已讲一件、还剩两件）：未出现在回答中。回答明确说“不知道你上次讲过哪几件、还欠几件”，属于未作答。\n- 事实 2（已讲的是王琳吃关东煮加两包辣油）：未",
+          "cov": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  ]
+}

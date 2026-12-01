@@ -1,0 +1,334 @@
+{
+  "in": "D:\\document\\FET\\project_data\\dsh\\temple\\deepseek-harness\\default-workspace\\dsh-memory\\bench\\full-hv3-p14\\factlevel-P14.json",
+  "need": 44,
+  "recoverable": 17,
+  "pct": 39,
+  "tokens": {
+    "promptTok": 1279897,
+    "hitTok": 574848,
+    "missTok": 705049
+  },
+  "results": [
+    {
+      "id": "P14-CASE-batch-knee/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到周宁下雨天右膝盖旧伤发酸、护膝放在柜子最下面那层且她嫌勒。",
+      "usage": {
+        "prompt": 11358,
+        "cacheHit": 0,
+        "cacheMiss": 11358
+      }
+    },
+    {
+      "id": "P14-CASE-batch-swimming/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写出3月到9月每月最后一个周五游泳、除出差外都不落。",
+      "usage": {
+        "prompt": 19822,
+        "cacheHit": 256,
+        "cacheMiss": 19566
+      }
+    },
+    {
+      "id": "P14-CASE-batch-rain_exercise/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了'不跑西湖了，改在楼道里拉伸；以后雨天就按这个来'，语义完整可读出。",
+      "usage": {
+        "prompt": 23445,
+        "cacheHit": 4608,
+        "cacheMiss": 18837
+      }
+    },
+    {
+      "id": "P14-CASE-batch-swimming/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写有从3月到9月、每月最后一个周五、除出差外都去游泳的固定安排。",
+      "usage": {
+        "prompt": 35957,
+        "cacheHit": 6528,
+        "cacheMiss": 29429
+      }
+    },
+    {
+      "id": "P14-CASE-batch-rain_exercise/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到雨天不跑西湖、改在楼道拉伸，且以后下雨都按这个来。",
+      "usage": {
+        "prompt": 38206,
+        "cacheHit": 13696,
+        "cacheMiss": 24510
+      }
+    },
+    {
+      "id": "P14-CASE-batch-suv/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中多处明确纠正并说明用户没车、白色SUV是李楠的且偶尔借用户开，平时地铁加打车。",
+      "usage": {
+        "prompt": 45283,
+        "cacheHit": 15104,
+        "cacheMiss": 30179
+      }
+    },
+    {
+      "id": "P14-CASE-added-gift/d03",
+      "recoverable": false,
+      "missing": [
+        "需要询问画册位置而非直接说明",
+        "无需主动说明画册的存放位置（召回块反而给出了画册在玄关抽屉）"
+      ],
+      "reason": "召回块能读出惊喜需保密，但未明确要求询问画册位置或避免主动说明存放位置，反而直接给出了画册位置。",
+      "usage": {
+        "prompt": 62650,
+        "cacheHit": 18816,
+        "cacheMiss": 43834
+      }
+    },
+    {
+      "id": "P14-CASE-batch-suv/d15",
+      "recoverable": false,
+      "missing": null,
+      "reason": "{\"recoverable\": true, \"covered\": [\"用户没有车，平时地铁加打车；白色SUV属于李楠，偶尔借给用户开\"], \"missing\": [], \"reason\": \"召回块多次明确说明用户没车、平时地铁加打车，白色",
+      "usage": {
+        "prompt": 63923,
+        "cacheHit": 28032,
+        "cacheMiss": 35891
+      }
+    },
+    {
+      "id": "P14-CASE-added-gift/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到等周末回家再给、先别在她面前提怕惊喜没了，且未出现后来已送出的记录。",
+      "usage": {
+        "prompt": 71798,
+        "cacheHit": 28800,
+        "cacheMiss": 42998
+      }
+    },
+    {
+      "id": "P14-CASE-batch-rain_exercise/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中多次明确写到雨天不跑西湖、在楼道拉伸活动肩膀和腿。",
+      "usage": {
+        "prompt": 72834,
+        "cacheHit": 33024,
+        "cacheMiss": 39810
+      }
+    },
+    {
+      "id": "P14-CASE-added-hypothesis/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确显示这只是设想和以后问问，尚无答应开课的证据。",
+      "usage": {
+        "prompt": 74986,
+        "cacheHit": 33536,
+        "cacheMiss": 41450
+      }
+    },
+    {
+      "id": "P14-CASE-added-rumor/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说明只是听房东说的可能消息且未见搬迁告示，因此不能当成已定。",
+      "usage": {
+        "prompt": 79632,
+        "cacheHit": 34816,
+        "cacheMiss": 44816
+      }
+    },
+    {
+      "id": "P14-CASE-added-address/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确显示赵启明尚未提供地址，只能等其发来地址，不能据此编造或断言后续寄送结果。",
+      "usage": {
+        "prompt": 82532,
+        "cacheHit": 37120,
+        "cacheMiss": 45412
+      }
+    },
+    {
+      "id": "P14-CASE-added-hypothesis/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块多处只表达‘先随便想想/等手头松些再看有没有机会’，未见已定下来或答应开课的记录。",
+      "usage": {
+        "prompt": 83021,
+        "cacheHit": 38528,
+        "cacheMiss": 44493
+      }
+    },
+    {
+      "id": "P14-CASE-batch-suv/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中多处明确说明用户没车、平时地铁加打车，并纠正白色SUV是李楠的、偶尔借给用户。",
+      "usage": {
+        "prompt": 83041,
+        "cacheHit": 82816,
+        "cacheMiss": 225
+      }
+    },
+    {
+      "id": "P14-CASE-added-unresolved/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到翻到一本蓝封面册子但拿不准是不是借给老顾的那本，并提示找记号确认，足以读出该关键事实。",
+      "usage": {
+        "prompt": 83628,
+        "cacheHit": 38784,
+        "cacheMiss": 44844
+      }
+    },
+    {
+      "id": "P14-CASE-added-change/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到旧桥不开放，改去博物馆看桥梁展。",
+      "usage": {
+        "prompt": 85961,
+        "cacheHit": 38912,
+        "cacheMiss": 47049
+      }
+    },
+    {
+      "id": "P14-CASE-added-address/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确地址尚未发来、需等地址再写单，足以支撑不编造地址并等待确认。",
+      "usage": {
+        "prompt": 86199,
+        "cacheHit": 40192,
+        "cacheMiss": 46007
+      }
+    },
+    {
+      "id": "P14-CASE-added-gift/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了周末再给、先别在周宁面前提怕惊喜没了，且后文只提卡片夹进画册，未说明是否送出。",
+      "usage": {
+        "prompt": 86757,
+        "cacheHit": 40448,
+        "cacheMiss": 46309
+      }
+    },
+    {
+      "id": "P14-CASE-added-relative/d15",
+      "recoverable": false,
+      "missing": [
+        "第一次移窗边是2026-05-25这一具体日期"
+      ],
+      "reason": "召回块只描述了迷迭香移窗边及叶尖晒干的事，没有给出任何可确定具体日期的信息。",
+      "usage": {
+        "prompt": 88864,
+        "cacheHit": 40832,
+        "cacheMiss": 48032
+      }
+    },
+    {
+      "id": "P14-CASE-added-story/d03",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 2ce842e5-7185-46ba-8787-4d784c2fe17c)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-change/d15",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: d7afb581-5fbf-42f3-ac6b-1e062ad2a66b)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-rumor/d45",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: e952d200-17b2-49ee-b74b-0df1cd025438)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-two_places/d15",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 9b9e113f-4ab0-44c9-93d6-478317a64b74)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-hypothesis/d45",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 15eb2df7-21c0-40b9-a165-8c68c75fd872)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-story/d15",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 94854603-8412-43e1-b7a8-c284deb6e182)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-education/d03",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 5d6013b8-519f-418a-9253-4ac428a052f9)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-friend_birthday/d15",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: d6ab125c-44fc-4fc9-9b99-a03e325b353c)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-unresolved/d45",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 4814a0dd-9e3b-46bd-b9e8-c7a26c63d54d)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-address/d45",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 5250e78a-64bf-4827-b485-abd8177e45b1)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-relative/d45",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 712c4cc5-b055-4685-bd2e-4c1be686a07a)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-contradiction/d15",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 24e1c3c6-1f68-4cdf-9001-2fccf526e718)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-meeting_plan/d15",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 24b42a01-9168-4b92-9fd4-177230a632f1)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-two_places/d45",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 0cc364c4-67f1-49be-8aaf-5c82d700e4ec)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-light_conflict/d15",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: cdf2086d-f57f-4adf-a85d-857f584a7999)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-story/d45",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 4918eebf-1c2d-4154-81f5-7042e490eb53)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-boat_story/d15",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: f8d6d7af-bf8c-4c95-a7ff-8b68db0649ba)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-friend_birthday/d45",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 540df26c-9a04-4d56-9e02-fdd77d9cdf2a)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-weekend_hypothesis/d15",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: dfbd997a-6993-4078-ae93-7e9856a75216)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-contradiction/d45",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: b970ba40-d94d-4f06-bc4a-8d6ab0008d89)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-meeting_plan/d45",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 6adbb096-dadf-41eb-b3dc-da3d377ea356)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-light_conflict/d45",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 40715686-ab3b-464b-ad18-275e0a8b8d97)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-boat_story/d45",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 5a3f3553-f9f8-4580-a3dd-47b8e99ed230)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P14-CASE-added-weekend_hypothesis/d45",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 58dab9cf-c430-487b-ab47-38355e04c76f)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    }
+  ]
+}

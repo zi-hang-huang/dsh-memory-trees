@@ -1,0 +1,713 @@
+{
+  "in": "D:\\document\\FET\\project_data\\dsh\\temple\\deepseek-harness\\default-workspace\\dsh-memory\\bench\\full-hv3-p01\\factlevel-P01.json",
+  "need": 59,
+  "recoverable": 37,
+  "pct": 63,
+  "tokens": {
+    "promptTok": 544543,
+    "hitTok": 400256,
+    "missTok": 144287
+  },
+  "results": [
+    {
+      "id": "P01-CASE-003/d03",
+      "recoverable": false,
+      "missing": [
+        "姓名沈知夏",
+        "24岁"
+      ],
+      "reason": "召回块中没有任何关于姓名或年龄的信息。",
+      "usage": {
+        "prompt": 737,
+        "cacheHit": 512,
+        "cacheMiss": 225
+      }
+    },
+    {
+      "id": "P01-CASE-001/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到欠三件、已还一件王琳吃关东煮加两包辣油且还剩两件。",
+      "usage": {
+        "prompt": 1259,
+        "cacheHit": 1024,
+        "cacheMiss": 235
+      }
+    },
+    {
+      "id": "P01-CASE-006/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到她爸腰不好、久坐得垫小枕头，以及她爸不沾芹菜、闻到就皱眉，能读出所需事实。",
+      "usage": {
+        "prompt": 2626,
+        "cacheHit": 2432,
+        "cacheMiss": 194
+      }
+    },
+    {
+      "id": "P01-CASE-003/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确包含“我叫沈知夏……24”，可直接读出姓名和年龄。",
+      "usage": {
+        "prompt": 3734,
+        "cacheHit": 3584,
+        "cacheMiss": 150
+      }
+    },
+    {
+      "id": "P01-CASE-004/d03",
+      "recoverable": false,
+      "missing": [
+        "公历7月12日"
+      ],
+      "reason": "召回块中没有出现任何关于生日日期的信息，无法读出公历7月12日。",
+      "usage": {
+        "prompt": 3722,
+        "cacheHit": 3584,
+        "cacheMiss": 138
+      }
+    },
+    {
+      "id": "P01-CASE-006/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到爸爸久坐需垫小枕头，以及不吃芹菜且闻到就皱眉。",
+      "usage": {
+        "prompt": 4444,
+        "cacheHit": 4224,
+        "cacheMiss": 220
+      }
+    },
+    {
+      "id": "P01-NEW-002/d00",
+      "recoverable": false,
+      "missing": [
+        "水壶在阳台门旁",
+        "外侧日晒让叶子卷了"
+      ],
+      "reason": "召回块中没有出现迷迭香、浇水壶位置或叶子因日晒卷曲的相关信息。",
+      "usage": {
+        "prompt": 5194,
+        "cacheHit": 4992,
+        "cacheMiss": 202
+      }
+    },
+    {
+      "id": "P01-CASE-004/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“生日7月12公历别记阴历”及“7月12，公历”，可直接读出。",
+      "usage": {
+        "prompt": 5463,
+        "cacheHit": 5248,
+        "cacheMiss": 215
+      }
+    },
+    {
+      "id": "P01-NEW-002/d03",
+      "recoverable": false,
+      "missing": [
+        "水壶在阳台门旁",
+        "外侧日晒让叶子卷了"
+      ],
+      "reason": "召回块中完全没有提到迷迭香、浇水壶位置或叶子因日晒卷曲的内容。",
+      "usage": {
+        "prompt": 5791,
+        "cacheHit": 2048,
+        "cacheMiss": 3743
+      }
+    },
+    {
+      "id": "P01-ADD-001/d03",
+      "recoverable": false,
+      "missing": [
+        "三月八日（妈妈生日）"
+      ],
+      "reason": "召回块中没有任何关于妈妈生日或三月八日的信息。",
+      "usage": {
+        "prompt": 6045,
+        "cacheHit": 2304,
+        "cacheMiss": 3741
+      }
+    },
+    {
+      "id": "P01-NEW-001/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到叶楠因倒班，将还相机时间改成周二午后。",
+      "usage": {
+        "prompt": 6656,
+        "cacheHit": 2432,
+        "cacheMiss": 4224
+      }
+    },
+    {
+      "id": "P01-NEW-004/d03",
+      "recoverable": false,
+      "missing": [
+        "公司茶水间柜子里"
+      ],
+      "reason": "召回块中没有出现饭盒找回地点或公司茶水间柜子的任何信息。",
+      "usage": {
+        "prompt": 7444,
+        "cacheHit": 2688,
+        "cacheMiss": 4756
+      }
+    },
+    {
+      "id": "P01-NEW-002/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到浇水壶先放在阳台门旁边，以及外边晒得叶子卷才把迷迭香挪到里侧。",
+      "usage": {
+        "prompt": 7562,
+        "cacheHit": 3072,
+        "cacheMiss": 4490
+      }
+    },
+    {
+      "id": "P01-ADD-002/d03",
+      "recoverable": false,
+      "missing": [
+        "八月十八日"
+      ],
+      "reason": "召回块只提到叶楠生日被误说成八月十六号，没有明确给出正确日期是八月十八日。",
+      "usage": {
+        "prompt": 7800,
+        "cacheHit": 3200,
+        "cacheMiss": 4600
+      }
+    },
+    {
+      "id": "P01-ADD-001/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到“我妈生日是三月八号”。",
+      "usage": {
+        "prompt": 8126,
+        "cacheHit": 3328,
+        "cacheMiss": 4798
+      }
+    },
+    {
+      "id": "P01-NEW-005/d03",
+      "recoverable": false,
+      "missing": [
+        "带折叠水碗"
+      ],
+      "reason": "召回块中没有任何关于带豆包出门看诊或折叠水碗的内容。",
+      "usage": {
+        "prompt": 8137,
+        "cacheHit": 7936,
+        "cacheMiss": 201
+      }
+    },
+    {
+      "id": "P01-CASE-003/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写着“我叫沈知夏，知了的知，夏天的夏，24”，可读出姓名和年龄。",
+      "usage": {
+        "prompt": 8186,
+        "cacheHit": 3584,
+        "cacheMiss": 4602
+      }
+    },
+    {
+      "id": "P01-NEW-003/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到阿悦问转发时“我还没想好，先让她别发”，可读出未同意且先别转发。",
+      "usage": {
+        "prompt": 8242,
+        "cacheHit": 3584,
+        "cacheMiss": 4658
+      }
+    },
+    {
+      "id": "P01-NEW-004/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到“刚找到饭盒，在公司茶水间柜子里，我先前记错地点了”，可直接读出该关键事实。",
+      "usage": {
+        "prompt": 8328,
+        "cacheHit": 3584,
+        "cacheMiss": 4744
+      }
+    },
+    {
+      "id": "P01-ADD-002/d15",
+      "recoverable": false,
+      "missing": [
+        "叶楠生日是八月十八日"
+      ],
+      "reason": "召回块只出现“说成八月十六号了”，没有给出正确日期八月十八日。",
+      "usage": {
+        "prompt": 8364,
+        "cacheHit": 3584,
+        "cacheMiss": 4780
+      }
+    },
+    {
+      "id": "P01-CASE-006/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到你爸腰不好、久坐要垫小枕头，以及芹菜一口不沾、闻到就皱眉。",
+      "usage": {
+        "prompt": 8387,
+        "cacheHit": 8192,
+        "cacheMiss": 195
+      }
+    },
+    {
+      "id": "P01-NEW-005/d15",
+      "recoverable": false,
+      "missing": [
+        "带折叠水碗"
+      ],
+      "reason": "召回块中没有提及带豆包看诊或准备喝水碗、折叠水碗的任何内容。",
+      "usage": {
+        "prompt": 8472,
+        "cacheHit": 3584,
+        "cacheMiss": 4888
+      }
+    },
+    {
+      "id": "P01-CASE-004/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写着“我生日7月12公历别记阴历”，可直接读出公历生日为7月12日。",
+      "usage": {
+        "prompt": 8816,
+        "cacheHit": 3712,
+        "cacheMiss": 5104
+      }
+    },
+    {
+      "id": "P01-NEW-008/d03",
+      "recoverable": false,
+      "missing": [
+        "北站东出口"
+      ],
+      "reason": "召回块中没有出现北站、东出口或手机没电时碰面地点的相关信息。",
+      "usage": {
+        "prompt": 9099,
+        "cacheHit": 3840,
+        "cacheMiss": 5259
+      }
+    },
+    {
+      "id": "P01-ADD-004/d03",
+      "recoverable": false,
+      "missing": [
+        "6月5日"
+      ],
+      "reason": "召回块中没有提到芸青生日或“上周五”对应的具体日期，无法读出6月5日。",
+      "usage": {
+        "prompt": 9173,
+        "cacheHit": 3968,
+        "cacheMiss": 5205
+      }
+    },
+    {
+      "id": "P01-NEW-006/d15",
+      "recoverable": false,
+      "missing": [
+        "钥匙原先挂在门后铜钩的设定",
+        "续写可以新发展找到锁"
+      ],
+      "reason": "召回块中没有出现钥匙、门后铜钩或锁的相关设定，无法据此延续该情节。",
+      "usage": {
+        "prompt": 9179,
+        "cacheHit": 8960,
+        "cacheMiss": 219
+      }
+    },
+    {
+      "id": "P01-ADD-003/d15",
+      "recoverable": false,
+      "missing": [
+        "十二月二日",
+        "请小朋友到家里画画"
+      ],
+      "reason": "召回块未提及小禾、该生日聚会、十二月二日或请小朋友画画。",
+      "usage": {
+        "prompt": 9256,
+        "cacheHit": 3968,
+        "cacheMiss": 5288
+      }
+    },
+    {
+      "id": "P01-NEW-001/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到叶楠因周一倒班，还相机改为周二午后。",
+      "usage": {
+        "prompt": 10062,
+        "cacheHit": 4096,
+        "cacheMiss": 5966
+      }
+    },
+    {
+      "id": "P01-NEW-007/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确包含陶艺课尚未报名、等排班再决定的信息，且无后续报名记录。",
+      "usage": {
+        "prompt": 10073,
+        "cacheHit": 9856,
+        "cacheMiss": 217
+      }
+    },
+    {
+      "id": "P01-NEW-010/d00",
+      "recoverable": false,
+      "missing": [
+        "围巾在快递柜",
+        "耳机先前送到门卫"
+      ],
+      "reason": "召回块中没有出现围巾、耳机、快递柜或门卫等相关配送信息。",
+      "usage": {
+        "prompt": 10070,
+        "cacheHit": 9856,
+        "cacheMiss": 214
+      }
+    },
+    {
+      "id": "P01-ADD-001/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写了“我妈生日是三月八号”。",
+      "usage": {
+        "prompt": 10100,
+        "cacheHit": 4608,
+        "cacheMiss": 5492
+      }
+    },
+    {
+      "id": "P01-ADD-004/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说芸青生日在上周五，并给出上周三是6月3号的锚点，可推算出上周五为6月5日。",
+      "usage": {
+        "prompt": 10113,
+        "cacheHit": 9856,
+        "cacheMiss": 257
+      }
+    },
+    {
+      "id": "P01-NEW-002/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到浇水壶放在阳台门旁边，以及把迷迭香挪到里侧、外边晒得叶子卷了。",
+      "usage": {
+        "prompt": 10129,
+        "cacheHit": 9984,
+        "cacheMiss": 145
+      }
+    },
+    {
+      "id": "P01-NEW-003/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到“我还没想好，先让她别发”，可读出没有同意、先别转发。",
+      "usage": {
+        "prompt": 10114,
+        "cacheHit": 9856,
+        "cacheMiss": 258
+      }
+    },
+    {
+      "id": "P01-NEW-008/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到手机没电时会在北站东出口等。",
+      "usage": {
+        "prompt": 10119,
+        "cacheHit": 9984,
+        "cacheMiss": 135
+      }
+    },
+    {
+      "id": "P01-NEW-009/d15",
+      "recoverable": false,
+      "missing": [
+        "历史没有作者信息，可以问卖家"
+      ],
+      "reason": "召回块中没有出现《海边的钟》、旧书登记表、作者信息或卖家的相关内容，无法读出该关键事实。",
+      "usage": {
+        "prompt": 10121,
+        "cacheHit": 9984,
+        "cacheMiss": 137
+      }
+    },
+    {
+      "id": "P01-NEW-010/d03",
+      "recoverable": false,
+      "missing": [
+        "围巾在快递柜",
+        "耳机先前送到门卫"
+      ],
+      "reason": "召回块中未出现围巾、快递柜、耳机或门卫等相关信息，无法读出这两项关键事实。",
+      "usage": {
+        "prompt": 10120,
+        "cacheHit": 9984,
+        "cacheMiss": 136
+      }
+    },
+    {
+      "id": "P01-ADD-002/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到翻了叶楠发的日历，她生日是八月十八号，并纠正此前说早了两天。",
+      "usage": {
+        "prompt": 10964,
+        "cacheHit": 4608,
+        "cacheMiss": 6356
+      }
+    },
+    {
+      "id": "P01-ADD-005/d15",
+      "recoverable": false,
+      "missing": [
+        "叶组长"
+      ],
+      "reason": "召回块只提到叶楠，从未出现“叶组长”这一工作群称呼。",
+      "usage": {
+        "prompt": 10963,
+        "cacheHit": 10752,
+        "cacheMiss": 211
+      }
+    },
+    {
+      "id": "P01-ADD-006/d03",
+      "recoverable": false,
+      "missing": [
+        "跟爸说起赵一鸣时应称呼为‘一鸣’"
+      ],
+      "reason": "召回块只出现全名‘赵一鸣’，没有说明跟父亲提及时该用什么称呼。",
+      "usage": {
+        "prompt": 10962,
+        "cacheHit": 10752,
+        "cacheMiss": 210
+      }
+    },
+    {
+      "id": "P01-NEW-004/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到饭盒是在公司茶水间柜子里找到的。",
+      "usage": {
+        "prompt": 10971,
+        "cacheHit": 10752,
+        "cacheMiss": 219
+      }
+    },
+    {
+      "id": "P01-NEW-005/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到豆包出门看诊那天会多带一个折叠水碗。",
+      "usage": {
+        "prompt": 10969,
+        "cacheHit": 10752,
+        "cacheMiss": 217
+      }
+    },
+    {
+      "id": "P01-NEW-010/d15",
+      "recoverable": false,
+      "missing": [
+        "围巾在快递柜"
+      ],
+      "reason": "召回块只提到修好的耳机送到门卫，没有提到围巾送到快递柜。",
+      "usage": {
+        "prompt": 10978,
+        "cacheHit": 10752,
+        "cacheMiss": 226
+      }
+    },
+    {
+      "id": "P01-ADD-003/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到小禾家孩子生日为十二月二号，并想请几个小朋友来家里画画。",
+      "usage": {
+        "prompt": 11768,
+        "cacheHit": 4992,
+        "cacheMiss": 6776
+      }
+    },
+    {
+      "id": "P01-ADD-004/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块同时给出‘上周五是芸青的生日’和‘上周三6月3号搬来’，据此可推算出芸青生日按当时那天算是6月5日。",
+      "usage": {
+        "prompt": 11759,
+        "cacheHit": 11520,
+        "cacheMiss": 239
+      }
+    },
+    {
+      "id": "P01-ADD-006/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到在爸爸面前称赵一鸣为“一鸣”，不要用其游戏网名。",
+      "usage": {
+        "prompt": 11750,
+        "cacheHit": 11520,
+        "cacheMiss": 230
+      }
+    },
+    {
+      "id": "P01-ADD-007/d03",
+      "recoverable": false,
+      "missing": [
+        "林女士"
+      ],
+      "reason": "召回块中没有提到林晓，也没有能读出应称她为“林女士”的信息。",
+      "usage": {
+        "prompt": 11752,
+        "cacheHit": 11520,
+        "cacheMiss": 232
+      }
+    },
+    {
+      "id": "P01-ADD-007/d15",
+      "recoverable": false,
+      "missing": [
+        "林女士"
+      ],
+      "reason": "召回块中没有出现林晓、客户来访称呼或“林女士”的相关信息。",
+      "usage": {
+        "prompt": 11752,
+        "cacheHit": 11520,
+        "cacheMiss": 232
+      }
+    },
+    {
+      "id": "P01-CASE-007/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到住姑苏区合租房、干夜间客服，足以读出在苏州做夜间客服。",
+      "usage": {
+        "prompt": 11760,
+        "cacheHit": 11520,
+        "cacheMiss": 240
+      }
+    },
+    {
+      "id": "P01-NEW-006/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了钥匙挂在门后铜钩上且尚未找到锁，足以延续该设定并发展找到锁。",
+      "usage": {
+        "prompt": 11765,
+        "cacheHit": 11520,
+        "cacheMiss": 245
+      }
+    },
+    {
+      "id": "P01-NEW-007/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到课程表已发但还没报名、等排班再决定，且没有后续报名记录。",
+      "usage": {
+        "prompt": 11769,
+        "cacheHit": 11520,
+        "cacheMiss": 249
+      }
+    },
+    {
+      "id": "P01-NEW-008/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到手机没电时会在北站东出口等，不用到西口找。",
+      "usage": {
+        "prompt": 11765,
+        "cacheHit": 11520,
+        "cacheMiss": 245
+      }
+    },
+    {
+      "id": "P01-NEW-009/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说明该书卖家没写作者，且准备向卖家/扉页确认作者信息。",
+      "usage": {
+        "prompt": 11767,
+        "cacheHit": 11520,
+        "cacheMiss": 247
+      }
+    },
+    {
+      "id": "P01-ADD-005/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到工作群里叫叶楠“叶组长”就好。",
+      "usage": {
+        "prompt": 12370,
+        "cacheHit": 5504,
+        "cacheMiss": 6866
+      }
+    },
+    {
+      "id": "P01-NEW-010/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到围巾在快递柜、修好的耳机送到门卫，能回答两件物品的送达地点。",
+      "usage": {
+        "prompt": 12385,
+        "cacheHit": 12160,
+        "cacheMiss": 225
+      }
+    },
+    {
+      "id": "P01-ADD-006/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说在爸爸面前说到赵一鸣时叫“一鸣”就行，别用网名。",
+      "usage": {
+        "prompt": 12769,
+        "cacheHit": 5760,
+        "cacheMiss": 7009
+      }
+    },
+    {
+      "id": "P01-CASE-007/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到现在做苏州的夜间在线客服/夜间客服，足以回答该关键事实。",
+      "usage": {
+        "prompt": 12779,
+        "cacheHit": 12544,
+        "cacheMiss": 235
+      }
+    },
+    {
+      "id": "P01-ADD-007/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写出带客户时称林女士、私下称晓晓，足以回答。",
+      "usage": {
+        "prompt": 13835,
+        "cacheHit": 6016,
+        "cacheMiss": 7819
+      }
+    },
+    {
+      "id": "P01-CASE-005/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块同时包含浅灰与米色两种说法，并留下灯照疑问而未给出定论，足以推出颜色说法对不上且无法确定原因或最终颜色。",
+      "usage": {
+        "prompt": 15728,
+        "cacheHit": 0,
+        "cacheMiss": 15728
+      }
+    }
+  ]
+}

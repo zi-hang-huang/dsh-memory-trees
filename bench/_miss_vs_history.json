@@ -1,0 +1,146 @@
+{
+ "notYet": 110,
+ "presentButMissed": 14,
+ "presentItems": [
+  {
+   "id": "P01-NEW-004/d03",
+   "req": "公司茶水间柜子里",
+   "hitKey": "公司茶水间柜子里",
+   "hitTurn": 164,
+   "cutoff": 183,
+   "dist": 19,
+   "memLen": 9513,
+   "recs": 320
+  },
+  {
+   "id": "P01-NEW-008/d03",
+   "req": "北站东出口",
+   "hitKey": "北站东出口",
+   "hitTurn": 204,
+   "cutoff": 215,
+   "dist": 11,
+   "memLen": 11668,
+   "recs": 393
+  },
+  {
+   "id": "P01-ADD-005/d15",
+   "req": "叶组长",
+   "hitKey": "叶组长",
+   "hitTurn": 235,
+   "cutoff": 252,
+   "dist": 17,
+   "memLen": 14064,
+   "recs": 463
+  },
+  {
+   "id": "P01-ADD-007/d03",
+   "req": "林女士",
+   "hitKey": "林女士",
+   "hitTurn": 262,
+   "cutoff": 268,
+   "dist": 6,
+   "memLen": 15104,
+   "recs": 495
+  },
+  {
+   "id": "P01-ADD-007/d15",
+   "req": "林女士",
+   "hitKey": "林女士",
+   "hitTurn": 262,
+   "cutoff": 268,
+   "dist": 6,
+   "memLen": 15104,
+   "recs": 495
+  },
+  {
+   "id": "P12-NEW-007/d03",
+   "req": "桂花米糕",
+   "hitKey": "桂花米糕",
+   "hitTurn": 218,
+   "cutoff": 224,
+   "dist": 6,
+   "memLen": 50705,
+   "recs": 433
+  },
+  {
+   "id": "P14-CASE-added-meeting_plan/d15",
+   "req": "当时约在 2026-07-15 下午两点，于展馆门口碰面。",
+   "hitKey": "下午两点",
+   "hitTurn": 289,
+   "cutoff": 312,
+   "dist": 23,
+   "memLen": 153822,
+   "recs": 612
+  },
+  {
+   "id": "P14-CASE-added-meeting_plan/d45",
+   "req": "当时约在 2026-07-15 下午两点，于展馆门口碰面。",
+   "hitKey": "下午两点",
+   "hitTurn": 289,
+   "cutoff": 355,
+   "dist": 66,
+   "memLen": 178761,
+   "recs": 704
+  },
+  {
+   "id": "P16-CASE-added-assistant_colors/d03",
+   "req": "助手建议红色标临期、蓝色标待补、黄色标待确认。",
+   "hitKey": "蓝色标待补",
+   "hitTurn": 295,
+   "cutoff": 303,
+   "dist": 8,
+   "memLen": 36409,
+   "recs": 580
+  },
+  {
+   "id": "P17-CASE-012/d03",
+   "req": "4月10日用户要求不再叫谈女士，只叫书宁",
+   "hitKey": "只叫书宁",
+   "hitTurn": 78,
+   "cutoff": 90,
+   "dist": 12,
+   "memLen": 10711,
+   "recs": 156
+  },
+  {
+   "id": "P17-CASE-010/d03",
+   "req": "配旧粤语歌，工作电话不接，安排灵活的收屋顺序",
+   "hitKey": "配旧粤语歌",
+   "hitTurn": 74,
+   "cutoff": 94,
+   "dist": 20,
+   "memLen": 11350,
+   "recs": 165
+  },
+  {
+   "id": "P17-CASE-012/d15",
+   "req": "4月10日用户要求不再叫谈女士，只叫书宁",
+   "hitKey": "只叫书宁",
+   "hitTurn": 78,
+   "cutoff": 192,
+   "dist": 114,
+   "memLen": 26289,
+   "recs": 358
+  },
+  {
+   "id": "P17-CASE-027/d03",
+   "req": "最初小圆负责登记，后来阿梁接手",
+   "hitKey": "后来阿梁接手",
+   "hitTurn": 194,
+   "cutoff": 202,
+   "dist": 8,
+   "memLen": 27785,
+   "recs": 380
+  },
+  {
+   "id": "P17-CASE-012/d45",
+   "req": "4月10日用户要求不再叫谈女士，只叫书宁",
+   "hitKey": "只叫书宁",
+   "hitTurn": 78,
+   "cutoff": 333,
+   "dist": 255,
+   "memLen": 48396,
+   "recs": 643
+  }
+ ]
+}

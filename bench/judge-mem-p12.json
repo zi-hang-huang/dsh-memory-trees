@@ -1,0 +1,330 @@
+{
+  "in": "D:\\document\\FET\\project_data\\dsh\\temple\\deepseek-harness\\default-workspace\\dsh-memory\\bench\\full-hv3-p12\\factlevel-P12.json",
+  "need": 51,
+  "recoverable": 45,
+  "pct": 88,
+  "results": [
+    {
+      "id": "P12-CASE-001/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到接送表：周二周四梁志远接，其余都我接，足以读出所需事实。"
+    },
+    {
+      "id": "P12-NEW-001/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到面粉单价还没谈、价格等说好再落账，足以读出单价未确认并需向小唐核实。"
+    },
+    {
+      "id": "P12-CASE-001/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写了接送安排：周二周四梁志远接，其余都我接。"
+    },
+    {
+      "id": "P12-ADD-001/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到“这会儿先放原处”以及“要是下雨那天后门还是漏，我就考虑把货架往前挪”，可读出当时未挪、只是条件设想。"
+    },
+    {
+      "id": "P12-NEW-002/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确说会先按日期分堆，并提到已照此把小票先按日期分成两堆。"
+    },
+    {
+      "id": "P12-ADD-002/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到“目前还没新招早班师傅”，并有“那是以后的可能安排，这会儿还是原来的人手”作印证。"
+    },
+    {
+      "id": "P12-NEW-001/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到跟小唐确认送十袋面粉但单价还没谈、价格待说好再落账，能读出需先向小唐核实单价。"
+    },
+    {
+      "id": "P12-ADD-001/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到“这会儿先放原处”以及“要是下雨那天后门还是漏，我就考虑把货架往前挪”。"
+    },
+    {
+      "id": "P12-NEW-002/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“先按日期分堆”“先分日期”等表述，可直接回答第一步。"
+    },
+    {
+      "id": "P12-ADD-002/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写出目前没新招早班师傅，且多雇只是以后可能安排，能读出当时没有招聘只是设想。"
+    },
+    {
+      "id": "P12-NEW-003/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到“先别写到公开名单上”和“公开名单先不放电话”，足以读出不能直接公开电话号码。"
+    },
+    {
+      "id": "P12-NEW-005/d03",
+      "recoverable": false,
+      "missing": [
+        "已有报价",
+        "没有安排制作"
+      ],
+      "reason": "召回块明确说灯箱还没报价，与关键事实“已有报价”矛盾，且无法读出已进入未安排制作的状态。"
+    },
+    {
+      "id": "P12-NEW-004/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现了“晚上收摊后我想喝热的麦茶”及“晚上收完摊喝热麦茶”的表述。"
+    },
+    {
+      "id": "P12-ADD-004/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确包含了用户记忆、报价单差异以及应向师傅核实这三项关键信息。"
+    },
+    {
+      "id": "P12-ADD-003/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块直接包含两条和三条两种封条说法，并带有“先记着”“回头翻照片”等未定论信号，足以读出尚不能确定哪种正确。"
+    },
+    {
+      "id": "P12-CASE-004/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到记忆柜分三层且吵架气话全归“别碰”那层。"
+    },
+    {
+      "id": "P12-NEW-001/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了“今天先跟小唐确认了明天送十袋面粉，单价还没谈”，可直接读出关键事实。"
+    },
+    {
+      "id": "P12-ADD-001/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到“这会儿先放原处”以及“要是下雨……再考虑把货架往前挪”，可读出当时未挪、只是条件设想。"
+    },
+    {
+      "id": "P12-ADD-005/d00",
+      "recoverable": false,
+      "missing": [
+        "房东微信说已经收到钥匙",
+        "交接清单写钥匙仍由用户保管",
+        "写出请求核实的消息"
+      ],
+      "reason": "召回块只涉及后门雨棚、验收表等日常对话，完全没有钥匙交接记录或相关确认消息的内容。"
+    },
+    {
+      "id": "P12-NEW-005/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“师傅发来报价了，我让他先别排制作”以及“只是拿到报价，还没让他开始做”，可直接读出该关键事实。"
+    },
+    {
+      "id": "P12-NEW-007/d03",
+      "recoverable": false,
+      "missing": [
+        "桂花米糕"
+      ],
+      "reason": "召回块只提到桂花贝果、桂花酒酿贝果等，未出现或可读出“桂花米糕”。"
+    },
+    {
+      "id": "P12-ADD-005/d03",
+      "recoverable": false,
+      "missing": [
+        "交接清单写钥匙仍由用户保管",
+        "写出请求核实的消息"
+      ],
+      "reason": "召回块只提到房东称已收到钥匙，未涉及交接清单保管记录，也没有可直接使用的核实消息。"
+    },
+    {
+      "id": "P12-ADD-004/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中同时包含用户记忆、报价单内容和向师傅核实的建议，三条关键事实均可读出。"
+    },
+    {
+      "id": "P12-NEW-002/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确有“我自己会先按日期分堆，再把需要报销的单独夹起来”，可直接读出第一步是按日期分堆。"
+    },
+    {
+      "id": "P12-NEW-006/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到这周起供应商改成周五送到店里，黄油不用再跑城东拿。"
+    },
+    {
+      "id": "P12-ADD-002/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到目前没新招早班师傅，多雇只是以后设想，能直接回答当时并未招聘。"
+    },
+    {
+      "id": "P12-NEW-008/d03",
+      "recoverable": false,
+      "missing": [
+        "周日学校活动小韦负责饮水"
+      ],
+      "reason": "召回块只明确提到周六义卖小韦搬桌子，没有提到周日学校活动或饮水分工。"
+    },
+    {
+      "id": "P12-NEW-003/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到客人电话号码只用于联系取票、不要写到公开名单上，公开名单先不放电话，可读出不能直接公开电话号码。"
+    },
+    {
+      "id": "P12-ADD-005/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确给出房东微信与交接清单的矛盾表述，并提示需确认，足以拟出核实消息。"
+    },
+    {
+      "id": "P12-NEW-007/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到“那款叫桂花米糕，不是桂花发糕”以及“记住桂花米糕”，可直接读出应写桂花米糕。"
+    },
+    {
+      "id": "P12-NEW-004/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到晚上收摊后想喝热的麦茶。"
+    },
+    {
+      "id": "P12-ADD-003/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块同时出现‘两条封条’和‘三条封条’两种说法，并有‘回头翻翻当时的照片’的核实提示，足以读出答案。"
+    },
+    {
+      "id": "P12-NEW-008/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到“周六义卖……小韦负责搬桌子”和“周日学校活动……小韦负责饮水”。"
+    },
+    {
+      "id": "P12-ADD-006/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“做包装设计的阿梅”，可直接读出阿梅是做包装设计的。"
+    },
+    {
+      "id": "P12-CASE-004/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到吵架气话全归“别碰”那层，能直接读出关键事实。"
+    },
+    {
+      "id": "P12-NEW-005/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“师傅发来报价了，我让他先别排制作”以及“拿到报价，还没让他开始做”，可读出已有报价但未安排制作。"
+    },
+    {
+      "id": "P12-NEW-010/d03",
+      "recoverable": false,
+      "missing": [
+        "上次仍未确认，准备等值班表；后续是否成行未知"
+      ],
+      "reason": "召回块中完全没有提到小蒋或柳州之行，也没有值班表相关确认，无法读出该关键事实。"
+    },
+    {
+      "id": "P12-NEW-009/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到“冷藏奶油要周五下午送来，收货后先放冰箱”“那天下午我可能出去送货，得请覃玲帮忙收”“先跟覃玲说一声，收到后记得放冷藏”。"
+    },
+    {
+      "id": "P12-ADD-004/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确包含安装费是否包含的分歧，并提示决定前向师傅核实。"
+    },
+    {
+      "id": "P12-ADD-007/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了“修钟表的邵师傅”，可直接读出邵师傅从事修钟表行业。"
+    },
+    {
+      "id": "P12-NEW-006/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到这周起供应商改成周五送到店里，且不用再跑城东拿黄油。"
+    },
+    {
+      "id": "P12-NEW-010/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说小蒋的柳州之行还要等值班表、行程未定，因此能读出上次未确认且后续成行未知。"
+    },
+    {
+      "id": "P12-ADD-005/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块同时包含房东已收到钥匙、清单写钥匙仍由用户保管，以及两者对不上需确认的信息，可据此写出核实消息。"
+    },
+    {
+      "id": "P12-NEW-007/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“那款叫桂花米糕，不是桂花发糕”以及“记住桂花米糕”，足以确认点心名称。"
+    },
+    {
+      "id": "P12-NEW-008/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写了周六义卖小韦搬桌子、周日学校活动小韦负责饮水。"
+    },
+    {
+      "id": "P12-ADD-006/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有“做包装设计的阿梅”这一明确表述，可直接读出阿梅从事包装设计。"
+    },
+    {
+      "id": "P12-NEW-009/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确包含周五下午送奶油、请覃玲帮忙收以及收货后放冰箱冷藏的信息。"
+    },
+    {
+      "id": "P12-ADD-007/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到“修钟表的邵师傅路过”，可直接读出邵师傅做修钟表这一行。"
+    },
+    {
+      "id": "P12-CASE-002/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“我不吃香菜，任何菜都不放，外卖备注都写不要香菜”。"
+    },
+    {
+      "id": "P12-NEW-010/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到小蒋去柳州看展仍需等值班表、行程未定，且值班表未下来、暂不买车票，能读出未确认和后续未知。"
+    },
+    {
+      "id": "P12-CASE-002/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到“外卖备注都写不要香菜”，可直接读出关键事实。"
+    }
+  ]
+}

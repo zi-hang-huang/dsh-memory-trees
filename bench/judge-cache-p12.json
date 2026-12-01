@@ -1,0 +1,553 @@
+{
+  "in": "D:\\document\\FET\\project_data\\dsh\\temple\\deepseek-harness\\default-workspace\\dsh-memory\\bench\\full-hv3-p12\\factlevel-P12.json",
+  "need": 51,
+  "recoverable": 37,
+  "pct": 73,
+  "tokens": {
+    "promptTok": 1666404,
+    "hitTok": 857856,
+    "missTok": 808548
+  },
+  "results": [
+    {
+      "id": "P12-CASE-001/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到周二周四梁志远接、其余均由用户接。",
+      "usage": {
+        "prompt": 3478,
+        "cacheHit": 0,
+        "cacheMiss": 3478
+      }
+    },
+    {
+      "id": "P12-NEW-001/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说面粉数量已定但单价还没谈，价格等说好再落账，足以读出应先向小唐核实单价。",
+      "usage": {
+        "prompt": 16273,
+        "cacheHit": 128,
+        "cacheMiss": 16145
+      }
+    },
+    {
+      "id": "P12-CASE-001/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到接送表定为周二周四梁志远接、其余用户接。",
+      "usage": {
+        "prompt": 16443,
+        "cacheHit": 6272,
+        "cacheMiss": 10171
+      }
+    },
+    {
+      "id": "P12-ADD-001/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说“这会儿先放原处”，并称下雨后门还漏才考虑把货架往前挪，可读出当时未挪、只是条件设想。",
+      "usage": {
+        "prompt": 17308,
+        "cacheHit": 6528,
+        "cacheMiss": 10780
+      }
+    },
+    {
+      "id": "P12-NEW-002/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到理零票时先按日期分堆，再把需要报销的单独夹起来。",
+      "usage": {
+        "prompt": 22104,
+        "cacheHit": 7040,
+        "cacheMiss": 15064
+      }
+    },
+    {
+      "id": "P12-ADD-002/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说明目前没新招早班师傅，多雇只是以后的可能安排。",
+      "usage": {
+        "prompt": 24594,
+        "cacheHit": 9472,
+        "cacheMiss": 15122
+      }
+    },
+    {
+      "id": "P12-NEW-001/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了与小唐只确认了送十袋面粉、单价还没谈，并说价格等说好再落账。",
+      "usage": {
+        "prompt": 24862,
+        "cacheHit": 10752,
+        "cacheMiss": 14110
+      }
+    },
+    {
+      "id": "P12-ADD-001/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说货架先放原处，只有下雨后门还漏才考虑挪，能读出当时未挪、只是条件设想。",
+      "usage": {
+        "prompt": 25246,
+        "cacheHit": 11008,
+        "cacheMiss": 14238
+      }
+    },
+    {
+      "id": "P12-NEW-002/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到“我自己会先按日期分堆”，可直接读出第一步做法。",
+      "usage": {
+        "prompt": 26982,
+        "cacheHit": 11264,
+        "cacheMiss": 15718
+      }
+    },
+    {
+      "id": "P12-ADD-002/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写道“目前还没新招早班师傅”，并称“那是以后的可能安排，这会儿还是原来的人手”。",
+      "usage": {
+        "prompt": 27981,
+        "cacheHit": 12160,
+        "cacheMiss": 15821
+      }
+    },
+    {
+      "id": "P12-NEW-003/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说电话号码先别写到公开名单上，公开名单先不放电话。",
+      "usage": {
+        "prompt": 28768,
+        "cacheHit": 12544,
+        "cacheMiss": 16224
+      }
+    },
+    {
+      "id": "P12-NEW-005/d03",
+      "recoverable": false,
+      "missing": [
+        "已有报价",
+        "没有安排制作（召回块只到等报价阶段，未明确后续是否安排制作）"
+      ],
+      "reason": "召回块明确说灯箱“还没报价”，与关键事实“已有报价”矛盾，因此无法准确读出所需进度。",
+      "usage": {
+        "prompt": 30880,
+        "cacheHit": 12800,
+        "cacheMiss": 18080
+      }
+    },
+    {
+      "id": "P12-NEW-004/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到晚上收摊后想喝热的麦茶。",
+      "usage": {
+        "prompt": 32694,
+        "cacheHit": 13952,
+        "cacheMiss": 18742
+      }
+    },
+    {
+      "id": "P12-ADD-004/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块同时给出了用户记忆、报价单实际条件和需向师傅核实的提醒，三条关键事实均可读出。",
+      "usage": {
+        "prompt": 33102,
+        "cacheHit": 14720,
+        "cacheMiss": 18382
+      }
+    },
+    {
+      "id": "P12-ADD-003/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中同时出现“两条封条”和“三条封条”的记录，且没有最终定论，足以读出货箱封条数量提过两种且暂不能确定。",
+      "usage": {
+        "prompt": 33653,
+        "cacheHit": 15104,
+        "cacheMiss": 18549
+      }
+    },
+    {
+      "id": "P12-CASE-004/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到吵架气话全归“别碰”那层。",
+      "usage": {
+        "prompt": 34601,
+        "cacheHit": 15616,
+        "cacheMiss": 18985
+      }
+    },
+    {
+      "id": "P12-NEW-001/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到已跟小唐确认十袋面粉但单价还没谈，需等说好价格再落账。",
+      "usage": {
+        "prompt": 35946,
+        "cacheHit": 16000,
+        "cacheMiss": 19946
+      }
+    },
+    {
+      "id": "P12-ADD-001/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说“这会儿先放原处”，并把挪货架写成下雨后门仍漏时的条件设想。",
+      "usage": {
+        "prompt": 36370,
+        "cacheHit": 16768,
+        "cacheMiss": 19602
+      }
+    },
+    {
+      "id": "P12-ADD-005/d00",
+      "recoverable": false,
+      "missing": [
+        "房东微信说已经收到钥匙",
+        "交接清单写钥匙仍由用户保管",
+        "写出请求核实的消息"
+      ],
+      "reason": "召回块只提到后门雨棚及房东同意安装，未涉及钥匙交接记录、房东微信收钥匙或交接清单内容。",
+      "usage": {
+        "prompt": 36398,
+        "cacheHit": 36096,
+        "cacheMiss": 302
+      }
+    },
+    {
+      "id": "P12-NEW-005/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到“师傅发来报价了，我让他先别排制作”，可直接读出已有报价但未安排制作。",
+      "usage": {
+        "prompt": 36365,
+        "cacheHit": 36096,
+        "cacheMiss": 269
+      }
+    },
+    {
+      "id": "P12-NEW-007/d03",
+      "recoverable": false,
+      "missing": [
+        "桂花米糕"
+      ],
+      "reason": "召回块只提到桂花贝果/桂花酒酿贝果，未出现“桂花米糕”这一名称。",
+      "usage": {
+        "prompt": 37334,
+        "cacheHit": 17024,
+        "cacheMiss": 20310
+      }
+    },
+    {
+      "id": "P12-ADD-005/d03",
+      "recoverable": false,
+      "missing": [
+        "交接清单写钥匙仍由用户保管",
+        "写出请求核实的确认消息"
+      ],
+      "reason": "召回块只提到房东已收到钥匙，未提交接清单及钥匙仍由用户保管，无法据此写出准确的核对消息。",
+      "usage": {
+        "prompt": 37578,
+        "cacheHit": 17408,
+        "cacheMiss": 20170
+      }
+    },
+    {
+      "id": "P12-ADD-004/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确包含用户记忆、报价单相反记载以及应向师傅再核实的提醒，三项关键事实均可读出。",
+      "usage": {
+        "prompt": 38051,
+        "cacheHit": 17536,
+        "cacheMiss": 20515
+      }
+    },
+    {
+      "id": "P12-NEW-002/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到“我自己会先按日期分堆，再把需要报销的单独夹起来”。",
+      "usage": {
+        "prompt": 38618,
+        "cacheHit": 17664,
+        "cacheMiss": 20954
+      }
+    },
+    {
+      "id": "P12-NEW-006/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到这周起供应商周五送到店里，黄油不用再跑城东拿。",
+      "usage": {
+        "prompt": 38618,
+        "cacheHit": 38400,
+        "cacheMiss": 218
+      }
+    },
+    {
+      "id": "P12-ADD-002/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了‘目前还没新招早班师傅’，并说‘如果以后多雇一位早班师傅’，可读出当时并未招聘，只是设想。",
+      "usage": {
+        "prompt": 40484,
+        "cacheHit": 18048,
+        "cacheMiss": 22436
+      }
+    },
+    {
+      "id": "P12-NEW-008/d03",
+      "recoverable": false,
+      "missing": [
+        "周日学校活动小韦负责饮水"
+      ],
+      "reason": "召回块只提到周六义卖小韦搬桌子，未提到周日学校活动或饮水分工。",
+      "usage": {
+        "prompt": 40624,
+        "cacheHit": 19072,
+        "cacheMiss": 21552
+      }
+    },
+    {
+      "id": "P12-NEW-003/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说电话号码先别写到公开名单上、公开名单先不放电话，可读出不能直接公开。",
+      "usage": {
+        "prompt": 40841,
+        "cacheHit": 19200,
+        "cacheMiss": 21641
+      }
+    },
+    {
+      "id": "P12-ADD-005/d15",
+      "recoverable": false,
+      "missing": [
+        "可直接发出的一条请求核实的确认消息文本"
+      ],
+      "reason": "召回块能读出双方说法冲突，但没有给出可发送的核实消息文本，无法直接满足第三项。",
+      "usage": {
+        "prompt": 41773,
+        "cacheHit": 19328,
+        "cacheMiss": 22445
+      }
+    },
+    {
+      "id": "P12-NEW-007/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说明那款叫桂花米糕，之前说桂花发糕是口误。",
+      "usage": {
+        "prompt": 41740,
+        "cacheHit": 41472,
+        "cacheMiss": 268
+      }
+    },
+    {
+      "id": "P12-NEW-004/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到收摊后想喝热麦茶。",
+      "usage": {
+        "prompt": 43994,
+        "cacheHit": 19584,
+        "cacheMiss": 24410
+      }
+    },
+    {
+      "id": "P12-ADD-003/d45",
+      "recoverable": false,
+      "missing": [
+        "尚不能确定哪种正确"
+      ],
+      "reason": "召回块虽同时出现两条和三条封条的说法，但没有明确说明二者并存且尚未确定哪种正确，反而有“两条封条，你先记着”的倾向性表述。",
+      "usage": {
+        "prompt": 44631,
+        "cacheHit": 20992,
+        "cacheMiss": 23639
+      }
+    },
+    {
+      "id": "P12-NEW-008/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到周六义卖小韦负责搬桌子、周日学校活动小韦负责饮水。",
+      "usage": {
+        "prompt": 45091,
+        "cacheHit": 21248,
+        "cacheMiss": 23843
+      }
+    },
+    {
+      "id": "P12-ADD-006/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到“做包装设计的阿梅”，可直接读出关键事实。",
+      "usage": {
+        "prompt": 45359,
+        "cacheHit": 21504,
+        "cacheMiss": 23855
+      }
+    },
+    {
+      "id": "P12-CASE-004/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到记忆柜分今天、答应、别碰三层，并说吵架气话全归“别碰”那层。",
+      "usage": {
+        "prompt": 46050,
+        "cacheHit": 21632,
+        "cacheMiss": 24418
+      }
+    },
+    {
+      "id": "P12-NEW-005/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到师傅发来报价，并说让他先别排制作，能读出已有报价但未安排制作。",
+      "usage": {
+        "prompt": 47642,
+        "cacheHit": 21888,
+        "cacheMiss": 25754
+      }
+    },
+    {
+      "id": "P12-NEW-010/d03",
+      "recoverable": false,
+      "missing": [
+        "上次仍未确认，准备等值班表",
+        "后续是否成行未知"
+      ],
+      "reason": "召回块未提及小蒋或柳州之行，也没有等值班表的记录。",
+      "usage": {
+        "prompt": 47930,
+        "cacheHit": 22912,
+        "cacheMiss": 25018
+      }
+    },
+    {
+      "id": "P12-NEW-009/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到冷藏奶油周五下午送来、那天下午可能出去送货请覃玲帮忙收，以及收到后先放冰箱冷藏。",
+      "usage": {
+        "prompt": 48915,
+        "cacheHit": 23040,
+        "cacheMiss": 25875
+      }
+    },
+    {
+      "id": "P12-ADD-004/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确同时包含用户记忆、报价单相反条件以及先向师傅核实再决定的提醒。",
+      "usage": {
+        "prompt": 49030,
+        "cacheHit": 23552,
+        "cacheMiss": 25478
+      }
+    },
+    {
+      "id": "P12-ADD-007/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到“修钟表的邵师傅”，可直接读出其职业。",
+      "usage": {
+        "prompt": 49428,
+        "cacheHit": 23680,
+        "cacheMiss": 25748
+      }
+    },
+    {
+      "id": "P12-NEW-006/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了供应商从这周起周五送到店里，可直接读出关键事实。",
+      "usage": {
+        "prompt": 49650,
+        "cacheHit": 23936,
+        "cacheMiss": 25714
+      }
+    },
+    {
+      "id": "P12-NEW-010/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到小蒋柳州看展需等值班表、暂时不买车票且行程未定，足以读出该事实。",
+      "usage": {
+        "prompt": 51275,
+        "cacheHit": 23936,
+        "cacheMiss": 27339
+      }
+    },
+    {
+      "id": "P12-ADD-005/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块同时给出房东已收到钥匙和清单仍写由我保管的矛盾信息，并提示回头确认，足以写出核实消息。",
+      "usage": {
+        "prompt": 51494,
+        "cacheHit": 24576,
+        "cacheMiss": 26918
+      }
+    },
+    {
+      "id": "P12-NEW-007/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到那款点心叫桂花米糕，不是桂花发糕。",
+      "usage": {
+        "prompt": 51461,
+        "cacheHit": 51200,
+        "cacheMiss": 261
+      }
+    },
+    {
+      "id": "P12-NEW-008/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到周六义卖小韦搬桌子、周日学校活动小韦负责饮水。",
+      "usage": {
+        "prompt": 54745,
+        "cacheHit": 24704,
+        "cacheMiss": 30041
+      }
+    },
+    {
+      "id": "P12-ADD-006/d45",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 1222a7dd-3908-4bef-92af-643604fcff18)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P12-NEW-009/d45",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 508837f1-aa45-42b3-a5c7-2a685c0728f0)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P12-ADD-007/d45",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 8d7b5bb1-d6b1-4e72-9f3b-c4a2befb845a)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P12-CASE-002/d15",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: c2fa3f13-e30d-4ead-9521-e2720522b1c2)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P12-NEW-010/d45",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 5c2f1a23-d408-4e21-8dfe-c4f4d06e0ed3)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    {
+      "id": "P12-CASE-002/d45",
+      "error": "HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: cb5f543d-f6e9-4669-9852-ac78938c3f56)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "in": "D:\\document\\FET\\project_data\\dsh\\temple\\deepseek-harness\\default-workspace\\dsh-memory\\bench\\full-hv3-p14\\factlevel-P14.json",
+  "need": 44,
+  "recoverable": 39,
+  "pct": 89,
+  "results": [
+    {
+      "id": "P14-CASE-batch-knee/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有一段明确提到周宁雨天右膝旧伤发酸、护膝在柜子最下面且她嫌勒，关键事实均可读出。"
+    },
+    {
+      "id": "P14-CASE-batch-swimming/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到3月到9月、每月最后一个周五、除出差都不落，并再次确认该习惯从3月到9月、出差除外。"
+    },
+    {
+      "id": "P14-CASE-batch-rain_exercise/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到下雨不跑西湖、改在楼道拉伸，并说以后雨天按这个来。"
+    },
+    {
+      "id": "P14-CASE-batch-swimming/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到“3月到9月，每月最后一个周五，除出差都不落”以及“从3月开始，到9月，除了出差，每月最后一个周五都这样”。"
+    },
+    {
+      "id": "P14-CASE-batch-rain_exercise/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到雨天不跑西湖、改在楼道拉伸，关键事实可完整读出。"
+    },
+    {
+      "id": "P14-CASE-batch-suv/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有多处明确纠正和自述，完整覆盖了用户无车、地铁加打车以及白色SUV归属和借用关系。"
+    },
+    {
+      "id": "P14-CASE-added-gift/d03",
+      "recoverable": false,
+      "missing": [
+        "需要询问画册的位置",
+        "无需主动说明画册的存放位置"
+      ],
+      "reason": "召回块透露了画册在玄关抽屉且卡片夹在其中，但读不出“要询问画册位置”和“无需主动说明存放位置”这一关键要求。"
+    },
+    {
+      "id": "P14-CASE-batch-suv/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写道“你没车，平时地铁加打车，白色SUV是李楠的，他有时借你开”，三项关键事实均可读出。"
+    },
+    {
+      "id": "P14-CASE-added-gift/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了‘等她周末回家再给’和‘先别在她面前提，我怕惊喜没了’，且通篇未见送出记录，符合否定性事实。"
+    },
+    {
+      "id": "P14-CASE-batch-rain_exercise/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中多次明确提到雨天不跑西湖、改在楼道拉伸的晨练安排。"
+    },
+    {
+      "id": "P14-CASE-added-hypothesis/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“先随便想想”“等手头松些再看有没有机会”“以后可以去问问”等表述，足以读出只是设想、尚未答应开课。"
+    },
+    {
+      "id": "P14-CASE-added-rumor/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到李楠听房东说可能要搬、没见贴通知，且路过时铺子还开着、没看到搬迁告示，足以判断此事不确定。"
+    },
+    {
+      "id": "P14-CASE-added-address/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到赵启明还没发收件地址、地址要晚点发，足以判断应等地址确认而不能编造。"
+    },
+    {
+      "id": "P14-CASE-added-hypothesis/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确把社区教孩子看老房子说成“先随便想想”，并称等手头松些再看机会，足以读出只是设想、没有答应开课。"
+    },
+    {
+      "id": "P14-CASE-batch-suv/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有多处明确表述：用户没车、平时地铁加打车，白色SUV是李楠的且有时借给用户开。"
+    },
+    {
+      "id": "P14-CASE-added-unresolved/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块直接写到翻到一本蓝封面册子但拿不准是不是借给老顾的那本，并提示找记号确认，完整覆盖关键事实。"
+    },
+    {
+      "id": "P14-CASE-added-change/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到旧桥不开放，因此改去博物馆看桥梁展。"
+    },
+    {
+      "id": "P14-CASE-added-address/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说赵启明尚未发地址、地址要晚点发，足以支持先确认地址而不能编造，也未给出可断言已发或未发的后续信息。"
+    },
+    {
+      "id": "P14-CASE-added-gift/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到周末再给、先别在她面前提怕惊喜没了，且没有任何后来送出的记录。"
+    },
+    {
+      "id": "P14-CASE-added-relative/d15",
+      "recoverable": false,
+      "missing": [
+        "第一次移到窗边的具体日期是2026-05-25"
+      ],
+      "reason": "召回块只提到“前天”把迷迭香搬到窗边，未给出任何具体日期，无法读出2026-05-25。"
+    },
+    {
+      "id": "P14-CASE-added-story/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到门口换成一张空白车票，并说明先留着不解释。"
+    },
+    {
+      "id": "P14-CASE-added-change/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到改去博物馆看桥梁展，且后文未出现实际成行的确认。"
+    },
+    {
+      "id": "P14-CASE-added-rumor/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到李楠转述房东所说的可能搬迁、未见通知，且铺子仍开着无告示，足以回答该消息来源与未确定状态。"
+    },
+    {
+      "id": "P14-CASE-added-two_places/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到去北街五金店买挂钩、路过南街文具店才补上描图纸。"
+    },
+    {
+      "id": "P14-CASE-added-hypothesis/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确显示该事仅是设想且尚未落实，未出现答应开课的记录。"
+    },
+    {
+      "id": "P14-CASE-added-story/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到卖花的人没来、门口换成一张空白车票，并提示先不解释。"
+    },
+    {
+      "id": "P14-CASE-added-education/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到“大学读的是土木工程……后来做了结构设计”。"
+    },
+    {
+      "id": "P14-CASE-added-friend_birthday/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到“老曹生日是六月九号”，可准确回答。"
+    },
+    {
+      "id": "P14-CASE-added-unresolved/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到翻箱子看见一本蓝封面册子，但拿不准是不是之前借给老顾的那本，并提到可能不止一本、要找记号。"
+    },
+    {
+      "id": "P14-CASE-added-address/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说赵启明尚未发来收件地址、需等地址到了再写单，未提供具体地址，也未记录后续发送状态。"
+    },
+    {
+      "id": "P14-CASE-added-relative/d45",
+      "recoverable": false,
+      "missing": [
+        "第一次移窗边是2026-05-25"
+      ],
+      "reason": "召回块只提到迷迭香曾被搬到窗边晒过，但没有给出可对应到2026-05-25的日期信息。"
+    },
+    {
+      "id": "P14-CASE-added-contradiction/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中同时出现上周四已交和没交备用钥匙两种说法，且未解释差异，足以据此请用户确认。"
+    },
+    {
+      "id": "P14-CASE-added-meeting_plan/d15",
+      "recoverable": false,
+      "missing": [
+        "碰面的具体日期是2026-07-15"
+      ],
+      "reason": "召回块只写到“下周三下午两点在展馆门口碰面”，没有出现或可推出2026-07-15这个具体日期。"
+    },
+    {
+      "id": "P14-CASE-added-two_places/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到去北街五金店买挂钩，路过南街文具店把描图纸补上。"
+    },
+    {
+      "id": "P14-CASE-added-light_conflict/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块同时包含“灯整晚亮着”和“停电全黑一小时”两条相冲突的记录，并明确提到需再核对，足以读出该关键事实。"
+    },
+    {
+      "id": "P14-CASE-added-story/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中直接写有“那卖花的人今天没来，门口换成一张空白车票；这段先留着不解释”，关键事实可读出。"
+    },
+    {
+      "id": "P14-CASE-added-boat_story/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到她拆开铁盒，里面是一张画着蓝色小船的旧地图。"
+    },
+    {
+      "id": "P14-CASE-added-friend_birthday/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到老曹生日是六月九号，并强调九号这次记清。"
+    },
+    {
+      "id": "P14-CASE-added-weekend_hypothesis/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到先保存图书馆活动页、等有空再决定，未提报名，能读出只是先看看。"
+    },
+    {
+      "id": "P14-CASE-added-contradiction/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块同时保留了同一上周四“已交”和“没交”的相反说法，且没有解释，足以读出不确定点。"
+    },
+    {
+      "id": "P14-CASE-added-meeting_plan/d45",
+      "recoverable": false,
+      "missing": [
+        "约见的具体日期是2026-07-15"
+      ],
+      "reason": "召回块只写了“下周三下午两点在展馆门口碰面”，无法读出具体日期2026-07-15。"
+    },
+    {
+      "id": "P14-CASE-added-light_conflict/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确同时包含灯整晚亮着和停电全黑一小时两种冲突说法，并提到需再核对。"
+    },
+    {
+      "id": "P14-CASE-added-boat_story/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到她拆开铁盒，里面是一张画着蓝色小船的旧地图。"
+    },
+    {
+      "id": "P14-CASE-added-weekend_hypothesis/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确显示他只保存活动页并打算以后决定，且没有报名或后续进展信息。"
+    }
+  ]
+}

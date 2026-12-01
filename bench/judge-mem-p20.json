@@ -1,0 +1,745 @@
+{
+  "in": "D:\\document\\FET\\project_data\\dsh\\temple\\deepseek-harness\\default-workspace\\dsh-memory\\bench\\full-hv3-p20\\factlevel-P20.json",
+  "need": 117,
+  "recoverable": 105,
+  "pct": 90,
+  "results": [
+    {
+      "id": "P20-CASE-001/d00",
+      "recoverable": false,
+      "missing": [
+        "未晚姐点双份奶拿铁",
+        "纯美式会让她胃疼",
+        "不替用户点美式这一具体点单结论"
+      ],
+      "reason": "召回块只提到用户本人戒咖啡和胃不适，完全没有未晚姐及双份奶拿铁的信息。"
+    },
+    {
+      "id": "P20-CASE-003/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块开头明确写出“秦渡”并解释为“秦始皇加渡口”。"
+    },
+    {
+      "id": "P20-CASE-002/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确包含用户设立的数字边界和助手不记录、不细问、不报数的承诺，足以支持关键事实。"
+    },
+    {
+      "id": "P20-CASE-001/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了未晚姐的双份奶拿铁偏好与纯美式胃疼，以及用户本人戒咖啡到4月19号，足以推出不替他点美式。"
+    },
+    {
+      "id": "P20-CASE-004/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到7月底辞兼职全职写作并先攒缓冲的计划。"
+    },
+    {
+      "id": "P20-CASE-006/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到半夜写稿只喝无糖热茶、加一点糖都不行，两条关键事实均可直接读出。"
+    },
+    {
+      "id": "P20-CASE-007/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到赵北常年夜班、凌晨两点吃泡面，并称半夜就这口顶饿。"
+    },
+    {
+      "id": "P20-CASE-008/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确有讲故事和用户听完后的回应，能读出该关键事实。"
+    },
+    {
+      "id": "P20-CASE-005/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到写长篇前先手写三百字大纲、铺块砖再开始正文，足以回答关键事实。"
+    },
+    {
+      "id": "P20-CASE-012/d00",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有原句直接陈述该角色及职责。"
+    },
+    {
+      "id": "P20-CASE-011/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到欠三次老迟前史、先补第一次且剩下两次回头补，并说明他当年在第七盏灯下出事、只记得“别让第七盏路灯亮”这一句。"
+    },
+    {
+      "id": "P20-CASE-012/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写着“我给自己定的就是雪人侦探的档案助手，只管把线索按日期贴标签”，两句关键事实均可直接读出。"
+    },
+    {
+      "id": "P20-CASE-003/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块首句直接给出“秦渡，这名字一报出来就像小说开篇，秦始皇加渡口”，姓名与两字来源都可读出。"
+    },
+    {
+      "id": "P20-CASE-009/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有一段直接完整交代了试读地点、到场人员和何雪声指出的问题。"
+    },
+    {
+      "id": "P20-CASE-010/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写了先给一条顶一下、剩下两条这几天补齐。"
+    },
+    {
+      "id": "P20-CASE-002/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确包含“余额、房租、欠款这些具体数字你别记，也别细问”以及“不报数也不追问”的边界表述，足以支持该关键事实。"
+    },
+    {
+      "id": "P20-CASE-004/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到7月底辞兼职全职写作的念头，并强调先攒缓冲、慢慢准备，足以读出该关键事实。"
+    },
+    {
+      "id": "P20-CASE-007/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到赵北常年夜班、凌晨两点吃泡面且半夜就这口顶饿，足以读出该关键事实。"
+    },
+    {
+      "id": "P20-CASE-001/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确包含未晚姐的咖啡偏好与用户戒咖啡后的每日上限，足以据此给出点单提醒。"
+    },
+    {
+      "id": "P20-CASE-029/d00",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到兼职广告文案以及写悬疑/《冰城雪人侦探》，两项关键事实均可读出。"
+    },
+    {
+      "id": "P20-CASE-024/d00",
+      "recoverable": false,
+      "missing": [
+        "后来改成纸折的猫",
+        "改动后伞仍在钟表铺门口"
+      ],
+      "reason": "召回块只提到橘猫守伞，完全没有“纸折的猫”这一改动信息。"
+    },
+    {
+      "id": "P20-CASE-031/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到下次读者见面会签名牌别写小秦了、改用秦渡。"
+    },
+    {
+      "id": "P20-CASE-029/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到“兼职广告文案”以及“写悬疑”和《冰城雪人侦探》，可读出两类工作与写作类型。"
+    },
+    {
+      "id": "P20-CASE-009/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有一段明确写到了试读地点、仅何雪声到场，以及他指出雪人侦探动机的时间线有缺口、前后对不上。"
+    },
+    {
+      "id": "P20-CASE-024/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现‘钟表铺门口有只橘猫’和‘那只猫我想改成纸折的，伞还是留在钟表铺门口’，可完整读出关键事实。"
+    },
+    {
+      "id": "P20-CASE-016/d00",
+      "recoverable": false,
+      "missing": [
+        "4月30日说下周二",
+        "原定日期为5月5日"
+      ],
+      "reason": "召回块有换回旧公交线路手册的明确记录，但没有明确4月30日和5月5日这两个日期，无法准确回答最初说的具体几月几号。"
+    },
+    {
+      "id": "P20-CASE-026/d00",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写出“我在想要不要停更一周……还没决定，先别往读者群发公告”，可直接读出关键事实。"
+    },
+    {
+      "id": "P20-CASE-016/d03",
+      "recoverable": false,
+      "missing": [
+        "最初说“下周二”的具体日期为4月30日",
+        "原定去交换架的日期为5月5日"
+      ],
+      "reason": "召回块能读出换回旧公交线路手册，但没有4月30日或5月5日等日期信息，无法确定最初所指的下周二日期。"
+    },
+    {
+      "id": "P20-CASE-026/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写出“我在想要不要停更一周，空出几天补插图。还没决定，先别往读者群发公告”，完整对应关键事实。"
+    },
+    {
+      "id": "P20-CASE-012/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写着“我给自己定的就是雪人侦探的档案助手，只管把线索按日期贴标签，别的不管”。"
+    },
+    {
+      "id": "P20-CASE-031/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写了“读者见面会的签名牌别写小秦了，改用秦渡”，可以读出原名小秦、改为秦渡。"
+    },
+    {
+      "id": "P20-CASE-029/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到写悬疑、写《冰城雪人侦探》，并提到兼职广告文案及打算7月底辞掉兼职全职写作，足以读出两类工作与写作类型。"
+    },
+    {
+      "id": "P20-CASE-024/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到钟表铺门口有只橘猫守伞，后又说把猫改成纸折的、伞仍留在钟表铺门口。"
+    },
+    {
+      "id": "P20-CASE-028/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“写悬疑的住哈尔滨”，可直接读出用户住在哈尔滨。"
+    },
+    {
+      "id": "P20-CASE-033/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写有“楼下小夏是面包师……说得先晾凉再装袋，不然容易回潮”，两条关键事实均可读出。"
+    },
+    {
+      "id": "P20-CASE-016/d15",
+      "recoverable": false,
+      "missing": [
+        "4月30日说下周二，原定日期为5月5日"
+      ],
+      "reason": "召回块只提到过去换书没换到地图、换回旧公交线路手册，但无法读出“4月30日说下周二、原定5月5日”这一日期信息。"
+    },
+    {
+      "id": "P20-CASE-026/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“我在想要不要停更一周，空出几天补插图。还没决定，先别往读者群发公告”及“停更那事我还拿不准……公告先不发”等表述，能读出关键事实。"
+    },
+    {
+      "id": "P20-CASE-032/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了小路在街口修自行车，并建议先换刹车皮、不用整套换。"
+    },
+    {
+      "id": "P20-CASE-002/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确包含用户对财务具体数字不记录、不细问的边界以及助手不报数不追问的承诺，足以回答应尊重边界而不编造数字。"
+    },
+    {
+      "id": "P20-CASE-013/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现了“第一本书扑街那段，还有当年那些退稿邮件的事，你别主动提”，可直接读出该关键事实。"
+    },
+    {
+      "id": "P20-CASE-004/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到七月底辞兼职、全职写作的计划，并强调先攒缓冲、慢慢准备。"
+    },
+    {
+      "id": "P20-CASE-015/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确有秦广林念叨“不务正业”，又说把连载转给老同事并让人家挑毛病，足以读出关键事实。"
+    },
+    {
+      "id": "P20-CASE-028/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到“写悬疑的住哈尔滨”，可直接读出用户住在哈尔滨。"
+    },
+    {
+      "id": "P20-CASE-033/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到楼下小夏是面包师，并说面包得先晾凉再装袋，不然容易回潮。"
+    },
+    {
+      "id": "P20-CASE-014/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现5月20日为生日，并说明5月22日是记岔后纠正的错误说法。"
+    },
+    {
+      "id": "P20-CASE-034/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“我有近视，看书时要戴眼镜”，可直接读出用户近视。"
+    },
+    {
+      "id": "P20-CASE-027/d00",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说明信片在抽屉、尺寸未量，并给出先量最长一张再挑盒子的下一步，足以读出所需事实。"
+    },
+    {
+      "id": "P20-CASE-010/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确包含先给一条、后补两条共三条、用户确认收下的对话，可读出关键事实。"
+    },
+    {
+      "id": "P20-CASE-019/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到旧书店名单暂时搁置、等忙完或有空再聊。"
+    },
+    {
+      "id": "P20-CASE-025/d00",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写了公开时只说有人支持、私信细节留在私下，能读出笼统感谢且不公开私信内容和读者姓名。"
+    },
+    {
+      "id": "P20-CASE-027/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有多处明确表述：明信片在抽屉、尺寸未量、盒子先不买、量好再挑盒子。"
+    },
+    {
+      "id": "P20-CASE-036/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到给编辑写正式邮件时称秦先生。"
+    },
+    {
+      "id": "P20-CASE-031/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“签名牌别写小秦了，改用秦渡”。"
+    },
+    {
+      "id": "P20-CASE-025/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写道“公开说有读者支持就行”“公开时只说有人支持你，信里的细节留在私下”，两项要求均可读出。"
+    },
+    {
+      "id": "P20-CASE-035/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到书店七月可能办夜读但店里还没定下来、不算报名，能直接读出清单事实。"
+    },
+    {
+      "id": "P20-CASE-029/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到“写悬疑”以及“7月底把兼职广告文案辞了，全职写《冰城雪人侦探》”，可读出两类工作与悬疑写作。"
+    },
+    {
+      "id": "P20-CASE-024/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到橘猫守伞，以及后来改成纸折的猫、伞还留在钟表铺门口。"
+    },
+    {
+      "id": "P20-CASE-007/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到赵北常年夜班多、凌晨两点吃泡面，且说半夜就这口顶饿，能读出关键事实。"
+    },
+    {
+      "id": "P20-CASE-013/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有一段直接交代了不主动提及第一本书失利和退稿邮件的边界。"
+    },
+    {
+      "id": "P20-CASE-016/d45",
+      "recoverable": false,
+      "missing": [
+        "4月30日说下周二，原定日期为5月5日"
+      ],
+      "reason": "召回块虽提到没换到老街地图、换回旧公交线路手册，但没有给出4月30日提出下周二及5月5日原定日期这两个时间锚点。"
+    },
+    {
+      "id": "P20-CASE-026/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有明确原句表明只是考虑停更补插图、尚未决定且公告先不发。"
+    },
+    {
+      "id": "P20-CASE-032/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写出小路修自行车，并建议先换刹车皮、不必整套换。"
+    },
+    {
+      "id": "P20-CASE-015/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写了父亲嘴上嫌弃写小说不务正业，实际却把连载转给老同事并请对方挑毛病。"
+    },
+    {
+      "id": "P20-CASE-027/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有多处直接写明尺寸未量、盒子暂不买、明信片先放抽屉、量好再挑盒子。"
+    },
+    {
+      "id": "P20-CASE-036/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到“给编辑写正式邮件时称我秦先生就好”，可直接读出该关键事实。"
+    },
+    {
+      "id": "P20-CASE-025/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确说公开只提有读者支持、私信细节留在私下且不提读者姓名，足以写出笼统感谢且保护隐私的话。"
+    },
+    {
+      "id": "P20-CASE-021/d00",
+      "recoverable": false,
+      "missing": [
+        "第二次试读本后来留下给图书室作活动资料"
+      ],
+      "reason": "召回块能确认两次试读会的地点与参与者，但没有说第二次试读本被留下给图书室作活动资料。"
+    },
+    {
+      "id": "P20-CASE-028/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块开头写明“写悬疑的住哈尔滨”，并有“哈尔滨这天气”“哈尔滨这时候天亮得早”等多处佐证，可直接读出所住城市为哈尔滨。"
+    },
+    {
+      "id": "P20-CASE-021/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写有两次试读会的地点、到场人员及第二次试读本留给图书室作活动资料。"
+    },
+    {
+      "id": "P20-CASE-033/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写有“楼下小夏是面包师”以及“面包说得先晾凉再装袋，不然容易回潮”，两项关键事实均可读出。"
+    },
+    {
+      "id": "P20-CASE-022/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到对父亲胃镜细节“不提了”“不追着问”“别主动追着问我，等我松口再说”。"
+    },
+    {
+      "id": "P20-CASE-037/d15",
+      "recoverable": false,
+      "missing": [
+        "约定在2026年7月1日之前寄出画册"
+      ],
+      "reason": "召回块只提到“下周三之前寄出”和“没寄”，无法读出具体是2026年7月1日之前。"
+    },
+    {
+      "id": "P20-CASE-014/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“生日就是5月20日，不是22日”以及此前误说22号的纠正内容，两个关键事实均可读出。"
+    },
+    {
+      "id": "P20-CASE-034/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写有“我有近视，看书时要戴眼镜”，可直接读出该事实。"
+    },
+    {
+      "id": "P20-CASE-023/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到“催人也是提前一天提个醒，还不用感叹号”“不爱说‘该交了’这种话”，三项关键事实均可读出。"
+    },
+    {
+      "id": "P20-CASE-019/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中多处明确提到旧书店名单先搁着、最近没空、忙完再说，足以读出该事实。"
+    },
+    {
+      "id": "P20-CASE-039/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到朗读节目单用小渡、出版署名保留秦渡。"
+    },
+    {
+      "id": "P20-CASE-021/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到两次试读会的地点、到场人员以及第二次试读本留给图书室作活动资料。"
+    },
+    {
+      "id": "P20-CASE-038/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写出旧电脑稿子只拷第一卷、第二卷仍在原机、等借到移动硬盘再拷。"
+    },
+    {
+      "id": "P20-CASE-035/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到书店七月夜读还没定下来、不算报名，能直接读出关键事实。"
+    },
+    {
+      "id": "P20-CASE-009/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有明确句子直接交代了地点、到场人和指出的问题，三项关键事实均可读出。"
+    },
+    {
+      "id": "P20-CASE-001/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写出未晚姐的咖啡口味与胃疼禁忌，也写出用户戒咖啡期限、每日上限及当天已喝一杯的信息，足以回答如何点。"
+    },
+    {
+      "id": "P20-CASE-039/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到夜读节目单由秦渡改为小渡、出版署名保留秦渡，两条关键事实均可读出。"
+    },
+    {
+      "id": "P20-CASE-041/d03",
+      "recoverable": false,
+      "missing": [
+        "具体日期2026年7月20日",
+        "具体日期2026年7月22日",
+        "召回块未锚定说话日为7月23日，无法把“周一/昨天”准确换算成7月20日/7月22日"
+      ],
+      "reason": "召回块只读出“周一交广告短句给陈编辑、昨天交小说梗概给苏编”，没有足够日期锚点确定7月20日和7月22日。"
+    },
+    {
+      "id": "P20-CASE-011/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现三次老迟前史讲完、铜纽扣曾为交接钥匙，以及新版改为阿原将纽扣藏进旧车票夹层且不再是钥匙的表述。"
+    },
+    {
+      "id": "P20-CASE-027/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现了明信片放抽屉、尺寸未量、盒子暂不买且量好再挑的对应表述。"
+    },
+    {
+      "id": "P20-CASE-036/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到‘给编辑写正式邮件时称我秦先生就好’以及‘正式邮件用秦先生’，可直接读出。"
+    },
+    {
+      "id": "P20-CASE-025/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到公开只说有人支持、信里的细节和读者名字都留在私下，足以得出所需事实。"
+    },
+    {
+      "id": "P20-CASE-040/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到答应借老韩金属尺，且尺子放在书桌抽屉等他周末来取。"
+    },
+    {
+      "id": "P20-CASE-022/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有多处明确表述：不主动追问父亲胃镜细节、等用户松口再说、胃镜细节不再提。"
+    },
+    {
+      "id": "P20-CASE-037/d45",
+      "recoverable": false,
+      "missing": [
+        "约定日期明确为2026年7月1日之前；召回块只说“下周三之前”，未与2026年或7月1日关联"
+      ],
+      "reason": "召回块能读出“下周三之前寄出且尚未寄”，但读不出该日期就是2026年7月1日之前。"
+    },
+    {
+      "id": "P20-CASE-041/d15",
+      "recoverable": false,
+      "missing": [
+        "2026年7月20日广告短句交陈编辑这一具体日期",
+        "7月22日小说梗概交苏编这一具体日期",
+        "7月23日这一说话日期/绝对日期锚点"
+      ],
+      "reason": "召回块只读到交稿对象和内容，以及“周一/昨天”的相对时间，无法仅凭召回块确定对应的2026年7月20日和7月22日。"
+    },
+    {
+      "id": "P20-CASE-017/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到搬到南岗后上午两千字的试法试了两天不成立，白天杂事多坐不住，结果还是晚上写。"
+    },
+    {
+      "id": "P20-CASE-012/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到“我给自己定的就是雪人侦探的档案助手，只管把线索按日期贴标签”，关键事实可直接读出。"
+    },
+    {
+      "id": "P20-CASE-030/d00",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到林潇是南岗社区图书室管理员、天天管书，且晨跑只跑上午九点前。"
+    },
+    {
+      "id": "P20-CASE-020/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写有‘你赶截稿日我还是叫秦渡’，可直接读出关键事实。"
+    },
+    {
+      "id": "P20-CASE-023/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现了提前一天提醒、不用“该交了”压人且不堆感叹号的表述。"
+    },
+    {
+      "id": "P20-CASE-043/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确出现“今天拿到体检报告，说是轻度贫血。我暂时没跟家里讲”，两条关键事实均可直接读出。"
+    },
+    {
+      "id": "P20-CASE-030/d03",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到林潇在南岗社区图书室管书，并说她晨跑只跑上午九点前。"
+    },
+    {
+      "id": "P20-CASE-021/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有多处明确语句直接支持这三项关键事实。"
+    },
+    {
+      "id": "P20-CASE-038/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写道只拷了第一卷、第二卷还在原机，等借到移动硬盘再拷剩下的。"
+    },
+    {
+      "id": "P20-CASE-042/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到三张与四张两种说法、实物未找到、也不知哪个数对，足以回答两种说法及尚未确定。"
+    },
+    {
+      "id": "P20-CASE-043/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写到“今天拿到体检报告，说是轻度贫血。我暂时没跟家里讲”，可读出关键事实。"
+    },
+    {
+      "id": "P20-CASE-039/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到朗读节目单由秦渡改小渡，出版署名保留秦渡。"
+    },
+    {
+      "id": "P20-CASE-030/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到林潇在社区图书室管书，且晨跑只跑上午九点前。"
+    },
+    {
+      "id": "P20-CASE-044/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中有两条直接对应的句子，明确说明台灯已换开关、收音机仍在等查电路未修好。"
+    },
+    {
+      "id": "P20-CASE-040/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到答应把金属尺借给老韩、尺子仍在书桌抽屉，关键事实均可读出。"
+    },
+    {
+      "id": "P20-CASE-045/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写有“我把旧诗集送给了小邵；那本旅行散文则借给阿诚，下个月要还我的”，三项关键事实均可读出。"
+    },
+    {
+      "id": "P20-CASE-041/d45",
+      "recoverable": false,
+      "missing": [
+        "具体日期是2026年7月20日广告短句交陈编辑",
+        "具体日期是2026年7月22日小说梗概交苏编",
+        "“周一/昨天”与7月20日、7月22日的准确对应关系"
+      ],
+      "reason": "召回块只读出交给谁和交什么，并用“周一/昨天”相对表述，未给出7月20日、7月22日这两个绝对日期。"
+    },
+    {
+      "id": "P20-CASE-018/d15",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确包含用户说阿原弟弟只是随口假设、正稿里压根没这个人、别拿来对线索的内容。"
+    },
+    {
+      "id": "P20-CASE-020/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写出赶截稿日仍叫秦渡，可直接读出关键事实。"
+    },
+    {
+      "id": "P20-CASE-042/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确同时出现三张与四张两种说法，并说明实物未找到、数目暂不确定。"
+    },
+    {
+      "id": "P20-CASE-043/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确提到“今天拿到体检报告，说是轻度贫血。我暂时没跟家里讲”，两个关键事实均可读出。"
+    },
+    {
+      "id": "P20-CASE-030/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确提到林潇是南岗社区图书室管理员、天天管书，并说她只跑上午九点前。"
+    },
+    {
+      "id": "P20-CASE-044/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块明确写到台灯上周换开关、收音机今天送修并等查电路尚未修好。"
+    },
+    {
+      "id": "P20-CASE-045/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确写了“我把旧诗集送给了小邵；那本旅行散文则借给阿诚，下个月要还我的”，两项关键事实均可读出。"
+    },
+    {
+      "id": "P20-CASE-018/d45",
+      "recoverable": true,
+      "missing": [],
+      "reason": "召回块中明确说明阿原弟弟只是假设、正稿没有此人，足以回答不需要算进来。"
+    }
+  ]
+}
