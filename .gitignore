@@ -34,3 +34,10 @@ bench/*
 
 # 真实凭据（示例模板 .env.local.example 已在上方白名单放行）
 bench/.env.local
+
+# ── 根目录临时探针 ─────────────────────────────────────────────
+# 开发期的一次性验证脚本（_probe2.mjs、_probe_conflict_e2e.mjs 等），
+# 只用来当场跑一遍看输出，不是回归测试 —— 真正的断言都在 test/ 里。
+# 留在磁盘上便于复跑，但不进版本库，免得污染 git status。
+# 注意：package.json 的 files 白名单本来就不会打包它们，这里只是让工作区干净。
+_probe*.mjs

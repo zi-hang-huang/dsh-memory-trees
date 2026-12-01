@@ -62,7 +62,7 @@ dsh plugin --profile <你的 profile> add D:\path\to\dsh-memory
 - **不在工具调用与结果之间切开**。切了模型会看到永远等不到结果的调用，请求直接被拒。
 - **不折叠屏障注入**。`skill-catalog` 与 `agent-instructions` 靠读 `session.surface.nodes` 决定要不要重新发布；把它们折掉，它们下一轮会整份重发（目录最大 9,507 tok）。
 
-## 给模型的六个工具
+## 给模型的七个工具
 
 | 工具 | 作用 |
 |---|---|
@@ -107,6 +107,14 @@ dsh plugin --profile <你的 profile> add D:\path\to\dsh-memory
 | `ltmMaxNodes` / `ltmMaxTokens` | 500 / 200000 | 长期记忆的节点与 token 上限 |
 | `workEnabled` | `true` | 是否把同一工作的几条记忆归组（≥2 条自动生成"枢轴"） |
 | `saveEnabled` | `true` | 是否暴露 `memory_save` 工具 |
+| `ltmTitleEnabled` | `false` | 晋升新记录时让模型拟 ≤40 字短标题；也是 LTM 页「整理旧记录标题」按钮的开关 |
+| `ltmTitleBatch` | `6` | 每次拟标题的批量（批量调模型，一次一批） |
+| `ltmTitleMaxTokens` | `8000` | 每次拟标题的**输出** token 上限。这是输出预算不是输入：强制思考模型会先花掉大量思考 token，太小会把 JSON 答案截断（截断的 JSON 解析不出，整批作废）。历史上写死 2600 就是这个坑。 |
+| `ltmOrganizeMaxTokens` | `8000` | 「整理全部记忆」（`organizeAllWorks`）与「拆分一个 work」（`splitWork`）的**输出** token 上限。与 `ltmTitleMaxTokens` 是**两条不同链路**：organize 一次返回整张 `{workKey→短名}` 映射（最多 40 个 work），retitle 是分批改标题，互不挤占。历史上这两处都写死 1200，思考模型把预算烧光后正文 0 字，报「只生成 0 字」。 |
+| `llmTimeoutMs` | `120000` | 后台模型调用（拟标题/摘要/命名/拆分）的墙钟上限。**强制思考模型别调小**：20s 会让 6 条一批必被本地 AbortSignal 掐断（历史上的「改了 0 条」就是这个）。改了 config 默认值不算数——若 `cordis.patch.yml` 里显式写了这一项，会覆盖默认。 |
+| `conflictDetect` | `off` | 改口覆盖的三态开关：`off` 关闭 / `shadow` 只观察不写库 / `on` 真正合并。**用字符串而非布尔**，因为中间那档灰度观察是全部意义所在。未知值一律当 `off`——拼错不能静默开始花钱。 |
+| `conflictBatch` | `6` | 一次冲突判断最多看几条新记录。 |
+| `conflictMaxTokens` | `4000` | 单次冲突判断的**输出**预算。太小会被思考 token 吃光、判成「无结论」，等于不合并——功能静默失效。 |
 | `verbose` | `false` | 把每次折叠决策写进插件日志 |
 
 `retainTokens` 低于 1000 会**拒绝启动**：窗口比一次自我认知提交（约 250 tok）还小的话，每步都会折掉整段历史再重发一遍人格，看起来像抖动，实际是每步付一次全量重编码。
@@ -171,9 +179,11 @@ dsh plugin --profile <你的 profile> add D:\path\to\dsh-memory
 
 **窗口成本是每轮的、不是一次性的。** 逐字尾巴每轮几乎整窗位移，所以「每轮重编码量 ≈ 窗口自身体积」。调大 `retainTokens` = 每轮线性加钱，而不是把总量一次性抬高。这一点在 UI 上必须写明，否则很容易被当成「总量问题」去调。
 
-## 图形化设置页（v11 / v12）
+## 图形化设置页（v11 / v12 / v15）
 
-DSH 设置面板里有一栏独立「记忆」，可直接调 7 个常用字段并**保存即生效、无需重启**：蒸馏方式、逐字保留预算、短期区预算、召回候选数、召回总开关、自我认知开关、详细日志。
+DSH 设置面板里有一栏独立「记忆」，可直接调 **10 个**常用字段并**保存即生效、无需重启**：蒸馏方式、逐字保留预算、短期区预算、召回候选数、召回总开关、自我认知开关、详细日志，以及 v15 新增的三个 LTM 输出预算——**整理全部记忆·输出预算**（`ltmOrganizeMaxTokens`）、**整理标题·输出预算**（`ltmTitleMaxTokens`）、**整理标题·每批条数**（`ltmTitleBatch`）。
+
+> v15 之前后两项只能在 `cordis.patch.yml` 里改、且 `ltmOrganizeMaxTokens` 压根不存在。现在三项都进了 `LIVE_FIELDS`，被 `withLiveFields` 自动标 `.volatile()`，所以设置页能实时读写。落盘走 `mergeLayers` 稀疏合并，只提交这几个 live 字段**不会冲掉** `ltmMaxNodes` / `ltmMaxTokens` 这类非 live 项（`replace` 才是整段替换，本插件不调用）。
 
 底部还有一块「自我认知」编辑区：改标题、改正文、切类别（身份/偏好/约束…）、`＋ 新增一条`、`删除`、`恢复默认`。保存后**跨会话生效**，存在 `~/.dsh/storages/dsh_memory_self.json`。
 
@@ -183,9 +193,49 @@ DSH 设置面板里有一栏独立「记忆」，可直接调 7 个常用字段�
 - **拒绝而非截断**：标题 >120 字或正文 >600 字直接报错，不会静默切一半（半截正文读起来像完整事实）。
 - **「恢复默认」写默认值、不删文件**：删文件会让当前会话 surface 的旧节点被读回来，用户点了恢复却看到旧内容。
 
-**实现要点**：设置服务只认 `.volatile()` 字段，而 volatile 字段解析后会被包成 `Volatile` 对象；因此 `Config = withLiveFields(...)` 标记这 7 个字段，`apply` 开头用 `unwrapVolatileConfig(config)` 一次性解包成普通只读视图，其余 `config.x` 读取无需改动。浏览器半（`src/client/SettingsPage.tsx`）注册进 `settings.section` 槽，读写走插件自己的 7788 fenced 路由，由宿主转成 `settings.update`。
+**实现要点**：设置服务只认 `.volatile()` 字段，而 volatile 字段解析后会被包成 `Volatile` 对象；因此 `Config = withLiveFields(...)` 标记这 10 个字段，`apply` 开头用 `unwrapVolatileConfig(config)` 一次性解包成普通只读视图，其余 `config.x` 读取无需改动。浏览器半（`src/client/SettingsPage.tsx`）注册进 `settings.section` 槽，读写走插件自己的 7788 fenced 路由，由宿主转成 `settings.update`。
 
 > 改完 `lib/*.js` 或 `lib/client.js` 后**必须重启桌面端**：7788 在启动时 `listen`，不热重载。
+
+## LTM 视图页（v9 / v9-maint）
+
+LTM 页是插件自带的长期记忆看板（走同一个 7788 端口），一屏看清库的构成：总记录 / 活跃 / 带 work / work 分组四个数、健康度（临时键残留、空 work、超大项）、work 条数占比色条，以及按 work 分组折叠的成员列表。每个成员行都能点开看**完整正文**（`max-height` 内部滚动，保留换行缩进），不会被截断。
+
+### 「🧹 整理全部记忆」按钮（v8-c-2 / v15 修预算）
+
+把库里「其实是同一件事、却被拆成多个 work」的分组合并掉。**两段式，不直接写盘**：
+
+1. 点按钮 → `POST /organize {dryRun:true}`，模型先给一张「建议合并方案」，页面逐条显示「A + B → C」；
+2. 用户核对后点「确认执行」→ `POST /organize {plan:[...]}` 才真正落盘。
+
+- **一次性提交全部 work**：`organizeAllWorks` 把全部 work 合成**一次**模型调用，返回一张 `{workKey→短名}` 映射（上限 40 个 work）。所以它的输出预算和「整理标题」的**分批**预算是两回事，由独立的 `ltmOrganizeMaxTokens` 控制。
+- **v15 修的老伤**：这里原来写死 `maxTokens: 1200`。`deepseek-v4.1-flash` 是强制思考模型（`onlyReasoning`/high），1200 全被思考吃掉、正文 0 字，于是报「只生成了 0 字」。现在读 `ltmOrganizeMaxTokens`（默认 8000），可在设置页调。同一个 1200 也写死在 `splitWork`（拆分单个 work），一并改掉。
+- **报错要认准链路**：如果又遇到截断，看报错点名的参数——「整理全部记忆」调 `ltmOrganizeMaxTokens`，「整理旧记录标题」调 `ltmTitleMaxTokens`，两者互不相干。
+
+### 「shadow 观察台账」区块（v10 阶段2.1）
+
+把 `conflictDetect` 设成 `shadow` 后，每次冲突判断都**不写库**，但会把「如果切到 `on`，具体哪两条会被合并」逐对记进一块台账。这一节就是把台账摆出来给人核对的。
+
+**先说清统计口径，否则这块会误导人**：`shadow` 档**自己算不出误判率**——自动流程没有正确答案可比，它只知道「模型说这两条是改口」。所以台账不生成百分比，只列出配对；`misjudgeRate` 在你标注之前是 `null` 而不是 `0%`，因为 `0%` 会被读成「判得很准」，而真相是「还没人核对过」。误判率由你的标注倒推。
+
+- **只记 `revise`**：`add` / `conflict` 本就不合并，没有可核对的合并动作，不进台账。`replaces` 指向不存在的记录时丢弃（不造幽灵条目），自替换（`newId === oldId`）也丢弃。一次 revise 点名多条旧记录时，**每条一个条目**——合并是一对一发生的。
+- **候选排序带 subject 加权（v10 修复）**：候选检索原先只看文本相似度，于是「新事实改了口」会被配给**正文里恰好提过这句话**的流水账，而不是 subject 相同的那条结构化决策。真机 B 组的实例：LanceDB 改口配给了「工作：精读人工嗅觉神经系统」（`subject=null`），真正该配的 `tech.vectorStore` decision 根本没进视野。现在 `subject` 命中额外加 3 票（≈ 三个词法信号全中），**只加票不硬过滤**——新记录常常没有 subject，硬过滤会让散文事实永远找不到候选。加权发生在 `topK` 截断**之前**。
+- **每条可标「对」/「错」**：`POST /conflict-observe/mark` 写入人工结论，页面即时刷新。
+- **台账在内存里，与存储文件解耦**：即使 LTM 存储读不到、整页数据加载失败，这块仍照常显示。这是刻意的——台账独立于库，不该被库的读取失败连坐。
+- **有界**：超出容量丢最旧的，不会无限涨。
+- **未挂载 handler 时 `GET /conflict-observe` 返回非 200**：返回 200 + 空台账会被读成「还没有任何判断」，实际是「功能没开」——这两种状态必须能区分。
+- **使用流程**：设 `shadow` → 跑几天真实流量 → 回来看台账逐条核对 → 有了真实误判率再决定要不要切 `on`。
+
+### 「✏️ 整理旧记录标题」按钮（v9-maint）
+
+v9 的「模型拟短标题」只作用于**新晋升**的记录；存量里那批「正文截断当标题」的旧记录一直没人管。这个按钮补这一刀，规则如下：
+
+- **只动标题，不动正文**：`record.id = sha256(title + "\n" + body)`。改名时**保留 `id` 和 `body`**，只换 `title` 并 `rev+1`，所以记录身份不变、下次 promote 还能按 id 认回它（重算 id 会把这条变孤儿并插入重复）。模型原样回传旧标题算 no-op，不烧 `rev`、不写盘，也让「id≠ltmId」的待整理判据继续保持为真。
+- **候选判据**：标题 ≥30 字、非 work 汇总枢轴、且 `id === ltmId(record)`（从未被模型改过名）。改过名的记录 id 与 `title+body` 哈希失配，天然不再入选——**不需要额外的「已处理」标记字段**，点几次都不会重复改。
+- **后台跑、不卡页面**：点按钮 → `POST /retitle.start` 立刻返回（实测 26ms），整轮用 `setImmediate` 推到响应之后跑；页面每 1.2s 拉 `GET /retitle.status` 显示「已改 x / 共 total，第 n 批」；`POST /retitle.stop` 让当前批跑完即停，**已改的不回滚**。
+- **有界 + 熔断**：每轮只取 `ltmTitleBatch` 条。模型若对同一批反复返回垃圾（一条都没改成），连续 3 轮 `stalled` 停下，**绝不空转死循环**——这是单测逮到的真 bug。
+- **开关**：受 `ltmTitleEnabled` 控制。关掉时按钮提示「ltmTitleEnabled is off」；未配置模型路由时，状态页仍显示「还有 N 条待整理」，方便先看清 backlog 再决定要不要开。
+- **幂等与不破坏数据**：真实库副本上端到端跑过——500 条全部改名、63 批、0 失败、**记录数不变（无重复插入）**、完成后 `pending` 归零、二次启动 `alreadyRunning` 单飞。
 
 ## 已知边界
 
@@ -210,12 +260,12 @@ node --test test/*.test.js   # 或 npm test；只跑 test/ 下的 *.test.js
 > **跑法坑**：不要用裸 `node --test`。它会把 `test/` 之外的 `.js`（含 `lib/`、`sim/` 等）也当测试文件扫，
 > 一是数字对不上（会混进非测试脚本），二是遇到非 ESM/无断言文件会报错。
 
-当前基线：`test/` 下 27 个 `*.test.js`，**449 项 / 448 通过 / 0 失败 / 1 跳过**（跳过的那条依赖本机真实 DSH profile 状态，按设计 skip）。
+当前基线：`test/` 下 29 个 `*.test.js`，**496 项 / 495 通过 / 0 失败 / 1 跳过**（跳过的那条依赖本机真实 DSH profile 状态，按设计 skip）。
 
 > **开发辅助脚本**：`sim/`、`scripts/` 是作者本地开发用的一次性工具，依赖仓库外的
 > 会话日志目录（默认 `~/.dsh/sessions`，可用 `DSH_SESSIONS_ROOT` 覆盖）。
 > 克隆本仓库的人**不需要它们**，测试也不依赖：只有 `test/` 下的 `*.test.js` 参与测试。
 
-CI 在 Node 22 / 24 双版本上跑同一套测试。在干净环境（无 `~/.dsh`）下，`ltm-domain` 的 4 条契约测试会按设计 skip，结果为 **425 通过 / 0 失败 / 4 跳过**，退出码 0。
+CI 在 Node 22 / 24 双版本上跑同一套测试。在干净环境（无 `~/.dsh`）下，`ltm-domain` 的 4 条契约测试会按设计 skip，结果为 **492 通过 / 0 失败 / 4 跳过**，退出码 0。
 
 装进 profile 后，在会话里调 `memory_stats` 可以看到本会话的折叠次数、跳过原因分布、被遮蔽 token 数、保留/丢弃节点数；面板与独立页面可查看完整的长期记忆树。

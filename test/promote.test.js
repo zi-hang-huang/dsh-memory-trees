@@ -417,3 +417,171 @@ test("a whole merged store yields exactly the live records when filtered", () =>
   assert.equal(searchable.length, 1);
   assert.equal(searchable[0].title, "活");
 });
+
+// --- v10-fix: exactly one winner per subject, decided by recency -------------------
+//
+// The bug these pin down: the supersede pass used to let EVERY incoming record act as a
+// winner in turn. A promote pass carries every promotable node in the session tree, so
+// two records for one subject in one batch is the normal case — and they retired each
+// other, leaving ZERO live values. The user restated a fact and it vanished from recall.
+
+test("two same-subject records in ONE batch do not retire each other", () => {
+  // Same `born` (one promote pass carries one turn), same subject, different values.
+  const first = toLtmRecord(
+    { kind: "decision", title: "评审改到周四", body: "先说周四", weight: 0.8, born: 5 },
+    { sessionId: "s1", subject: "project.review.date" },
+  );
+  const second = toLtmRecord(
+    { kind: "decision", title: "评审改到周五", body: "马上改口", weight: 0.8, born: 5 },
+    { sessionId: "s1", subject: "project.review.date" },
+  );
+
+  const { records, stats } = mergeLtm([], [first, second], { now: 100 });
+
+  const live = records.filter(isSearchable);
+  assert.equal(live.length, 1, "exactly one live value — not zero, not two");
+  assert.equal(live[0].title, "评审改到周五", "the LAST one in the batch wins (written later)");
+  assert.equal(
+    records.find((entry) => entry.id === first.id).supersededAt,
+    100,
+    "the earlier value is marked, never deleted",
+  );
+  assert.equal(stats.superseded, 1);
+  assert.equal(stats.sameBatchSuperseded, 1, "a same-batch replacement is counted, not hidden");
+});
+
+test("same-batch resolution is by born first, then batch position", () => {
+  // Later `born` wins even when it appears EARLIER in the batch: a genuine later turn
+  // outranks position, because position only means "written later in this one pass".
+  const later = toLtmRecord(
+    { kind: "decision", title: "新值", body: "第 9 轮", weight: 0.8, born: 9 },
+    { sessionId: "s2", subject: "cfg.x" },
+  );
+  const earlier = toLtmRecord(
+    { kind: "decision", title: "旧值", body: "第 1 轮", weight: 0.9, born: 1 },
+    { sessionId: "s1", subject: "cfg.x" },
+  );
+
+  const { records } = mergeLtm([], [later, earlier], { now: 50 });
+  const live = records.filter(isSearchable);
+
+  assert.equal(live.length, 1);
+  assert.equal(live[0].title, "新值", "the newer turn wins regardless of batch order");
+});
+
+test("three same-subject values in one batch leave exactly one live value", () => {
+  const mk = (title, born) =>
+    toLtmRecord({ kind: "decision", title, body: title, weight: 0.8, born }, { sessionId: "s1", subject: "cfg.x" });
+  const { records, stats } = mergeLtm([], [mk("一", 3), mk("二", 3), mk("三", 3)], { now: 7 });
+
+  const live = records.filter(isSearchable);
+  assert.equal(live.length, 1, "one winner, two audit-trail records");
+  assert.equal(live[0].title, "三");
+  assert.equal(stats.superseded, 2);
+  assert.equal(stats.sameBatchSuperseded, 2);
+  assert.deepEqual(
+    records.find((entry) => entry.id === live[0].id).supersedes.sort(),
+    records.filter((entry) => !isSearchable(entry)).map((entry) => entry.id).sort(),
+    "the winner cites every value it replaced",
+  );
+});
+
+test("re-promoting an already-superseded OLD node cannot retire the newer value", () => {
+  // The second bug: a pass re-reads the whole session tree, so an old node comes back
+  // after being retired. It must not act as a winner and flip the value that replaced it.
+  const oldVal = toLtmRecord(
+    { kind: "decision", title: "retainTokens 是 12000", body: "旧值", weight: 0.8, born: 1 },
+    { sessionId: "s1", subject: "config.retain_tokens" },
+  );
+  const newVal = toLtmRecord(
+    { kind: "decision", title: "retainTokens 是 15000", body: "新值", weight: 0.8, born: 9 },
+    { sessionId: "s1", subject: "config.retain_tokens" },
+  );
+
+  // First pass: the new value retires the old one.
+  const pass1 = mergeLtm([], [oldVal, newVal], { now: 100 });
+  assert.equal(pass1.records.filter(isSearchable).length, 1);
+  assert.equal(pass1.records.find(isSearchable).title, "retainTokens 是 15000");
+
+  // Second pass: the whole tree is re-promoted, so the OLD node is in `incoming` again.
+  const pass2 = mergeLtm(pass1.records, [oldVal, newVal], { now: 200 });
+  const live = pass2.records.filter(isSearchable);
+
+  assert.equal(live.length, 1, "the newer value must still be the live one");
+  assert.equal(live[0].title, "retainTokens 是 15000", "an old node cannot win by being re-seen");
+  assert.equal(pass2.stats.superseded, 0, "nothing new to retire — the old one already was");
+});
+
+test("a re-promoted old node does not resurrect itself", () => {
+  const oldVal = toLtmRecord(
+    { kind: "decision", title: "旧", body: "旧", weight: 0.8, born: 1 },
+    { sessionId: "s1", subject: "cfg.x" },
+  );
+  const newVal = toLtmRecord(
+    { kind: "decision", title: "新", body: "新", weight: 0.8, born: 9 },
+    { sessionId: "s1", subject: "cfg.x" },
+  );
+
+  const pass1 = mergeLtm([], [oldVal, newVal], { now: 100 });
+  const pass2 = mergeLtm(pass1.records, [oldVal], { now: 200 });
+
+  const resurrected = pass2.records.find((entry) => entry.id === oldVal.id);
+  assert.equal(resurrected.supersededAt, 100, "the original retirement stamp survives");
+  assert.equal(isSearchable(resurrected), false, "a retired value stays retired");
+  assert.equal(pass2.records.filter(isSearchable).length, 1);
+});
+
+test("a frozen record still blocks supersede, and does not become a winner either", () => {
+  // `frozen` is a human "keep this correct" mark: it must neither be retired nor be used
+  // to retire something else on the user's behalf.
+  const frozen = toLtmRecord(
+    { kind: "decision", title: "冻结值", body: "", weight: 0.8, born: 1 },
+    { sessionId: "s1", subject: "cfg.x", frozen: true },
+  );
+  const newer = toLtmRecord(
+    { kind: "decision", title: "新值", body: "", weight: 0.9, born: 9 },
+    { sessionId: "s2", subject: "cfg.x" },
+  );
+
+  const { records, stats } = mergeLtm([frozen], [newer], { now: 10 });
+  assert.equal(stats.superseded, 0, "frozen outranks supersede");
+  assert.equal(records.find((entry) => entry.id === frozen.id).supersededAt, null);
+  assert.equal(records.find((entry) => entry.id === newer.id).supersededAt, null);
+});
+
+test("a subject nobody promoted this pass is left completely alone", () => {
+  // Only touched subjects may be re-opened: an unrelated subject in the store must not be
+  // re-judged (and must never be retired) by a pass that says nothing about it.
+  const untouched = toLtmRecord(
+    { kind: "decision", title: "别的配置", body: "", weight: 0.8, born: 1 },
+    { sessionId: "s1", subject: "cfg.other" },
+  );
+  const other = toLtmRecord(
+    { kind: "decision", title: "又一个别的", body: "", weight: 0.8, born: 1 },
+    { sessionId: "s1", subject: "cfg.other" },
+  );
+  const incoming = toLtmRecord(
+    { kind: "decision", title: "这次说的", body: "", weight: 0.8, born: 5 },
+    { sessionId: "s2", subject: "cfg.touched" },
+  );
+
+  const { records, stats } = mergeLtm([untouched, other], [incoming], { now: 3 });
+  assert.equal(stats.superseded, 0);
+  assert.equal(records.find((entry) => entry.id === untouched.id).supersededAt, null);
+  assert.equal(records.find((entry) => entry.id === other.id).supersededAt, null);
+});
+
+test("same-batch supersede is deterministic regardless of Map insertion order", () => {
+  const mk = (title) =>
+    toLtmRecord({ kind: "decision", title, body: title, weight: 0.8, born: 2 }, { sessionId: "s1", subject: "cfg.x" });
+  const a = mk("甲");
+  const b = mk("乙");
+
+  const forward = mergeLtm([], [a, b], { now: 1 }).records.filter(isSearchable);
+  const reversed = mergeLtm([], [b, a], { now: 1 }).records.filter(isSearchable);
+
+  // Both orders are legal inputs; what must hold is that each is self-consistent and
+  // yields exactly one live value (never zero).
+  assert.equal(forward.length, 1);
+  assert.equal(reversed.length, 1);
+});

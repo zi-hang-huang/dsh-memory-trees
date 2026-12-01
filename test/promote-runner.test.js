@@ -186,3 +186,69 @@ test("diffForWrite: an id in the store missing from next is reported as deleted"
   const { deletedIds } = diffForWrite(stored, next);
   assert.deepEqual(deletedIds, ["b"]);
 });
+
+// --- v10-fix END-TO-END: the same-batch bug through the REAL pipeline ---------------
+//
+// These do NOT hand-build records with a `subject`. They go through `runPromotePass`,
+// which derives the subject with the real `extractSubject`. That matters: the unit tests
+// in promote.test.js prove the merge logic, but only this proves the real path reaches it
+// — `extractSubject` returns null for generic prose, so a hand-built test could pass while
+// the production path never fires.
+
+test("runner: two same-subject values in ONE pass leave exactly one live value", () => {
+  // `config.retainTokens` is a config-style identifier, so extractSubject gives both
+  // nodes the SAME subject (config.retaintokens) — the real trigger condition.
+  const first = decision("config.retainTokens 是 12000", "初始值。");
+  const second = decision("config.retainTokens 改为 15000", "马上改口。");
+
+  // ONE pass, both nodes — this is what the bug destroyed.
+  const pass = runPromotePass({ nodes: [first, second], sessionId: "s1", now: 100 });
+
+  assert.equal(pass.stats.selected, 2, "precondition: both nodes really were promoted");
+  const live = pass.records.filter((r) => r.supersededAt == null && r.archived !== true);
+  assert.equal(live.length, 1, "exactly one live value — not zero");
+  assert.match(live[0].title, /15000/, "the later value in the batch wins");
+  assert.equal(pass.stats.superseded, 1);
+  assert.equal(pass.stats.sameBatchSuperseded, 1, "reported as a same-batch replacement");
+});
+
+test("runner: re-promoting the whole tree keeps the newer value live (the old node comes back)", () => {
+  // The realistic shape: every pass re-reads the whole session tree, so the OLD node is
+  // re-promoted forever. It must not flip the newer value back.
+  const oldNode = decision("config.retainTokens 是 12000", "初始值。");
+  const newNode = decision("config.retainTokens 改为 15000", "改口。");
+
+  const pass1 = runPromotePass({ nodes: [oldNode, newNode], sessionId: "s1", now: 100 });
+  assert.equal(pass1.records.filter((r) => r.supersededAt == null).length, 1);
+
+  // Second pass re-promotes BOTH again (that is what collectSessionNodes returns).
+  const pass2 = runPromotePass({
+    nodes: [oldNode, newNode],
+    existing: pass1.records,
+    sessionId: "s1",
+    now: 200,
+  });
+
+  const live = pass2.records.filter((r) => r.supersededAt == null && r.archived !== true);
+  assert.equal(live.length, 1, "still exactly one live value after a re-promote");
+  assert.match(live[0].title, /15000/, "the newer value is still the live one");
+  assert.equal(pass2.stats.superseded, 0, "nothing new to retire");
+});
+
+test("runner: a genuinely later turn wins across two passes", () => {
+  const first = decision("config.retainTokens 是 12000", "初始值。");
+  const second = decision("config.retainTokens 改为 15000", "改口。");
+
+  const pass1 = runPromotePass({ nodes: [first], sessionId: "s1", now: 100 });
+  const pass2 = runPromotePass({
+    nodes: [second],
+    existing: pass1.records,
+    sessionId: "s2",
+    now: 200,
+  });
+
+  const live = pass2.records.filter((r) => r.supersededAt == null);
+  assert.equal(live.length, 1);
+  assert.match(live[0].title, /15000/);
+  assert.equal(pass2.stats.superseded, 1, "a real cross-turn supersede still fires");
+});

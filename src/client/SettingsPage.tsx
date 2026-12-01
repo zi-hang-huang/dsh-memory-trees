@@ -26,6 +26,13 @@ type LiveValue = {
   distillPolicy?: "rules" | "llm";
   selfEnabled?: boolean;
   verbose?: boolean;
+  ltmTitleBatch?: number;
+  ltmTitleMaxTokens?: number;
+  ltmOrganizeMaxTokens?: number;
+  conflictDetect?: "off" | "shadow" | "on";
+  conflictBatch?: number;
+  conflictMaxTokens?: number;
+  ltmSubjectSupersedeRule?: boolean;
 };
 
 /** 顶层命名空间，避免与设置壳或他插件撞 key。 */
@@ -42,16 +49,26 @@ const C = {
   ok: "#6ec07a",
 };
 
-const NUM_FIELDS: Array<{ key: "retainTokens" | "volatileBudget" | "recallTopK"; label: string; hint: string }> = [
+const NUM_FIELDS: Array<{ key: "retainTokens" | "volatileBudget" | "recallTopK" | "ltmTitleBatch" | "ltmTitleMaxTokens" | "ltmOrganizeMaxTokens" | "conflictBatch" | "conflictMaxTokens"; label: string; hint: string }> = [
   { key: "retainTokens", label: "保留窗口（tokens）", hint: "逐字保留的尾部预算。最该调的一个：太小会频繁折叠，太大则每轮更贵。最小 1000。" },
   { key: "volatileBudget", label: "短期记忆区（tokens）", hint: "易变（短期）区预算。实测 2500 与 5000 折叠次数相同，只影响每次折叠的体积。" },
   { key: "recallTopK", label: "召回候选数", hint: "预算裁剪前先排序多少个候选。排得比展示的多，裁剪时去掉的是最弱的。" },
+  { key: "ltmOrganizeMaxTokens", label: "整理全部记忆 · 输出预算（tokens）", hint: "「整理全部记忆」一次请求的输出上限。太小会被思考 token 吃光、JSON 截断（报「只生成 0 字」）。默认 8000。" },
+  { key: "ltmTitleMaxTokens", label: "整理标题 · 输出预算（tokens）", hint: "「整理旧记录标题」每批的输出上限。太小会截断标题 JSON。默认 8000。" },
+  { key: "ltmTitleBatch", label: "整理标题 · 每批条数", hint: "一次请求重写多少条标题。调小可降低单次输出体积，但批数变多。" },
+  { key: "conflictBatch", label: "改口检测 · 每批条数", hint: "一次请求判断多少条新记录。调小可降低单次输出体积，但批数变多。" },
+  { key: "conflictMaxTokens", label: "改口检测 · 输出预算（tokens）", hint: "一次判断请求的输出上限。太小会被思考 token 吃光、判成「无结论」（等于不合并）。默认 4000。" },
 ];
 
-const BOOL_FIELDS: Array<{ key: "recallEnabled" | "selfEnabled" | "verbose"; label: string; hint: string }> = [
+const BOOL_FIELDS: Array<{ key: "recallEnabled" | "selfEnabled" | "verbose" | "ltmSubjectSupersedeRule"; label: string; hint: string }> = [
   { key: "recallEnabled", label: "启用召回", hint: "关闭后同时停用 pre-step 召回块与 memory_recall 工具（一个开关，二者不会打架）。" },
   { key: "selfEnabled", label: "发布自我认知", hint: "把 self 树作为一条 memory:self 消息挂在 surface 尾部。" },
   { key: "verbose", label: "详细日志", hint: "把每次折叠决策写进插件日志，排查问题用。" },
+  {
+    key: "ltmSubjectSupersedeRule",
+    label: "规则猜出的主题可作废旧记忆",
+    hint: "开启时，从正文里自动猜出的「主题键」相同，就让新记录把旧记录标记为已作废。猜错了会误杀：实测 97 条被作废的记录里只有 6 条站得住。关闭后主题键照常记录、照常参与召回分组，只是不再有权作废旧值——两个版本会并存。你显式指定的主题（memory_save 的 subject）不受此开关影响，永远生效。",
+  },
 ];
 
 function row(children: React.ReactNode, key: string) {
@@ -121,21 +138,36 @@ function switchControl(checked: boolean, disabled: boolean, onToggle: () => void
   );
 }
 
-function selectControl(value: string | undefined, disabled: boolean, onChange: (v: string) => void) {
+/**
+ * A `<select>` bound to one live field.
+ *
+ * `options` defaults to the distill-policy pair so existing call sites keep working;
+ * a field with a different value set (conflictDetect) passes its own list plus the value
+ * to fall back to when the field is unset.
+ */
+function selectControl(
+  value: string | undefined,
+  disabled: boolean,
+  onChange: (v: string) => void,
+  options: Array<{ value: string; label: string }> = [
+    { value: "rules", label: "规则（rules）" },
+    { value: "llm", label: "模型蒸馏（llm）" },
+  ],
+  fallback: string = options[0]?.value ?? "",
+) {
   return React.createElement(
     "select",
     {
-      value: value ?? "rules",
+      value: value ?? fallback,
       disabled,
-      onChange: (e: any) => onChange(e?.target?.value ?? "rules"),
+      onChange: (e: any) => onChange(e?.target?.value ?? fallback),
       style: {
         flex: "0 0 auto", width: 140, font: "inherit", fontSize: 13, padding: "6px 8px",
         borderRadius: 6, border: `1px solid ${C.border}`, background: "#1e1e21", color: C.label,
         colorScheme: "dark" as any,
       },
     },
-    React.createElement("option", { value: "rules" }, "规则（rules）"),
-    React.createElement("option", { value: "llm" }, "模型蒸馏（llm）"),
+    ...options.map((opt) => React.createElement("option", { key: opt.value, value: opt.value }, opt.label)),
   );
 }
 
@@ -586,6 +618,27 @@ export function SettingsPage(_props: any) {  const [loading, setLoading] = React
   for (const f of NUM_FIELDS) {
     rows.push(row([textBlock(f.label, f.hint), numberInput(draft[f.key], disabled, (v) => edit(f.key, v))], f.key));
   }
+  // v10: the three-state conflict switch. Ordered off → shadow → on so the page reads as
+  // "how much am I willing to let it change": observe first, then act.
+  rows.push(
+    row([
+      textBlock(
+        "改口覆盖（冲突检测）",
+        "关闭：不检测。只观察：调模型判断「这是改口吗」，把结论写进日志但一个字都不改库——先看误判率。生效：判为改口时，旧记录标 superseded（不删，可审计），召回只出新值。真矛盾永远两条都留，交给用户。",
+      ),
+      selectControl(
+        draft.conflictDetect,
+        disabled,
+        (v) => edit("conflictDetect", v),
+        [
+          { value: "off", label: "关闭（off）" },
+          { value: "shadow", label: "只观察（shadow）" },
+          { value: "on", label: "生效（on）" },
+        ],
+        "off",
+      ),
+    ], "conflictDetect"),
+  );
   for (const f of BOOL_FIELDS) {
     rows.push(row([textBlock(f.label, f.hint), switchControl(draft[f.key] === true, disabled, () => edit(f.key, !(draft[f.key] === true)))], f.key));
   }

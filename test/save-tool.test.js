@@ -9,8 +9,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { createSaveTool, SAVE_DEFAULTS } from "../lib/save-tool.js";
-import { ltmId } from "../lib/promote.js";
+import { createSaveTool, SAVE_DEFAULTS, normaliseSubject } from "../lib/save-tool.js";
+import { ltmId, mergeLtm } from "../lib/promote.js";
 
 test("save-tool: exposes the expected shape", () => {
   const tool = createSaveTool();
@@ -96,4 +96,87 @@ test("save-tool: a per-record write error surfaces as ok:false", async () => {
   const res = await tool.execute({ title: "T", body: "B" });
   assert.equal(res.ok, false);
   assert.match(res.reason, /disk full/);
+});
+
+// --- v10 stage-0: the model may declare a subject so a correction overwrites the old value.
+
+test("save-tool: subject parameter is optional (required omitted, not false)", () => {
+  const tool = createSaveTool();
+  assert.ok(tool.parameters.subject, "subject parameter exists");
+  assert.equal(tool.parameters.subject.required, undefined, "optional must omit required");
+  for (const [name, spec] of Object.entries(tool.parameters)) {
+    if ("required" in spec) assert.equal(spec.required, true, `parameter ${name} must omit required when optional`);
+  }
+});
+
+test("normaliseSubject: trims, collapses whitespace, folds case, caps length, blank→null", () => {
+  assert.equal(normaliseSubject("  Config.RetainTokens  "), "config.retaintokens");
+  assert.equal(normaliseSubject("Review   Meeting Date"), "review meeting date");
+  assert.equal(normaliseSubject(""), null);
+  assert.equal(normaliseSubject("   "), null);
+  assert.equal(normaliseSubject(undefined), null);
+  assert.equal(normaliseSubject("x".repeat(200)).length, SAVE_DEFAULTS.subjectMaxChars);
+});
+
+test("save-tool: no subject → record.subject is null (unchanged pre-v10 behaviour)", async () => {
+  const captured = [];
+  const tool = createSaveTool({ saveRecord: async ({ record }) => { captured.push(record); return { written: 1, errors: [] }; } });
+  const res = await tool.execute({ title: "T", body: "B" });
+  assert.equal(captured[0].subject, null);
+  assert.equal(res.replaced, 0);
+  assert.equal(res.reason, "saved");
+});
+
+test("save-tool: a supplied subject is normalised onto the record and passed to the store", async () => {
+  const captured = [];
+  const tool = createSaveTool({ saveRecord: async ({ record }) => { captured.push(record); return { written: 1, errors: [], replaced: 1 }; } });
+  const res = await tool.execute({ title: "Retain 18k", body: "retainTokens 18000", subject: "  Config.RetainTokens " });
+  assert.equal(captured[0].subject, "config.retaintokens");
+  assert.equal(res.replaced, 1);
+  assert.match(res.reason, /superseded 1/);
+});
+
+test("save-tool: subject honesty — when the store reports 0 replaced, reason says no match", async () => {
+  const tool = createSaveTool({ saveRecord: async () => ({ written: 1, errors: [], replaced: 0 }) });
+  const res = await tool.execute({ title: "T", body: "B", subject: "review.meetingDate" });
+  assert.equal(res.ok, true);
+  assert.equal(res.replaced, 0);
+  assert.match(res.reason, /no earlier record matched/);
+});
+
+test("save-tool END-TO-END: a declared subject really supersedes the old value in mergeLtm", async () => {
+  // The whole point of stage-0: model declares "this is about review.meetingDate",
+  // the OLD record (same subject) must flip to superseded and drop out of recall.
+  // Drive the REAL mergeLtm through a minimal in-memory store, not a mock.
+  let store = [];
+  const tool = createSaveTool({
+    saveRecord: async ({ record }) => {
+      const merged = mergeLtm(store, [record], { maxNodes: 500, maxTokens: 200000, now: 1000 });
+      store = merged.records;
+      return { written: 1, errors: [], replaced: merged.stats.superseded };
+    },
+    turn: () => 1,
+  });
+
+  // First save: the original value, with the subject.
+  const first = await tool.execute({ title: "评审时间定在周五", body: "项目评审安排在本周五下午", subject: "project.review.date" });
+  assert.equal(first.ok, true);
+  assert.equal(first.replaced, 0, "nothing to replace the first time");
+
+  // Second save: the user changed their mind; model declares the SAME subject.
+  const second = await tool.execute({ title: "评审时间改到下周三", body: "项目评审改到下周三上午", subject: "project.review.date" });
+  assert.equal(second.ok, true);
+  assert.equal(second.replaced, 1, "the old value was superseded");
+
+  const live = store.filter((r) => r.supersededAt == null);
+  assert.equal(live.length, 1, "exactly one live record remains");
+  assert.match(live[0].title, /下周三/, "the live one is the NEW value");
+  const old = store.find((r) => r.id === first.id);
+  assert.ok(old.supersededAt != null, "the old record is kept but marked superseded (audit trail)");
+  assert.ok(store.find((r) => r.id === second.id).supersedes.includes(first.id), "new record records what it replaced");
+
+  // A save with NO subject must NOT touch the existing live record.
+  const third = await tool.execute({ title: "会议室在 302", body: "评审改到 302 会议室（地点，不是时间）" });
+  assert.equal(third.replaced, 0, "a different fact with no declared subject supersedes nothing");
+  assert.equal(store.filter((r) => r.supersededAt == null).length, 2, "now two live records: the date + the room");
 });

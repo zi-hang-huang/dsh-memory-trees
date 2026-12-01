@@ -48,3 +48,36 @@ test("process-chatter: Chinese patterns still work (regression)", () => {
   assert.equal(isProcessChatter("关键证据在 index.js 14–15 行"), true);
   assert.equal(isProcessChatter("retainTokens 默认 12000，按 0.5 权重晋升"), false);
 });
+
+// --- v10 stage-0: the old bare `/(试了|改了|…)/` dropped real facts as diary chatter.
+
+test("process-chatter: a fact with a mid-clause 改了 is NOT rejected (v10 fix)", () => {
+  // These were all silently dropped before: the verb is buried after a noun subject,
+  // which is a statement of fact, not agent narration.
+  const facts = [
+    "端口改了→9000",
+    "评审时间改了，挪到下周三",
+    "项目这个接口改了鉴权方式，现在走 token",
+    "数据库从 MySQL 改了 PostgreSQL",
+    "这个阈值改成 0.75 了",
+  ];
+  for (const text of facts) {
+    assert.equal(isProcessChatter(text), false, `must keep (fact, not chatter): ${text}`);
+  }
+});
+
+test("process-chatter: genuine first-person / sequencing narration is STILL rejected (v10 fix keeps the gate)", () => {
+  // The narrowing must not open the door to real diary entries. These are the shapes
+  // the pattern is meant to catch: the verb leads the clause or follows 我先/然后/接着.
+  const chatter = [
+    "我先看了一下 index.js",
+    "然后跑了 build",
+    "接着试着改了一版",
+    "我查了一下日志",
+    "试一下别的路径",
+    "我读了半天没读出来",
+  ];
+  for (const text of chatter) {
+    assert.equal(isProcessChatter(text), true, `should still reject narration: ${text}`);
+  }
+});

@@ -4,6 +4,205 @@
 
 ## [Unreleased]
 
+### Added — subject 来源门禁：只让「人工指定的主题」拥有作废权，规则猜出的主题可一键关掉
+
+> **一句话**：前两版一直在**收紧规则**（先排除文件名、再排除裸标识符），方向对，但只能治已发现的那几种形态。这一版换了角度：**不问规则猜得准不准，而问「这条主题键是谁给的」**。`memory_save` 显式传的 subject 是用户说「我在更正那条」的明确声明，永远生效；`extractSubject` 从正文里猜的 subject 降级为**只分组、不作废**，且由设置页一个开关控制。
+
+- **为什么换角度**：规则收紧是**枚举**——黑名单永远漏。上一版把裸标识符摘掉后，已 retired 的 97 条里仍只有 6 条能算出「站得住的 subject」，其余 91 条本来就是误杀。既然规则产出的键本质上不可靠，就不该让它拥有**销毁性权力**（作废旧值），而该保留它的**组织性作用**（召回分组、向量文本）。
+- **修法**：
+  - `ltm-domain.js`：记录新增可选字段 `subjectSource`（`"rule"` / `"human"` / 缺省）。可选 + 可空，所以**旧记录无需迁移**，缺省一律按 `"rule"` 处理——不可证明来源的键不该压过明确声明。
+  - `promote.js` `toLtmRecord`：写入 `subjectSource`；`mergeLtm` 的 supersede pass 新增门禁 `subjectSupersedeRule`。
+  - **门禁装在胜者身上，不装在输家身上**（这一点第一版写错过，被新测试抓出来）：作废是**新记录发出的主张**，所以要问「主张者的键可信吗」。若装在输家身上，会同时错两件事——人工记录会被猜测的键作废，且人工键无法战胜猜测的键。
+  - `promote-runner.js`：`extractSubject` 的产出标 `"rule"`；`save-tool.js`：`memory_save` 的 subject 标 `"human"`。
+  - `mergeLtm` 的更新分支：`subjectSource` 随记录继承，不因重新 promote 被降级成未知。
+- **统计可见**：`stats.withheldByGate` 记录被门禁拦下的作废数，否则开关生效与否在日志里看不出来。
+- **配置与 UI**：`ltmSubjectSupersedeRule`（默认 `true`，即保持旧行为），进 `LIVE_FIELDS` 热更新，设置页「记忆」栏有开关，`cordis.patch.yml` 有带解释的默认值。
+- **代价（真实存在，不掩饰）**：关掉后，规则猜出的改口不再覆盖旧值——同一件事的**两个版本会并存**，召回时可能同时看到。这是有意的取舍：两个版本并存，好过一个错误的唯一答案。
+- **验证**：
+  - 新增 `test/subject-gate.test.js` **13 条**，钉住边界：来源被记录 / 未知来源降级为 null / 开关开时行为与旧版逐字一致 / 开关关时规则键不再作废 / **不删除任何记录** / subject 仍写入并仍分组 / 人工键在开关关时仍生效 / 人工键战胜规则键 / 规则键不能作废人工值 / 重复合并幂等。
+  - 全量 **615 项 / 614 通过 / 0 失败**（此前 602 项）。
+  - 在**运行副本的真实代码**上跑端到端 5 场景，全部符合设计（开关开=旧行为、开关关=两条都留、人工仍生效、人工胜规则、规则不压人工）。
+  - `lib/client.js` 已重建（`tsdown`），产物含新开关；已同步 `profiles/desktop`，33 个 `lib` 文件 + `cordis.patch.yml` 哈希一致。
+
+### Fixed — subject 提取器把「函数名/变量名/域名」当成「属性键」，supersede 继续在吞掉工作记录
+
+> **一句话**：上一版只把**文件名**从 dotted 正则里摘了出去，但提取器仍然接受**裸** camelCase（`conflictDetect`、`mergeLtm`）和**裸** snake_case（`dynamic_control`、`chunk_size`）当 subject。这些不是属性，是函数名、变量名、模块名、工具名、项目名——**全都是实体**。一个实体能承载无限条互不相干的事实，把它当属性，就会把「同一实体的不同事实」误判成「同一属性的不同取值」。真实库里 4 条关于 `conflictDetect` 的记录（"它是三态枚举" / "产物里没有它" / "产物里有了" / "CHANGELOG 写完了"）内容并不矛盾，却互相作废到只剩 1 条。
+
+- **为什么黑名单不管用**：文件名只是实体的一种形态。继续加后缀名单，等于枚举「所有可能被写进对话的专有名词」——这不叫规则，叫穷举。
+- **量化（真实库 1135 条 / 已 retired 97 条，用新旧规则分别重算）**：
+  - 裸 camelCase 占全库 5.7%、裸 snake_case 占 5.1%，两者合计 **10.8%**，却贡献了已 retired 记录里的 **58.8%**；
+  - 引号标注 + 点号命名空间合计占 4.2%，只贡献 6.2%——**信号强度差 10 倍**。
+- **修法（`lib/subject.js`）：把规则倒过来——只有「带命名空间」的标识符才可能成为 subject**：
+  - 删除 `CAMEL_IDENT` / `SNAKE_IDENT` 两条正则及其全部调用点，`extractSubject` 的路径从 4 条收为 3 条（引号标注 → 标题里的点号命名空间 → 正文前 200 字的点号命名空间）。
+  - `FILE_EXTENSIONS` 扩充到媒体与办公文档（`png`/`pdf`/`csv`/`pptx` …）与打包产物（`asar`/`dll`/`exe` …）：`R-T_fit.png` 是交付物，不是属性。
+  - 新增 `DOMAIN_TLDS`，把 `github.com` / `npmjs.org` 这类**域名**按同一理由排除（真实库里 `github.com` 曾是活 subject）。
+- **代价（真实存在，不掩饰）**：裸写的 `retainTokens` 从此拿不到 subject，也就失去 supersede 能力。但记录**仍然照常存储、照常召回**，最坏情况从「旧值被静默抹掉」降级为「新旧值并存」；而且冲突检测（v10）本来就是给「拿不到 subject 的事实」兜底的，裸属性键会落到它手里，而不是消失。
+- **验证**：
+  - `test/subject.test.js` 从 20 条扩到 **23 条**，新增断言覆盖裸 camelCase / 裸 snake_case / 正文里的裸标识符 / 四个 `conflictdetect` 记录不再互杀 / 媒体交付物 / 域名。
+  - 修正了一条**假通过**的旧测试：「注意 "barrierPolicy": 」原先返回 `barrierpolicy`，但它走的是裸 camelCase 路径，而不是测试名字所声称的 COLON_QUOTED 路径；现已拆成两条，分别验证真实引号路径与「引号在冒号前不算」。
+  - 全量 **602 项 / 601 通过 / 0 失败**。
+  - 真实库重算：已 retired 的 97 条里，新规则下仍能算出 subject 的只剩 **4 条** → **93 条（95.9%）不再互相作废**；全库仍有 subject 的记录从 221 条降到 33 条。
+- **未做**：历史那 93 条仍处于 retired 状态，没有自动恢复（与上一版一致）。
+
+### Fixed — subject 提取器把「文件名」当成「属性键」，supersede 在吞掉工作记录
+
+> **一句话**：`extractSubject` 的 dotted 正则会把 `index.js`、`package.json`、`main.c` 识别成 subject，于是**只要两条记录都提到了同一个文件，后一条就把前一条 retire 掉**。实测 8 条完全不同的工作记录（排查 Embedder / 添加路由 / 检查加载……）全部挂在 `subject=index.js` 下互相作废，只剩最后一条存活。这不是去重，是丢记忆。
+
+- **根因**：属性键的定义是「某条事实的属性」——`config.retainTokens` 改口了，新值覆盖旧值是正确行为。但文件名不是属性，它是个**实体**：关于 `index.js` 可以说无数件互不相干的事（改了哪行、排查了什么、接线怎么接）。把实体当属性，就会把「同一实体的不同事实」误判成「同一属性的不同取值」。
+- **量化**：真实库里 97 条被 supersede 的记录中，31 条（32%）的 subject 是文件名式（`index.js` / `client.js` / `recall.js` / `package.json` / `main.c` / `world.py` …）。
+- **修法（`lib/subject.js`）**：
+  - 新增 `FILE_EXTENSIONS` 白名单（约 70 个常见代码/配置/文档后缀）与 `isFileName()`，只看**最后一段**：`lib/index.js` 仍是文件，`config.retain.tokens` 不是。
+  - `DOTTED_IDENT` 改为全局正则，新增 `firstConfigIdent()` **跳过文件名继续往后找**——标题里「在 index.js 里把 Config.RetainTokens 改了」这种写法，旧实现会把文件名当 subject，现在能正确取到真键。
+  - camelCase / snake_case 两条路径不受影响（它们本来就匹配不到 `index.js` 这种形态）。
+- **不做的事**：没有放松任何规则，纯收紧。`subject=null` 的记录仍然可以正常存储和召回，只是不再参与 supersede。
+- **验证**：`test/subject.test.js` 新增 6 条断言（文件名不入 subject / 常见后缀全拒 / 带路径的文件名 / 正文里的文件名 / 文件名在前时真键仍能胜出 / 非文件后缀的点号路径仍有效），全量 595 项 594 通过 0 失败。真实库 929 条存活记录用新规则重算，仍会产生文件名式 subject 的：**0 条**。
+- **未做（按你的决定）**：历史那 31 条仍处于 retired 状态，没有自动恢复。以后不会再产生新的误杀。
+
+### Fixed — 冲突检测的候选排序只看文本相似度，把改口配给了「正文里恰好提过这句话」的流水账
+
+> **一句话**：真机跑 B 组时发现，LanceDB 改口这件事**模型判对了**（confidence 0.95，理由也写对了），但它配的旧记录是「工作：精读人工嗅觉神经系统」——一条 `subject=null` 的流水账，只因为正文里恰好有一句「向量库用 sqlite-vec」。真正该配的那条 `subject=tech.vectorStore` 的 decision 根本没进视野。**识别能力没问题，选择配对对象的能力不行。**
+
+- **根因**：`findConflictCandidates` 完全复用 recall 的 `hybridRank`（BM25 bigram + unigram Dice + 最长公共子串），纯文本信号。`subject` 这个结构化信号在候选排序里**权重为零**。
+- **修法（`lib/conflict.js`）**：新增 `CONFLICT_SUBJECT_BOOST = 3`，subject 命中时给该候选额外加 3 票（单位与 hybridRank 的一个词法信号相同，`3/(60+1) ≈ 0.049`，恰好等于「三个词法信号全中」）。
+  - **只加票、不硬过滤**，两个原因：① 新记录常常没有 subject（散文事实拿不到），此时信号整体不存在，排序必须原样退回纯文本相似度，硬过滤会让这类记录永远找不到候选；② subject 相同也不一定是改口（同一属性补充细节就是 `add`），判定权仍在模型，这里只负责让它**看见**该看的那条。
+  - **加权发生在 topK 截断之前**：否则一条文本相似度排第 4 的同 subject 记录会被截断，加权无从谈起。实现上不是对 `hits` 排序，而是先把 subject 命中的记录并进打分表再统一排序。
+  - **`normalizeSubject`**：`trim().toLowerCase()`，与 `promote.js` 打 subject 时的口径**逐字一致**，否则历史数据里大小写不同的写法永远配不上，加权会静默失效。
+- **验证**：新增 **4 条测试**（`test/conflict.test.js`）。其中第一条**直接复现真机那个误配现场**：流水账正文逐字含「向量库用 sqlite-vec」（文本更相似），decision 措辞完全不同但 subject 相同——断言 decision 必须排第一。另三条分别盯大小写归一、无 subject 时退回纯文本、以及 topK 截断前加权。
+- **真实数据复核**：拿你库里 951 条记录当候选池重跑，subject 相同的决策得分 **0.0984** 排第一，原来的流水账 **0.0454** 退到第二，差距一倍以上。
+- **全量**：**589 项 / 588 通过 / 0 失败 / 1 跳过**（跳过的 `ltm-domain` 是既有项，与本次无关）。
+
+### Fixed — 同一批 promote 里同 subject 的两条记录会互相作废，导致该事实一条不剩
+
+> **一句话**：`mergeLtm` 的 supersede pass 原本让**每一条** incoming 记录轮流当赢家。一次 promote 带的是整棵会话树上所有可提升的节点（不是一条），所以"同一 subject 的两条在同一批里"是**常态而非边角**——它们互相把对方标成 `supersededAt`，最后这个事实**活着的记录是 0 条**。这比不合并更糟：用户刚改口，这个事实就从召回里彻底消失了。
+
+- **`lib/promote.js` · `mergeLtm` supersede pass 重写**：改为**每个 subject 只产生一个赢家**，按 `(born, 本批内位置, id)` 排序取最新者；只有**比赢家更旧**的记录才能被作废。
+  - **修掉 bug ①（同批互杀）**：一批里两条同 subject 记录，现在只作废较早的那条。`born` 相同（一次 pass 通常只带一个 turn）时按 `incoming` 里的**出现顺序**判定——那正是节点在会话树里的写入顺序。
+  - **修掉 bug ②（旧节点复活夺权）**：每次 pass 都会重读整棵树，因此**已被作废的旧节点会反复回来**。原实现里它照样能当赢家，把取代它的新值也作废掉。现在已 `supersededAt` 或 `archived` 的记录**不参与选赢家**。
+  - **保守性不变**：`frozen` 记录既不会被作废，也不被用来作废别人（人说过"这条是对的"，算法不替人裁决）；只在**本次 pass 实际触碰到的 subject** 上重新判定，没人提的 subject 一概不动。
+- **`stats.sameBatchSuperseded`（新增）**：`superseded` 中"赢家与败者 `born` 相同"的子集——正是过去会静默毁掉两条记录的那部分。单独计数，异常数字能看见，而不是悄悄改写存储。
+- **验证**：新增 **11 条测试**（`test/promote.test.js` 8 条单元 + `test/promote-runner.test.js` 3 条端到端）。端到端那三条**不手工构造 subject**，走真实 `runPromotePass` + `extractSubject`，证明真实链路会触发（`extractSubject` 对散文返回 null，手工构造的测试可能通过而生产路径根本不触发）。**回归验证**：先把 `lib/promote.js` 退回旧逻辑跑一遍，6 条新测试全部失败，确认它们真的能抓住这个 bug；恢复修复后全绿。全量 **585 项 / 584 通过 / 0 失败 / 1 跳过**。
+
+### Added — v10 阶段2.1：shadow 观察台账 —— 把"如果开了 on 会合并哪一对"逐对列出来给人核对
+
+> **一句话**：`shadow` 档**自己算不出误判率**——自动流程没有正确答案可比。它能做的只有把"如果切到 `on`，具体哪两条会被合并"逐对记下来，由人逐条判对错，误判率再由人的结论倒推。所以这块做的是**台账**，不是凭空生成的百分比。
+
+- **`lib/conflict-observe.js`（新，纯函数 + 有界内存台账）**：
+  - `buildObserveEntries(verdicts, asked, {now})`：从一轮 shadow 判断里抽出**可核对的配对**。只记 `revise`（`add`/`conflict` 不产生条目——它们本就不合并，没有可核对的合并动作）；`replaces` 指向不存在的记录时丢弃（不造幽灵条目）；自替换（`newId === oldId`）丢弃（一条记录不能替换自己）；一次 revise 点名多条旧记录时**每条一个条目**（合并是一对一发生的）。
+  - `appendObserveEntries(ledger, entries, {capacity})`：有界追加，超出 `DEFAULT_OBSERVE_CAPACITY` 丢最旧的。**空追加返回原数组本身**，不做无谓复制。
+  - `markObserveEntry(ledger, id, verdict)`：人工标注 `right` / `wrong`，返回新数组。
+  - `summarizeObserve(ledger)`：给出 `pending` / `right` / `wrong` 计数。**没有人工标注时 `misjudgeRate` 为 `null` 而非 0**——这是刻意的：0% 会被读成"判得很准"，而真相是"还没人核对过"。
+- **语义修正（由测试暴露，非改测试迁就）**：新条目优先从 `asked` 取标题，而不是回查存储——`asked` 才是**实际参与判断的那份数据**，存储可能在判断往返期间被并发 promote 改过。
+- **接线（`index.js`）**：`resolveConflicts` 的 `onResult` 里，`shadow` 档把 `buildObserveEntries` 的结果追加进台账。台账存在**内存**，独立于存储文件。
+- **两条路由（`ltm-view.js`）**：`GET /conflict-observe` 读台账 + 统计；`POST /conflict-observe/mark` 写人工标注。**未挂载 handler 时 GET 返回非 200**（探针发现的语义缺陷：返回 200 + 空台账会被读成"还没有任何判断"，实际是"功能没开"）。
+- **LTM 页面**：新增"shadow 观察台账"区块，位置在"健康"之后、work 分组之前——不打断主流程。**刻意与存储读取解耦**：即使 `load()` 因存储文件读不到而提前返回，这块仍照常显示（探针验证过：存储失败时台账仍在）。
+- **验证**：新增 `test/conflict-observe.test.js` **21 条全过**；全量 **573 项 / 572 通过 / 0 失败 / 1 跳过**（原 1 项跳过是既有跳过项）。端到端探针 `_probe_observe_e2e.mjs` 跑真实路由读写 **26 项全过**。
+- **仍未做**：误判率的自动计算（不可能——需要人工判断）、`on` 档的消费侧兜底、撤销替换。**下一步**：跑真实流量攒台账 → 人工逐条核对 → 有了真实误判率再谈切 `on`。
+
+### Added — v10 阶段2：改口覆盖接线（shadow 灰度 + on 落地）——让"模型没声明 subject 的改口"也能被覆盖
+
+> **一句话**：阶段1 只把候选捞出来、把模型判断解析出来，什么都不写。阶段2 把这条链路接上：promote 之后在**后台**问模型一句"这是改口、新信息还是真矛盾"，判 `revise` 才落库（旧记录标 `supersededAt`，不删）。默认 `off`，先跑 `shadow` 量误判率，确认后才切 `on`。
+
+- **`lib/conflict-apply.js`（新，纯函数）**：`applyConflictVerdicts(records, verdicts, {now})` 把判断落到记录上。不走 `mergeLtm` 的 subject 相等匹配——模型的 `replaces` 是**精确点名**，比 subject 更强，正好补上散文事实拿不到 subject 的盲区。保守性：只处理 `revise`（`add`/`conflict` 一律不动，谁新谁赢被显式禁用）；`frozen` 记录不动（人说过"这条是对的"优先于模型）；已 superseded 的跳过（幂等）；**绝不凭空造 subject**，只在旧记录本来有 subject 时沿给新记录（造错键会让后续 mergeLtm 误合并无关事实）。
+- **`lib/conflict-runner.js`（新，IO 注入可离线测）**：`createConflictJob({mode, listRecords, ask, write, onResult, ...})`。`shadow` 只把结论交给 `onResult`、**永不调用 write**；`on` 经 `applyConflictVerdicts` 落库。安全：无模型路由⇒返回；无候选⇒**不调模型**（绝大多数 promote 走这条，零成本）；模型失败/超时/乱答⇒记 debug、什么都不写（下一批重试）；`write` 前重新读库（模型往返期间可能有并发 promote）。
+- **接线（`index.js`）**：`promoteIfNeeded` 末尾新增 fire-and-forget 的 `resolveConflicts`，与 `refineTitles`/`refineWorkNames` 同款——**不 await**。作用域限定为本轮新增的 `addedIds`（只有新记录才可能是改口）。
+- **⚠️ 与方案原文的一处偏离（有意）**：方案 §4 表格写"在 mergeLtm 之前调 conflict 判断"，但 §5 延迟约束又要求"不能放在 pre-step 同步路径"。二者不能同时成立——`promoteIfNeeded` 在 `agent/pre-step` 里被 await。本实现选延迟约束（验收清单第 5 条要实测 <200ms 增量），把判断放在 promote **写完之后的**后台任务。代价：改口落地比 promote 晚一个后台往返，那段时间两条记录并存。**宁可短暂并存，也不让对话卡住。**
+- **新配置（可在设置页热改，已加入 `LIVE_FIELDS`）**：
+  - `conflictDetect`：`off`（默认）/ `shadow`（只观察）/ `on`（生效）。用字符串而非布尔，因为中间那档是灰度观察的全部意义。未知值一律当 `off`——拼错不能静默开始花钱。
+  - `conflictBatch`（默认 6）：一次判断最多几条新记录。
+  - `conflictMaxTokens`（默认 4000）：单次判断的输出预算。太小会被思考 token 吃光、判成"无结论"（等于不合并，功能静默失效）。
+- **设置页**：新增"改口覆盖（冲突检测）"三态下拉（关闭/只观察/生效）+ 两个数字项。`selectControl` 从硬编码 rules/llm 改为可传选项列表（旧调用点行为不变）。
+- **验证**：新增 `test/conflict-runner.test.js` **20 条全过**；全量 **553 项 / 552 通过 / 0 失败 / 1 跳过**。端到端探针 `_probe_conflict_e2e.mjs` 跑真实链路（`runPromotePass` → `applyConflictVerdicts` → `diffForWrite`）**18 项全过**：改口→live 从 2 变 1；不同属性→两条都留；shadow→write 零调用；真矛盾→算法不选边；subject 沿袭成立。
+- **下一步（阶段3/4）**：消费侧兜底（同 subject 多版本时旧版降权、折叠摘要只留新值）、可审计可撤销（LTM 面板"这条被哪条替换了/撤销替换"）。
+
+### Added — v10 阶段1：冲突检测纯逻辑（`lib/conflict.js`）——把"谁会和我抢同一个记忆"捞出来
+
+> **一句话**：阶段0 给了模型"主动声明 subject"的入口，但"模型没意识到要声明"的改口仍漏（方案 §0：散文事实没有 subject，supersede 永不触发）。阶段1 把冲突检测做成**纯逻辑层**：新事实进 LTM 前，先用和 recall 完全一致的检索口径（`isSearchable` 过滤 + `indexTextForEmbedding` 拼文本 + `hybridRank` 打分）找出"疑似同一对象"的旧记录，为阶段2 的模型判断备好料。本阶段**零模型、零 IO、零落地**——只提候选，绝不写库。
+
+- **`lib/conflict.js` 三个纯函数**：
+  - `findConflictCandidates(incoming, existing, opts)`：逐条新记录，用 `hybridRank` 取 topK=3 候选（`CONFLICT_TOP_K`），返回 `[{newRec, candidates:[{record,score}]}]`。**检索口径与 recall 逐字一致**（`isSearchable` + `indexTextForEmbedding`），保证"conflict 能看到的候选 = recall 能召回的东西"，不产生幽灵记录。`minCos`（默认 `CONFLICT_MIN_COS=0.72`）与 recall.js 同语义：只作用于向量轴，无向量自动降级为纯词法，字节不变。
+  - `buildConflictPrompt(pairs)`：把 (新事实, 候选旧记录) 摆给模型判 `revise | add | conflict`，只输出 JSON 数组；提示词写死"宁可不合并"。
+  - `parseConflictAnswer(text, expected)`：容错解析（照抄 ltm-title 风格：fence/散文包裹/截断 salvage）。**安全是硬约束**：只认问过的 newId、`replaces` 只会钳到给过的候选 id、`revise` 空 replaces 降级 `add`、未知 relation 兜底 `add`——模型手滑任何方向都落成"不合并"。
+- **防回归的核心断言**：
+  - 反例放落地侧：「评审改到周三」vs「评审在 302 会议室」**共享「评审」语境、候选侧本就会捞出**（这是设计：捞出来才轮到模型区分属性），但 parse 判 `add`、`replaces=[]`，绝不合并——防止"不同属性被当改口"。
+  - `supersededAt` / `archived` 的记录永不进候选（沿用 `isSearchable` 闸）。
+  - 无向量时传不传 `minCos` 候选列表逐字节一致（降级即等价）。
+- **验证**：新增 `test/conflict.test.js` **17 条全过**；全量 **533 项 / 532 通过 / 0 失败 / 1 跳过**（516 + 17）。
+- **下一步（阶段2）**：把 `resolveConflicts` 接进 promote 后置步骤 → 拿 `replaces` 给新记录设 subject、旧记录标 `supersededAt`（复用现有 supersede pass）。**实现前提已在方案 §5 写死**：必须走 `refineWorkNames` 同款 fire-and-forget 后台任务，不能 await 在 `agent/pre-step` 同步路径上。
+
+### Added — v10 阶段0：`memory_save` 支持 `subject`（改口覆盖的第一条通道）+ 修「端口改了」被误当日记丢掉
+
+> **一句话**：`mergeLtm` 的 supersede 引擎（同 subject 的旧记录标 `supersededAt`、召回时过滤）一直是通的，但**模型没有任何入口能触发它**——`memory_save` 把 `subject` 写死成 `null`，7 个记忆工具里也没有 update/revise。于是「用户改口」这类事实永远只能新旧并存。阶段0 打开这个入口：模型可在保存时声明 `subject`，同 subject 的旧值即被标记失效。
+
+- **改动 1 · `lib/save-tool.js`**：
+  - 新增**可选**参数 `subject`（`required` 必须省略而非 `false`——registry 会拒绝 `required:false` 并让整个插件加载失败，这是 2026-11-06 踩过的坑，测试已钉死）。
+  - 新增导出 `normaliseSubject()`：trim / 合并空白 / 折叠大小写 / 截断到 `subjectMaxChars`(80)；空白→`null`。与 `subject.js` 的「不确定就 null」原则一致——**错合并比不合并更伤**。
+  - 输出 schema 新增 `replaced: number`，即本次保存真正标记失效的旧记录数。`reason` 相应给出 `saved` / `saved, superseded N` / `saved, no earlier record matched`——**不是"我调了工具"就算覆盖成功，而是报告真实结果**。
+- **改动 2 · `lib/index.js` 的 `saveRecord` 接线**：把 `merged.stats.superseded` 透传成 `replaced`。原本该函数已走 `mergeLtm`（supersede pass 就在里面），只是返回值把 `superseded` 丢了；现在把它带出来给模型看。
+- **改动 3 · `lib/promote.js` `PROCESS_PATTERNS` 修误拦**：旧规则 `/(试了|试一下|改了|跑一下|…)/` 是**无锚点**匹配，于是「端口改了→9000」「评审时间改了，挪到下周三」这种**真事实**被当成 agent 日记丢掉。收紧为：仅当动词位于句首/标点后/第一人称/顺序副词（我先、然后、接着…）之后才判为叙述；动词埋在名词主语之后（「端口改了」）一律视为事实。同时保留英文 action monologue 的全部规则。
+- **验证**：
+  - `test/save-tool.test.js` 9 → **16 条**。新增含**端到端**用例：用**真实 `mergeLtm`** 驱动一个内存 store，验证「第一次存（subject=project.review.date）→ 第二次改口（同 subject）→ `replaced=1`、旧记录 `supersededAt != null`、新记录 `supersedes` 含旧 id、live 仅剩 1 条」；并验证**无 subject 的不同事实**（会议室 302）不会误覆盖（live 变 2 条）。
+  - `test/process-chatter.test.js` 3 → **5 条**。新增：5 条「改了埋在名词后」的真事实全部**保留**；6 条真叙述（我先看了一下/然后跑了/接着试着改了…）仍然**拦截**——证明收窄没有把门开大。
+  - 全量 **516 项 / 515 通过 / 0 失败 / 1 跳过**。
+- **边界（这是阶段0，不是阶段1）**：本阶段只解决「模型**主动声明**改口时能不能覆盖」。它不解决「模型没意识到要声明」的情况——那需要阶段1的冲突检测（检索出候选旧记录→交给模型判 revise/add/conflict），见 `v10-改口覆盖-模型核实-方案.md`。
+
+### Added — v15：LTM 输出预算进设置页 + 修掉「整理全部记忆」写死 1200 的老伤
+
+> **一句话**：用户点「整理全部记忆」报 `分析未生效：llm 输出被 maxTokens 截断：只生成了 0 字就到达上限`。一查发现这条链路（`organizeAllWorks`）的模型预算**写死 1200**，既不读 `ltmTitleMaxTokens`、也和 `ltmTitleBatch` 毫无关系（那是「整理标题」的参数）——报错文案还劝人调这两个，属于指错路。现已把三个 LTM 参数全部做成可在「设置 → 记忆」热改。
+
+- **根因**：`organizeAllWorks` 的 `maxTokens` 写死 `1200`（index.js:1165）。思考模型（`deepseek-v4.1-flash`，onlyReasoning/high）先把 1200 全烧在思考上，正文一个字都没出，于是报「只生成 0 字」。这与 v9-maint.2 修的 retitle 截断是**同一种病、两条不同的链路**。排查时顺带发现 `splitWork`（拆分一个 work 为子组）的模型预算**也写死了同一个 1200**，同一颗雷，一并修掉。
+- **修复**：
+  - **新增配置项 `ltmOrganizeMaxTokens`（默认 8000）**，`organizeAllWorks` 改读它，写死的 1200 删除。与 `ltmTitleMaxTokens` 明确分家（organize 一次合并全部 work，输出是一张 `{workKey→短名}` 映射，最多 40 个 work；retitle 是分批改标题），互不挤占。
+  - **三个参数进 `LIVE_FIELDS`**：`ltmTitleBatch` / `ltmTitleMaxTokens` / `ltmOrganizeMaxTokens` 现由 `withLiveFields` 自动标 `.volatile()`，可在 DSH 设置页「记忆」栏实时读写，改完即时生效、无需重启、无需改 `cordis.patch.yml`。
+  - **设置页新增三行输入框**（`NUM_FIELDS`）：整理全部记忆·输出预算 / 整理标题·输出预算 / 整理标题·每批条数，各带一句说明何时该调。
+  - **纠正误导文案**：截断报错不再只说「调大 maxTokens / 减小 ltmTitleBatch」，改为点名两条链路各自的配置项（`ltmOrganizeMaxTokens` / `ltmTitleMaxTokens`）。
+- **安全性核实**：`settings.update` 落盘走 `mergeLayers(current, patch)`（**稀疏合并**，见 `@deepseek-ai/dsh-settings/lib/index.js` 的 `update`），只提交 live 子集**不会**冲掉 `ltmMaxNodes:5000`/`ltmMaxTokens:700000` 等非 live 字段；`replace` 才是整段替换，本插件未使用。
+- **验证**：`lib/index.js` 语法通过；`lib/client.js` 由 `npx tsdown` 重建（41,384 B = 40.41 kB，产物内确认含三个新字段）；全量 **508 项 / 507 通过 / 0 失败 / 1 跳过**（新增 2 条静态回归：`lib/index.js` 不得出现 `maxTokens: 1200` 且必须读 `config.ltmOrganizeMaxTokens`；`lib/client.js` 必须渲染三项）；源码与 profile 副本（`~/.dsh/profiles/desktop/node_modules/dsh-memory`）`lib/index.js`、`lib/client.js`、`CHANGELOG.md` **MD5 逐字一致**（旧文件已备份 `.bak-v13-20261127-152312` / `.bak-v13b`）。
+
+### Fixed — v9-maint.2：重启后仍「0 改」，把「输出被截断」误当正常结束（第四层根因）
+
+> **一句话**：L1–L3 修好后真机仍报 `0 改 / 4 错`，但这次 `lastError` 说得很具体：`模型输出无法解析：[{"id":"ltm-4e86…","title":"重启后核查清空覆盖、插件启动与新会话积累"},{"id":"ltm-8912…","title":"据ltm-store.js确认LTM仅存`。模型答对了，是解析器不认——因为**这条 JSON 在第 2 条标题的字符串中间就被截断了**。
+
+- **真正根因：`max-tokens` 截断被当成正常完成**。DSH 核心里 `mapStopReason` 把 `stopReason:"length"` 映射成 `{ kind: "max-tokens" }`，而 `collectStreamTextSafe` 只识别 `error`/`aborted` 两种终结块，**截断走到了正常返回路径**——半截 JSON 被当成完整文本交给 `parseTitles`，`JSON.parse` 与「取最外层 `[...]`」两条兜底都失败，整批丢弃。
+- **为什么会被截断**：`maxTokens: 2600` 是**输出**预算，而强制思考模型会先花掉一大截思考 token，剩下给正文的只够写出约 1.5 条标题。题目体积（6 条短记录 ≈ 几 KB 输入）从来不是瓶颈，输出预算才是。
+- **修法三层，缺一不可**：
+  - **识别截断**：`finish.kind === "max-tokens"` 现在**抛错**并说明原因（`llm 输出被 maxTokens 截断：只生成了 N 字…调大 maxTokens 或减小 ltmTitleBatch`），错误对象上带 `partialText`，不再伪装成正常完成。
+  - **放大预算**：新增配置项 `ltmTitleMaxTokens`（默认 **8000**），两处 retitle 调用（后台精修 `refineTitles` + LTM 页按钮 `createRetitleJob`）都改为读它，写死的 2600 删除。
+  - **截断也不全丢**：`parseTitles` 新增 `salvageTruncatedRows()`——两次 `JSON.parse` 都失败时，用括号+字符串状态机扫描，把**已经闭合的 `{...}` 逐条单独解析**，截断点之前的所有记录照常改名，只有半截的最后一条被放弃（下一轮再捡）。即「最坏情况只损失 1 条，而不是整批归零」。
+- **验证**：
+  - `test/ltm-title.test.js` 由 37 条增至 **41 条**，新增：真实截断样本（第 2 条断在字符串中）→ 抢救出第 1 条；断在第 3 条后 → 抢救出前 2 条；完整数组行为不变、纯散文仍为 0 条；静态断言 `finish.kind === "max-tokens"` 已被识别、`maxTokens: 2600` 不得回归、必须存在 `ltmTitleMaxTokens`；**端到端**：`ask` 抛截断错但带 `partialText` 时，仍要救回完整行并真的写库（`retitled=1, errors=0`）。**41/41 通过**。
+  - 全量 **506 项 / 505 通过 / 0 失败 / 1 跳过**。
+  - 真机实测（本次修复前的失败现场）：`pending=504→505`，4 批全错、`batches=4 / errors=4 / retitled=0`、`phase=stalled`，`lastError` 就是上面那条被截断的 JSON——这是定位本 bug 的直接证据。
+- **注意**：`cordis.patch.yml` 里只显式写了 `ltmTitleBatch: 6`，未写 `ltmTitleMaxTokens`，因此走 schema 默认 8000，无需改配置。
+
+### Fixed — v9-maint.1：「整理旧记录标题」真机跑出「改了 0 条」——三层连环根因
+
+> **一句话**：功能上线后真机一点就「改了 0 条、0 错误」，看着像「库里没东西要改」。对着真实库实测，是**三个 bug 叠在一起**：模型调用被 20 秒硬超时掐断 → 失败被静默吞成「空回答」→ 空回答被当成「没事可做」。三层全部修掉，并补了能钉死每一层的回归测试。
+
+- **L1 思考 token 吃光预算**：`deepseek-v4.1-flash` 的模型目录是 `onlyReasoning=true` / `canDisableThinking=false` / `defaultEffort=high`。后台调用不传 `reasoningEffort` 时 `dsh-llm` 按 high 档思考，把 `maxTokens`（当时 900/800/400）全烧在思考上，正文一个字都没回来。→ `collectStreamTextSafe` 现在**显式传 `reasoningEffort:"low"`**（调用方仍可覆盖），并把后台预算提到 2600/2000/1600/2000。
+- **L2 失败被静默吞成成功**：`dsh-llm` 遇到适配器/网络失败不抛异常，而是吐一个 `{type:"finish", reason:{kind:"error"|"aborted"}}` 终结块。旧代码只读 `text-delta`，把这个块扔掉 → 返回空串 → 解析空 → 面板显示「0 条、0 错误」，与「本来就没东西改」完全无法区分。→ 现在识别 `finish` 的 error/aborted，**只有已拿到部分文本时才退回部分文本**，否则抛错；`runRetitleSweep` 把「问了但没拿到可用输出」计入 `errors` 并把原因写进 `lastError`。
+- **L3 20 秒硬超时（真凶，被 L2 掩盖后才露头）**：`collectStreamTextSafe` 写死 `AbortSignal.timeout(llmTimeoutMs)`，而 `llmTimeoutMs` 默认 **20000ms**。强制思考模型一批 6 条，20 秒根本跑不完，到点被**自己的定时器** abort。实测三批报错间隔精确等于 20 秒，`aborted: Request was aborted` 只可能来自本地 AbortSignal。→ 默认值提到 **120000ms**，并在超时处报出可读原因（`llm 调用超时：120000ms 内未完成（实际等了 Xms）`）；`runRetitleSweep` 对 `超时/abort/timeout` 类失败**收窄批次重试一次**（`ceil(n/2)`），恢复则不计错误，持续失败则计入并靠熔断停下。
+- **配置覆盖陷阱（最容易被忽略）**：代码默认值改了不等于生效——`~/.dsh/profiles/desktop/cordis.patch.yml` 里**显式写着 `llmTimeoutMs: 20000`**，会覆盖 schema 默认值。已同步改为 `120000` 并验证 YAML 可解析（改前先用 `yaml` 实际 parse 过，避免重演此前 `cordis.patch.yml` 缩进导致桌面端起不来的事故）。
+- **顺带修掉一个自己引入的退化**：超时提到 120s 后，「中止」原本只置标志、只能**轮次之间**生效，一批在途最长要干等 2 分钟。现在每轮建一个 `AbortController`，用 250ms 轮询把 `shouldStop()` 接到 `abort()` 上，`ask(prompt, signal)` 一路透传到 `collectStreamTextSafe`（与 `AbortSignal.timeout` 用 `AbortSignal.any` 合并）；中止抛出的 `aborted` 被识别为「用户停止」而非失败批，`stopped=true` 且不计 `errors`。
+- **验证**：
+  - `test/ltm-title.test.js` 由 31 条增至 **37 条**，新增：空回答必须计错误并记原因 / 抛异常必须记 message / 瞬时超时收窄重试后恢复且不计错误（断言首批 2 条、重试 1 条）/ 持续超时快速终止不无限重试 / `llmTimeoutMs` 默认 ≥60s 且旧 20000 兜底不得回归 / **中止能立刻打断在途请求（30s 挂起调用在 <5s 内被中止，`stopped=true`、`errors=0`）**。**37/37 通过**。
+  - 全量 **502 项 / 501 通过 / 0 失败 / 1 跳过**。
+  - 真机（7788 实服务 + 真模型路由）：修复前「24 条 / 0 改 / 0 错」→ 修复 L1+L2 后「24 条 / 0 改 / **4 错**，`lastError=aborted`，4 批后熔断自停」→ 定位并修 L3+配置后待复测。
+
+### Added — v9-maint：LTM 页「✏️ 整理旧记录标题」——后台分批清理存量长标题
+
+> **一句话**：v9 的标题精修只作用于**新**记录，存量里那 500 条「正文截断当标题」的旧记录一直没人管。现在 LTM 页多了个按钮，点一下后台分批跑、页面实时显示进度、可随时中止，只改标题不动正文，改完的不会再改第二次。
+
+- **范围与判据**：仅处理「标题 ≥30 字、非 work-summary 枢轴、且 `id === ltmId(record)`（即从未被模型改过名）」的记录。真实库实测 800 条里 657 条 live、**500 条命中**（76 条枢轴、157 条本就短标题自动跳过）。改过名的记录 id 与 title+body 哈希失配，天然不会再被选中，无需额外字段。
+- **新增 `lib/ltm-title.js` 两件（依赖注入，可脱宿主单测）**：
+  - `runRetitleSweep` —— 有界循环：每轮重扫（已改的自然掉出候选）→ 取 `batch` 条 → `buildTitlePrompt` → `parseTitles` → `write`。**无进展熔断**：同一批 id 连续 3 轮一条都没改成（模型返回垃圾/写为 no-op）就 `stalled` 停下，绝不空转死循环——这是单测逮住的真实 bug。
+  - `createRetitleJob` —— HTTP 作业生命周期：单飞（运行中再点返回 `alreadyRunning`）、`start()` **用 `defer`（默认 `setImmediate`）把整轮跑推迟到响应发出之后**，保证 POST 立即返回不被模型调用卡住；`stop()` 置标志，当前批跑完即停；`status()` 每次**重算 `pending`**，避免完成后显示陈旧总数。
+- **`lib/ltm-view.js`**：新增 `POST /retitle.start`、`POST /retitle.stop`、`GET /retitle.status` 三条路由；页面加按钮 + 提示行 + 进度条 + 「中止」按钮，每 1.2s 轮询，进页面先查一次 backlog（不自动开跑）。顺带修 `port` getter：`listen()` 后 `address()` 短时为 null，改为在 `listening` 事件里记真实端口，`port:0` 临时端口也能正确返回（e2e 逮到）。
+- **`lib/index.js`**：`createRetitleJob` 接线（store 读 + 模型路由注入），`retitleStatusView` 在无模型路由时也能返回 backlog 计数（页面照样显示「还有 N 条」）。开关沿用 `ltmTitleEnabled`（关掉则按钮返回「ltmTitleEnabled is off」）。
+- **验证**：
+  - 新增 `test/ltm-title.test.js` 31 条（sweep 4 + job 生命周期 3 + 熔断 1 + 既有纯函数）。全量 **496 项 / 495 通过 / 0 失败 / 1 跳过**。
+  - **真实 store 副本上跑端到端**（真 7788 服务 + 真路由 + 假模型）：500 条全部改名、63 批、0 失败、**记录数不变（无重复插入）**、`start` 26ms 返回（非阻塞）、完成 `pending` 归零、二次启动幂等。
+  - **真浏览器点按钮冒烟**：页面显示「库里有 500 条…」，点击后跑完显示「完成：共改了 500 条标题，跑了 63 批。」，按钮恢复可用。
+
 ### Added — v14：`memory_propose_self` —— 模型提议、用户一锤定音的「自我认知」写入
 
 > **一句话**：以前模型对自我认知只有读权限，用户说「以后 Word 都用宋体小四」只能靠人自己开设置页手敲。现在模型可以先出一份**提案**（不写盘），用户点头后一句话落盘。写入链路复用设置页同一个 `writeSelfOverride`（含 revision 乐观锁），两个入口不会互相覆盖。
