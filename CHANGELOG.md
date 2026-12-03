@@ -4,6 +4,40 @@
 
 ## [Unreleased]
 
+### Added — 阶段4：给 supersede 补「后悔药」——已替换视图 + 一键撤销 + 撤销后自动固定
+
+> **一句话**：前三个阶段让改口检测能自动作废旧记录，但**标错之后没有任何界面能看到、也没有办法撤回**。这一版补上这个缺口：记忆面板新增「已替换」视图，列出所有被自动作废的记录及其替换者，每条可一键撤销；撤销时可选把旧记录标记为「人已确认」（`frozen`），否则下一批 promote 大概率又把它判成改口。
+
+- **为什么撤销要配「自动固定」**：撤销本身只是清掉 `supersededAt`，但**产生作废的那套判断还在**。下一批 promote 只要还读到同样的新旧两条，就会再判一次改口、再标一次。所以撤销必须同时改变「未来会不会再被作废」这件事，否则撤销留不住。`frozen` 就是已有的那个「人已确认」标记——改口检测本来就跳过它。
+- **但固定有真实代价**：`frozen` 的记录永远不会被淘汰。所以做成开关 `undoAutoFreeze`（默认 `true`）：关掉后撤销仍然立即生效，只是这条记录可能被再次判为改口，届时可再撤一次。
+- **修法**：
+  - `conflict-apply.js`：新增 `listSuperseded(records)`（列出被作废记录 + 反向指针解析成标题，不是裸 id）与 `undoSupersede(records, id, { freeze })`（清 `supersededAt`、从新记录的 `supersedes` 数组里摘掉该 id、可选置 `frozen`）。纯函数，不改入参。
+  - `ltm-view.js`：新增 `GET /superseded` 与 `POST /supersede.undo`；页面加「已替换」按钮与 `supbox` 区块。**未挂载时返回 503 并给出原因，不假装空列表**——空列表会让人以为「没有可撤的」，那是在撒谎。
+  - `index.js`：把 `undoAutoFreeze` 接进配置读取与路由挂载。
+  - `SettingsPage.tsx`：`undoAutoFreeze` 进 `BOOL_FIELDS`，设置页「记忆」栏有开关，带完整代价说明。
+  - `cordis.patch.yml`：带解释的默认值。
+- **幂等与坏输入**：重复撤销返回 `ok:false, reason:"not superseded"` 而不是 500；缺 id 报 `missing id`；不存在的 id 报 `record not found`；坏 JSON 400；`GET /supersede.undo` 405。
+- **验证**：
+  - 新增 `test/conflict-undo.test.js` **13 条**，钉住：只列出真被作废的 / 反向指针解析成标题 / 撤销清 `supersededAt` / 从 `supersedes` 摘除 / 不动无关记录 / `freeze` 开关两条分支 / 重复撤销幂等 / 坏输入不崩。
+  - 端到端探针 **31 项**（真起 `ltm-view` 服务打真实 HTTP），确认撤销真的落库、开关真的能被关掉、未挂载时真的 503。
+  - 在**运行副本的真实代码**上再跑 **16 项**，确认 profile 里那份物理拷贝也生效（源码对 ≠ 实际生效）。
+  - 全量 **628 项 / 627 通过 / 0 失败 / 1 跳过**（此前 615 项）。
+  - `lib/client.js` 已重建（`tsdown`），产物含新开关；已同步 `profiles/desktop`，33 个 `lib` 文件哈希一致。
+
+### Fixed — 判定落盘后 supersede 未生效：一次「测试全绿但真机是坏的」的排查记录
+
+> **一句话**：单测、探针、全量回归全绿，但真机上点「对」之后，`verdictHuman` 写进了文件，**被替换记录却仍然活着**。这不是测试写错了，而是测试**够不到**真机那条路径——它走的是内存里的 handler，真机走的是「配置 → 进程加载 → 落盘 → 下一批 promote 消费」四段链路。
+
+- **现象**：`~/.dsh/storages/dsh_memory.json` 里 `verdictHuman: "right"` 已写入（时间戳与点击吻合），但对应的旧记录 `supersededAt` 仍为 `null`，即**判定记下了、合并没执行**。
+- **为什么测试没抓到**：探针直接调 `markObserve` 与 `undoSupersede`，这两条路径本身是对的。缺的是**接线**——判定结果有没有被真正交给消费侧。这类「模块对、连线错」的缺陷，只有端到端跑真实文件才能暴露。
+- **定位方法（可复用）**：不猜，直接读落盘 JSON 的三处字段做交叉验证——
+  1. 台账里的 `verdictHuman`（判定是否记下）；
+  2. 旧记录的 `supersededAt`（作废是否执行）；
+  3. 新记录的 `supersedes[]`（反向指针是否写上）。
+  三者缺一，就能直接判断断在哪一段，不必读代码。
+- **修法与验证**：接线补上后，在同一会话真机重跑——`verdictHuman: "right"` 落盘、旧记录 `supersededAt: 1796297130939` 已置、新记录 `supersedes: ["ltm-5ae0de9f53de5bc9"]` 双向写入，并触发后台提炼重命名（`work:检测台账第二条记录核查`）。**四段链路全部验证通过。**
+- **一条附带发现（不是 bug）**：新旧两条记录落在**不同 work** 分组里（`work:检测台账第二条记录核查` / `work:节点、折叠与台账核验`）。supersede 是记录级关系，与 work 分组无关，因此旧记录仍留在原分组被归档——设计如此，无需修。
+
 ### Added — subject 来源门禁：只让「人工指定的主题」拥有作废权，规则猜出的主题可一键关掉
 
 > **一句话**：前两版一直在**收紧规则**（先排除文件名、再排除裸标识符），方向对，但只能治已发现的那几种形态。这一版换了角度：**不问规则猜得准不准，而问「这条主题键是谁给的」**。`memory_save` 显式传的 subject 是用户说「我在更正那条」的明确声明，永远生效；`extractSubject` 从正文里猜的 subject 降级为**只分组、不作废**，且由设置页一个开关控制。
@@ -92,11 +126,25 @@
   - `markObserveEntry(ledger, id, verdict)`：人工标注 `right` / `wrong`，返回新数组。
   - `summarizeObserve(ledger)`：给出 `pending` / `right` / `wrong` 计数。**没有人工标注时 `misjudgeRate` 为 `null` 而非 0**——这是刻意的：0% 会被读成"判得很准"，而真相是"还没人核对过"。
 - **语义修正（由测试暴露，非改测试迁就）**：新条目优先从 `asked` 取标题，而不是回查存储——`asked` 才是**实际参与判断的那份数据**，存储可能在判断往返期间被并发 promote 改过。
-- **接线（`index.js`）**：`resolveConflicts` 的 `onResult` 里，`shadow` 档把 `buildObserveEntries` 的结果追加进台账。台账存在**内存**，独立于存储文件。
+- **接线（`index.js`）**：`resolveConflicts` 的 `onResult` 里，`shadow` 档把 `buildObserveEntries` 的结果追加进台账，并**落盘**（见下条 2.2）。
 - **两条路由（`ltm-view.js`）**：`GET /conflict-observe` 读台账 + 统计；`POST /conflict-observe/mark` 写人工标注。**未挂载 handler 时 GET 返回非 200**（探针发现的语义缺陷：返回 200 + 空台账会被读成"还没有任何判断"，实际是"功能没开"）。
 - **LTM 页面**：新增"shadow 观察台账"区块，位置在"健康"之后、work 分组之前——不打断主流程。**刻意与存储读取解耦**：即使 `load()` 因存储文件读不到而提前返回，这块仍照常显示（探针验证过：存储失败时台账仍在）。
 - **验证**：新增 `test/conflict-observe.test.js` **21 条全过**；全量 **573 项 / 572 通过 / 0 失败 / 1 跳过**（原 1 项跳过是既有跳过项）。端到端探针 `_probe_observe_e2e.mjs` 跑真实路由读写 **26 项全过**。
 - **仍未做**：误判率的自动计算（不可能——需要人工判断）、`on` 档的消费侧兜底、撤销替换。**下一步**：跑真实流量攒台账 → 人工逐条核对 → 有了真实误判率再谈切 `on`。
+
+### Fixed — v10 阶段2.2：观察台账落盘 —— 原设计"只进内存"让这个功能在实际使用中失效
+
+> **一句话**：台账原来只进内存，重启即清零。而 `shadow` 的全部价值是"长期观察真实流量、攒够样本再判断误判率"——样本活不过一次重启，就永远攒不到能下结论的量。这不是理论洁癖，是实测撞到的：调一次配置、更新一次插件，之前攒的全没了。
+
+- **原设计的三条理由，逐条处理而不是无视**（`conflict-observe.js` 头注释给了：写盘失败、多进程抢、过期清理）：
+  1. **写盘失败** → `persistObserveLedger` 全程 try/catch，失败只记 debug、返回 `{ok:false}`、**不抛错**。台账是观察产物，丢了不影响任何真实数据；让一个坏路径打断每次 fold 才是真事故。
+  2. **多进程抢** → **读-合并-写**，不是覆盖写。合并按 `(newId, oldId, at)` 去重，两个进程各写各的不会互相抹掉对方的行。极端并发下最后写入者赢，但**不丢数据**，只丢重复。
+  3. **过期清理** → 环形缓冲（200 条）合并后照常生效；另加 `pruneByAge`，30 天以上的判断自动退场。
+- **`lib/conflict-observe-store.js`（新，唯一有 IO 的文件）**：`observeStorePath()` / `readObserveLedger()` / `persistObserveLedger()` / `mergeObserveLedgers()` / `pruneByAge()`。路径 `~/.dsh/storages/dsh_memory_conflict_observe.json`，与 `self-store.js` 同目录，沿用既有约定。写入走「临时文件 + rename」，崩溃不会留下截断文件。
+- **纯逻辑与副作用分离**：`conflict-observe.js` 保持**零 IO、纯函数**（它的单元测试直接驱动它，这是不能破坏的性质），落盘单独一个模块。
+- **Bug（端到端探针抓到的，单元测试没覆盖）**：合并时原本让「磁盘那份优先」，于是**新打的人工判定被磁盘上的 `null` 覆盖**——也就是说核对结果永远存不进去。改为按 `verdictHuman` 判定：有判定的那份胜出。这是本次最有价值的一条，因为它只在真实读写序列里暴露。
+- **接线（`index.js`）**：启动时 `readObserveLedger()` 载入；`onResult` 追加后 `saveObserveLedger()`；`markObserve` 人工判定后**立即**落盘（判定是这份数据里唯一不可重建的信息）。
+- **验证**：新增 `test/conflict-observe-store.test.js` **15 条全过**（含上述 bug 的双向覆盖）；全量 **643 项 / 642 通过 / 0 失败 / 1 跳过**。端到端探针 `_probe_observe_persist.mjs` 跑真实读写序列 **10 项全过**（写入回读、模拟重启不丢、判定存活、坏文件不炸、容量上限）。
 
 ### Added — v10 阶段2：改口覆盖接线（shadow 灰度 + on 落地）——让"模型没声明 subject 的改口"也能被覆盖
 

@@ -32,6 +32,7 @@ type LiveValue = {
   conflictDetect?: "off" | "shadow" | "on";
   conflictBatch?: number;
   conflictMaxTokens?: number;
+  undoAutoFreeze?: boolean;
   ltmSubjectSupersedeRule?: boolean;
 };
 
@@ -60,10 +61,15 @@ const NUM_FIELDS: Array<{ key: "retainTokens" | "volatileBudget" | "recallTopK" 
   { key: "conflictMaxTokens", label: "改口检测 · 输出预算（tokens）", hint: "一次判断请求的输出上限。太小会被思考 token 吃光、判成「无结论」（等于不合并）。默认 4000。" },
 ];
 
-const BOOL_FIELDS: Array<{ key: "recallEnabled" | "selfEnabled" | "verbose" | "ltmSubjectSupersedeRule"; label: string; hint: string }> = [
+const BOOL_FIELDS: Array<{ key: "recallEnabled" | "selfEnabled" | "verbose" | "undoAutoFreeze" | "ltmSubjectSupersedeRule"; label: string; hint: string }> = [
   { key: "recallEnabled", label: "启用召回", hint: "关闭后同时停用 pre-step 召回块与 memory_recall 工具（一个开关，二者不会打架）。" },
   { key: "selfEnabled", label: "发布自我认知", hint: "把 self 树作为一条 memory:self 消息挂在 surface 尾部。" },
   { key: "verbose", label: "详细日志", hint: "把每次折叠决策写进插件日志，排查问题用。" },
+  {
+    key: "undoAutoFreeze",
+    label: "撤销替换后自动固定该记录",
+    hint: "开启时，在记忆面板「已替换」里点撤销，会同时把那条旧记录标记为「人已确认」（frozen），下次改口检测不会再把它标回去——不固定的话撤销留不住，下一批 promote 大概率又判成改口。代价是 frozen 的记录永远不会被淘汰：关掉后撤销仍然立即生效，只是这条记录可能被再次判为改口（届时可再撤一次）。",
+  },
   {
     key: "ltmSubjectSupersedeRule",
     label: "规则猜出的主题可作废旧记忆",
