@@ -14,6 +14,7 @@
  * 部署没装设置壳时静默不出现。
  */
 import * as React from "react";
+import { PartitionManager } from "./PartitionManager.tsx";
 
 /** 宿主 7788 服务地址（与 MemoryView 里的 LTM_URL 同一个服务）。 */
 const HOST_URL = "http://127.0.0.1:7788";
@@ -687,6 +688,9 @@ export function SettingsPage(_props: any) {  const [loading, setLoading] = React
     React.createElement("div", { style: { marginTop: 14, color: C.tertiary, fontSize: 11, lineHeight: 1.6 } },
       "其余内部参数（admitKinds / barrierKinds / LTM 容量等）仍通过 profile 的 cordis.patch.yml 调整 —— 它们会改变插件结构，不适合热改。"),
     React.createElement("div", { style: { marginTop: 6, color: "#5e5e64", fontSize: 10, fontFamily: "monospace" } }, "dsh-memory settings v12"),
+    // v14 阶段2：记忆分区管理。独立组件（PartitionManager.tsx），因为它的写模型
+    // 是「一次一个操作」，与本页「攒一批再一次保存」完全不同。
+    React.createElement(PartitionManager, null),
     React.createElement(SelfEditor, null),
   );
 }

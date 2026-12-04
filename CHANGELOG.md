@@ -4,6 +4,232 @@
 
 ## [Unreleased]
 
+### Changed — 「整理全部记忆」改成一次点完（v17）
+
+> 用户反馈：「这个『整理全部记忆』现在好像是点一次整理6条，1000多条要点100多次，怎么快点呢」
+
+**先纠正一个数**：不是 6 条，也不是 100 多次。真实库是 **276 个 work 分组**，旧实现一次最多分析 **40 组**，所以全量覆盖要 **7 次「分析→确认」**（每次两次点击）。慢的是**要反复点**，不是每点一次做得少。
+
+- **根因**：`organizeAllWorks` 一次模型调用只处理 `MAX_WORKS = 40` 组，且不循环——剩下 236 组每次都被丢掉。每点一次就重新发一遍同样的指令，只换了 40 组进去。
+- **改法**：新增 `lib/organize-job.js`，与「整理旧记录标题」同一个范式——点一次 → 后台**分批跑完全部分组**（立刻返回，不卡页面）→ 页面轮询进度「第 n/N 批，已分析 x/共 y 组」→ 跑完给**一份完整合并方案** → 确认后一次写盘。
+- **确认这一步保留**：合并只改 `work` 字段，旧名字**不留档**，合错了撤不回来（`applyWorkNames` 只覆盖、不备份）。所以做成「点一次拿全量方案」而不是「全自动写」——省掉的是重复点击，不是省掉你的审核。
+- **逐行可跳过**：方案列表每行加「✗ 跳过这组」，不想合的单独剔掉，不用整份放弃。
+- **跨批规范名对齐**：分批后，第 2 批不知道第 1 批已经定了「LTM观察台账」，会自己造个近义词导致漏合并。所以每批都把**已定下的规范名**喂回去（`buildWorkMergeInstruction({ canonicalNames })`），要求一字不改照抄。这样分批跑的结果与原来单次跑等价。
+- **可中止**：按钮在运行中变成「⏹ 中止分析」，当前批跑完就停，**已分析的批次保留**并给出部分方案——不是白跑。
+- **刷新能接续**：进度存在宿主里，刷新页面会接着显示「第 4/12 批」，不会显示空白让人以为白跑了。
+- **失败不伪装**：某批失败计入 `errors` 并留原因，其余批继续；全部批都失败时 `phase=error`，**不会**显示成「没有需要合并的」。
+- **新配置项 `ltmOrganizeBatch`**（默认 40，可在设置页「记忆」栏热改）：只决定一次分析请求覆盖多少组，即跑几轮模型；**不影响你要点几次**——那已经固定是 1 次了。
+- 实现位置：`lib/organize-job.js`（`createOrganizeJob` / `buildMergePlan` / `chunkWorks`）、`lib/index.js`（`getOrganizeJob` / `startOrganizeSweep` / `organizeStatusView`）、`lib/ltm-view.js`（`/organize.start|status|stop` 路由 + 页面进度与方案渲染）、`lib/work-name.js`（`canonicalNames`）。
+- **测试**：新增 `test/organize-job.test.js`（13 项，覆盖分批完整性、start 先返回、跨批规范名对齐、中止保留已分析、失败计数与 error 判定、重复 start、listWorks 抛错）。全量 805 项通过、0 失败。真实 276 组数据实测：7 批、覆盖 276/276。
+
+### Added — shadow 观察台账可折叠（v16.1）
+
+> 用户反馈：「这个 shadow 怎么折叠啊」——原先是全展开的，几十条台账会把下面的 work 分组挤到屏幕外。
+
+- **标题可点**：标题左侧加 `▸ / ▾` 箭头，点一下收起/展开整块台账。**默认收起**——这块一天也就看一两次，默认摊开等于每次进页面都要先滚过它。
+- **选择被记住**：折叠状态存 `localStorage`（键 `ltm.observeOpen`），刷新页面、切记忆区、判完一条重绘之后都保持你的选择。默认值是「收起」，所以首次打开是干净的。
+- **单条正文默认截断**：每条的新/旧正文只显示两行（`max-height:3em`），点「展开全文」看全。台账正文常常几百字，全摊开的话一条就占满一屏，几十条根本没法逐条核对——**能逐条扫过去，才判得动**。
+- **收起时仍显示汇总行**（「合并建议 N 条，已核对 M 条…」），不点开也知道有没有待核对的。
+- 实现位置：`lib/ltm-view.js` 的 `observeOpen` / `setObserveOpen` / `bindObserveToggle` / `observeExpanded`。
+
+### Added — 长期记忆页面按区一页（v16）
+
+> 用户要求：「长期记忆页面感觉现在界面还没跟上，能不能每个记忆区做一页？」
+
+- **顶部标签栏**：每个记忆区一个标签，显示区名、公开/私有徽标和该区记录数；点标签即切页，地址变成 `/?partition=区名`，可收藏、可刷新、可分享。另有「全部」标签回到不分区的全库总览。
+- **区信息头**：页面顶部写明当前区名、`公开`/`私有` 徽标、记录数，以及一句可见性说明（「只有本区会话能召回」/「其他区的会话也能召回这个区」）。**这是必要的**：私有区看不到默认区那一千多条老记忆，不写清楚会被误读成「记忆丢了」。
+- **按区收窄**：`buildLtmView(store, { partition })` 只保留该区记录；KPI、健康、work 占比、work 分组全部跟着收窄。缺省不传 `partition` 时行为与 v15 逐字节一致（全库），旧书签和旧调用方不受影响。
+- **归属口径复用召回侧**：用 `partitionOf()` 判定记录属于哪个区——记录上没写 `partition` 或写了空串都算默认区。若在页面里另写一套判定，「默认区页」迟早会漏掉老记忆。
+- **未知区 / 孤儿区显形**：指定了一个配置里不存在的区时返回空结果且 `known:false`，页面弹红框说明；记录上带着已删除区名的，在标签栏末尾以「孤儿」标签列出。孤儿记录对任何会话都不可见，藏起来等于让用户永久丢记忆。
+- 实现位置：`lib/ltm-view.js`（`buildLtmView` 的 `options.partition`、`/data.json?partition=`、`renderPartitionTabs` / `gotoPartition`）。
+
+### Fixed — `/?partition=xxx` 深链返回 not found（白屏）
+
+- **根因**：根路由只判 `url === "/"`，而标签切换正是靠带查询串的地址，于是点标签或刷新带参页面都落到 404，页面直接白屏。
+- 修法：根路由同时接受 `/?...`。
+- 回归测试：`test/ltm-view.test.js` 的「带 ?partition= 的深链也要返回页面 HTML」。
+
+### Changed — 私有区改成双向隔离（v15）
+
+> 用户要求：「把私有区逻辑改下，改成不可见其他分区」。
+
+- **旧语义**：`visiblePartitionsFor` 的规则是「本区 + 其他所有 public 区」，而默认区被强制设为 public 且在循环里显式放行。结果是**私有区会话仍然看得到默认区**——往里收得住，往外看得见。用户认为这不是真正的隔离。
+- **新语义**：本区若是 `private`，直接返回 `{本区}`，连默认区也不给看。公开区行为不变（本区 + 其他 public 区）。
+- **代价（刻意，非缺陷）**：默认区承载着 v14 之前的全部老记忆（实测 1213 条全在默认区）。所以一个私有区会话**看不到那些老记忆**。已在 UI 文案里写明「私有区是双向隔离 —— 它既不让他区召回，也不召回其他任何区（含默认区）」。
+- 实现位置：`lib/partition.js` 的 `visiblePartitionsFor`，先查本区 visibility 再决定是否继续展开。
+- 回归测试：`test/partition.test.js`（私有区只看本区、私有区之间双向不可见、默认区看不到私有区）与 `test/partition-isolation.test.js`（可见性矩阵 + 召回过滤）。
+
+### Fixed — `memory_recall` 工具不过滤分区（私有区内容可被任何会话搜到）
+
+> 起因：查「私有区会话能看到其他区吗」时顺带发现的真漏洞。**过滤装了，但只装了一半。**
+
+- **根因**：v14 只在 `agent/pre-step` 的自动召回路径上装了分区过滤（`index.js` 旧第 2087 行），而 `memory_recall` 工具的 `getRecords` 是 `readSearchableRecords(ltmTable)`——第二个参数 `filter` 根本没传。效果：默认区会话让模型「回忆一下」，能把私有区记录搜出来。
+- 修法：`getRecords` 改为按当前会话的分区构造 `buildPartitionFilter`；`partitionsEnabled` 为 false 时仍返回 `null`（不过滤，与旧版逐字节一致）。
+- **顺带消除重复**：own 分区的推导逻辑（会话持久化记录 > `defaultPartition` > 默认区）原本在两条通道各写一遍，抽成 `resolveOwnPartition(sessionId, cfg)`。两处各写一遍迟早会漂移，而漂移就是同一个 bug 再来一次。
+- 回归测试：`test/partition-isolation.test.js` 的「v15 召回过滤」三项。
+
+### Fixed — `memory_save` 写入时不带分区（私有区存的东西漏进默认区）
+
+> 同一个 bug 的另一半，方向更反直觉：**私有区写入是向外泄漏的。**
+
+- **根因**：`createSaveTool` 收到的 `record` 里没有 `partition` 字段，而 `partitionOf()` 对缺失字段读作**默认区**。于是在「小空间」会话里说「记住这个」，记录落进了默认区，于是所有会话都能看到——与分区意图正好相反。
+- 修法：`save-tool.js` 新增 `deps.partition` 提供者（执行时读取，非缓存），`index.js` 用与 promote 路径同一套规则接线：分区功能关闭时返回 `null`，默认区也返回 `null`（保持 pre-v15 记录的字节形态）。
+- **失败不能丢数据**：分区提供者抛异常（配置损坏、会话缺失）时退回默认区，保存照常成功。
+- 回归测试：`test/save-tool.test.js` 新增 5 项（分区落章、默认区保持 null、无提供者、抛异常兜底、空白区名）。
+
+### Fixed — 同一内容在两个分区撞同一个 id（后写覆盖先写）
+
+> 修前两项时顺带发现的第三个隐患，实测确认会丢数据。
+
+- **根因**：`ltmId` 只哈希 `title+body`，**不含分区**。两个区保存同一段文字会算出同一个 id，`mergeLtm` 合并后只剩一条——另一个区的记录被静默吞掉（实测：2 条进，1 条出）。
+- 修法：`ltmId(node, partition)` 把分区混进哈希，**但仅限非默认区**。默认区保持旧哈希，这是零迁移的关键。
+- **零迁移已验证**：对真实存储的 1213 条记录逐条比对新旧逻辑，**行为发生变化的记录数 = 0**。（其中 740 条 `id !== ltmId(...)` 是模型改过标题的记录，改动前后完全一致——那是 `needsRetitle` 的判断依据，不是迁移问题。）
+- `ltm-title.js` 的 `needsRetitle` 同步传入记录自己的分区，否则非默认区记录会被反复重命名。
+- 回归测试：`test/partition-isolation.test.js` 的「v15 跨区 id 隔离」四项，含「默认区 id 与 v14 完全一致」的硬断言。
+
+### Fixed — 未选定会话里点「default」无效，必须换一个区才能解锁
+
+> 现象（用户报）：新会话的输入框提示「请先选择本会话的记忆区」，点开下拉，`default` 已经打着勾（当前区就是它），但点它没有任何反应——请求发不出去，输入框继续被拦。只有选一个**别的**区才锁得上。「选默认没用，必须换一个区才锁定。」
+
+- **根因**：`PartitionPicker` 的 `choose` 里有一句短路 `if (busy || name === view.own) return;`，本意是「点当前区等于没变化，不用发请求」。但 `own` 在**未选定**时会回退成默认区名（`sessionPartition()` 的既有行为，正确且不能改），于是「未选定 + 点 default」这个**最该发请求**的组合被判成「没变化」直接 return ⇒ `chosen` 永远是 `false` ⇒ 拦截永不解除。
+- 修法：判据补上「是否已锁定」这一层——只有 `chosen === true && name === own` 才短路。未锁定时点任何区（含当前显示的回退值）都必须发请求，因为这次点击的语义是「作出选择」，不是「切换分区」。
+- 判据抽到 `src/client/partition-choice.js` 的 `shouldSkipChoose()`，纯函数、可离线测试。这个 bug 在代码上只差一个 `chosen === true &&`，肉眼 review 极易再漏，所以把四种状态组合逐一钉死。
+- 回归测试：`test/partition-choice.test.js`（6 项）。已验证**旧逻辑跑这组测试会红**——不是只写了能通过的测试。
+- 端到端：`/session-partition.get`（`chosen:false`）→ POST 点 `default` → `ok:true, chosen:true` → 复读仍 `chosen:true` → 映射文件留下该行。已锁定后再点别的区返回 `already-chosen`，前端据此刷新为只读标签。
+- 顺带确认：`~/.dsh/storages/dsh_memory_session_partitions.json` 里 3 条真实会话均已正确锁定（2 条「小空间」、1 条 `default`），**后端写入一直是对的，缺陷只在前端**。
+
+### Fixed — 记忆区拦截把渲染进程打成死循环（打开 dsh 就卡死）
+
+> 现象：装上 v14-b 后打开 dsh 界面完全无响应。**不是 host 卡住**——`127.0.0.1:7788` 的记忆视图服务照常返回，主进程 CPU 也不涨，只有渲染进程单核 100% 常驻、无网络请求。
+
+- **根因**：`PartitionPicker` 里负责 `blocks.set` 的 effect 把「清空」写在 cleanup、把「设置」写在 setup，deps 里又放了 `props?.conversation` 和 `view` 两个对象。宿主每次重渲染都可能给一份新的 `props.conversation` ⇒ effect 重跑 ⇒ cleanup 先 `set(undefined)`、setup 再 `set({ reason })` ⇒ store 两次变更 ⇒ 触发重渲染 ⇒ 再重跑，形成闭环。`ComposerBlockRegistry.set` 只在 `reason` 相同时跳过写入，救不了这种「一清一设」的交替。
+- 修法：`blocks` 用 ref 持有，deps 收敛成 `[sessionId, shouldBlock]`；另用一个 `written` ref 记住已写入的 `(sessionId, blocked)`，重复渲染不再重复写；清空挪到独立的卸载 effect，只在卸载/换会话时跑一次。
+- 验证：修复后 `Runtime.evaluate` 2 ms 返回、3 s 采样里 2.9 s idle；输入框正确显示「请先选择本会话的记忆区」，`/session-partition.get` 返回 `chosen:false` 与完整 rows。
+- 取证边界：卡死时主线程被同步循环独占，CDP 连 `Runtime.enable` 都排不上队，**没拿到当时的调用栈**。「`props.conversation` 在重渲染中换引用」是由「同一处代码改完 CPU 立即从 100% 回落到 idle」反推的，未逐帧证实。
+- 教训：**不要在 effect 的 cleanup 里撤销一次外部 store 写入**，除非 deps 全是原始值、且写入本身幂等。
+
+### Changed — 记忆区改为「新会话选一次就定」，并修好写入侧不带分区的缺陷
+
+> 起因：用户问「一段会话跑了一段时间换记忆区会怎样」。实测发现两个问题，一个比另一个严重。
+
+**问题 1（真缺陷）：写入侧从不带分区。**
+
+`runPromotePass` 的入参里根本没有 `partition`，`toLtmRecord` 也就从没收到过 `meta.partition`，于是每条记录都写成 `null` ⇒ 读作默认区。后果是**反方向的泄漏**：用户切进私有区后说的话，全部写进默认区，所有会话都能搜到——与分区意图正好相反。
+
+- 修法：`runPromotePass` 新增 `partition` 入参；`index.js` 的调用点按当前会话读 `sessionPartition()` 传进去。
+- 传 `null`/省略 ⇒ 记录不带该字段，读作默认区。**老调用方行为逐字节不变**。
+- 回归测试：`test/partition-lock.test.js` 里有一条专门断言「不传 partition 时内容确实落进默认区」，用来证明这个参数是必需的、不是装饰。
+
+**问题 2（设计变更）：中途换区会让会话的记忆裂成两半。**
+
+记录的 `partition` 在 promote 那一刻就固化了，切区只改「读哪边」的映射、不搬记录。所以同一话题的前半段留在旧区、后半段进新区，切来切去看不到全貌。
+
+- 改成：**新会话必须选一个区，选定即锁定**。
+- 未选定 ⇒ 通过宿主的 `ctx.conversation.blocks.set(sessionId, { reason })` 把输入框置为 inert，占位文字提示「请先选择本会话的记忆区」，**发不出消息**。这是 DSH 官方给插件的拦截入口，比操作 DOM 可靠。
+- 已选定 ⇒ 解除拦截，控件变成只读标签（🔒），不再提供切换菜单。
+- 后端 `setSessionPartitionOp` 增加 `already-chosen` 拒绝，防止绕过 UI 直接调接口改区。
+- `chosen` 是**独立于** `own` 的状态：默认区既可能是「还没选」的回退值，也可能是「用户明确选了默认区」，两者 `own` 相同但行为完全不同。为此新增 `isSessionPartitionChosen()`，判据是映射里有没有这一行。
+- 客户端 `inject` 增加 `"conversation"`——不声明它 `ctx.conversation` 就是 `undefined`，拦截会**静默失效**（用户仍能发消息），这是最容易漏的一处。
+
+**测试**：新增 `test/partition-lock.test.js`（12 项），全量 767 项通过、0 失败。
+
+
+### Fixed — 设置页「启用分区隔离」开关报 `no live fields in patch`
+
+> 这是阶段2 交付时就存在的缺陷，**在真实环境里从未生效过**。测试没抓到是因为它们注入 mock 的 `updatePartitions`，绕过了真实的 `settingsFace`。
+
+- **根因**：`partitionsEnabled` 和 `defaultPartition` 有 schema 定义（`ConfigSchema` 行 498/505）、有设置页开关、有后端 `updatePartitionsOp` 的 `enable` 分支，**唯独没进 `LIVE_FIELDS`**。而 `settingsFace.update` 只转发 `LIVE_FIELDS` 里的键：
+
+  ```js
+  const live = {};
+  for (const [key, value] of Object.entries(patch ?? {})) {
+    if (LIVE_FIELDS.includes(key)) live[key] = value;
+  }
+  if (Object.keys(live).length === 0) throw new Error("no live fields in patch");
+  ```
+
+  patch 里只有 `partitionsEnabled` 一个键，它不在名单里 ⇒ `live` 是空对象 ⇒ 抛错。用户看到的就是截图里那句红字。
+
+- **修法**：把两个字段加进 `LIVE_FIELDS`。它们本来就应该在——分区开关决定**下一次召回走不走过滤器**，改 YAML 重启才能生效的话，「灰度开启」就失去意义了，这正是当初把它做进设置页的理由。
+- **为什么之前没暴露**：`test/partition-routes.test.js` 里的 13 项测试注入的是测试自建的 `updatePartitions` 桩，`settingsFace` 那一层根本没被走到。**这是 mock 绕过了真实依赖的典型盲区**。
+- **新增 `test/live-fields-consistency.test.js`（5 项）**，用静态检查钉住两条不变量：
+  1. 代码里 `settingsFace.update({ key })` 用到的每个 key 都必须在 `LIVE_FIELDS` 里；
+  2. 每个 `LIVE_FIELD` 都必须在 `ConfigSchema` 里有定义（否则 `withLiveFields` 静默跳过，表现为「设置页有开关但改了没反应」——比报错更难查）。
+
+  并保留「空 patch 仍抛错」的守卫断言，防止有人为了「修好这个报错」把守卫删掉。
+- **反向验证过**：临时把 `partitionsEnabled` 从 `LIVE_FIELDS` 摘掉，新测试立刻 2 项变红——确认它真的能抓到这个 bug，不是写了个永远绿的测试。
+- **全量 755 项 / 754 通过 / 0 失败 / 1 跳过**（此前 750 项）。已部署，`index.js` 哈希一致。
+
+### Added — v14 阶段3：输入框下方的「记忆区」选择控件
+
+> **一句话**：每个会话可以各自选一个记忆区，切换只写一条 `sessionId → 分区` 映射，不移动任何记录——所以切错了切回来就完全恢复。
+
+- **挂在 `conversation.input.left`**（`kind: 'list'`, `scope: 'session'`，已从宿主 asar 里核实）。只在宿主声明了该槽位时出现，老 harness 无此槽位则静默跳过。
+- **组件必须在 render 回调外提前创建**。`slots.register` 的回调若每次 `React.createElement(makeComponent())` 产生新组件类型，React 会卸载重挂整棵子树——dsh-meme 实测过：流式输出时每秒重建 20+ 次，每次唤醒宿主里的全量 MutationObserver。`PartitionPicker` 因此是模块级单一定义，产物里验证过「定义次数 = 1、render 回调内无新建组件」。
+- **切换只写映射，不动记录**：这是控件敢让用户随便点的根本原因，有专门测试钉住（切换前后记录 JSON 逐字节相同）。与阶段2 的删除操作性质完全不同——那个会搬记录，这个不会。
+- **空区提前警告**：`rows` 里带每个区的可召回条数，菜单里 `0 条（空）` 显眼标注。选一个空区等于接下来几轮什么也想不起来，用户应该在做决定前就看到，而不是选完才发现。
+- **切到不存在的区被拒绝，不静默落默认区**：静默会让用户以为切成功了。返回 400 + `not-found`，映射保持原样。
+- **分区功能关闭时不渲染控件**：读侧仍返回 `enabled:false`，控件据此 `return null`。输入框旁边多一个点了没反应的灰按钮比没有更糟。
+- **服务不可达时静默隐藏**：7788 没起或插件没挂载时，不要在输入框旁边挂报错框干扰正常对话。
+- **`sessionId` 变了就重新读**：切会话时不能沿用上一个会话的分区显示。
+
+- **顺带修掉一个真实缺陷（阶段1 遗留）**：`sessionPartition()` 的注释写着「会话记的区可能已经被用户删掉了 —— 此时退回默认区」，但代码**只做了名字规范化，没校验该区是否还存在**。删掉一个区之后，指向它的会话会一直过滤到一个不存在的区 ⇒ **召回永远返回空集，而且不会自愈**——用户看不到任何报错，只会觉得「记忆突然不好使了」。
+  - 修法：`sessionPartition(sessionId, file, config)` 新增可选 `config` 参数，传入时校验存在性、不存在则退回默认区。不传时保持旧行为（向后兼容，已有调用方和测试不受影响）。
+  - 真实召回链路（`index.js` 每步 pre-step）和控件读侧都已传入 config。顺便把该处重复的 `loadPartitionConfig()` 合并成一次——两次读取之间可能跨越一次配置写入。
+  - 补 3 项测试：指向已删区退回默认、配置名带空格仍能匹配、空 partitions 数组退回默认。
+
+- **验证**：
+  - 新增 `test/session-partition-routes.test.js` **12 项**（HTTP 接线：405/400/503、两会话独立、切不存在区被拒且映射不变、**切换不动记录**、空区条数）。
+  - `test/partition.test.js` 从 32 项增至 **35 项**（+3 项缺陷回归）。
+  - 端到端探针 **26/26**，用**真实 1212 条记录**跑：两会话各选各区互不影响、可见性规则（private 区对别的会话不可见）、切换前后记录逐字节相同、映射落盘、重启后恢复、删区后自动退回、容量上限 2000 且淘汰最旧。
+  - 部署冒烟 **13/13**（live 副本可加载、新签名生效、路由在、client.js 形态完好）。
+  - 全量 **750 项 / 749 通过 / 0 失败 / 1 跳过**（此前 735 项）。
+- **一处调试记录**：`visiblePartitionsFor` 返回 **Set**，直接塞进 JSON 响应会序列化成 `{}`，前端拿到空对象。必须 `[...set]` 转数组。这个 bug 在纯逻辑测试里看不出来（Set 本身是对的），只有走 HTTP 才暴露。
+- **已部署** `profiles/desktop`：4 个文件哈希一致，新签名与真实路由均验证通过，旧副本备份为 `.ignored/dsh-memory.bak-v14p3-<时间戳>`。**需要重启 DSH 生效**（client.js 还需刷新页面）。
+
+### Added — v14 阶段2：设置页「记忆分区」管理界面
+
+> **一句话**：分区现在可以在设置页里建、改、删了，不用再手改 JSON。删除有记录的分区会被拦住并要求选迁移目标——因为那是唯一会丢数据的操作。
+
+- **为什么单独一个 `PartitionManager.tsx`**：设置页的写模型是「攒一批改动，点一次保存」，而分区操作是「一次一个、立即生效」。混在一个组件里，要么分区被攒进草稿（点保存才生效，与「删除确认」的交互冲突），要么主设置被改成即时生效（破坏 revision 冲突检测）。两者不能共用一套状态机。
+- **不做乐观更新**：每个操作都等服务器返回后重新渲染。分区操作会动真实记录（删除时还要搬迁），本地先改再回滚的做法在失败时会让用户以为已经删掉了。
+- **删除的守卫链**（`removePartition`）：非空区必须给 `migrateTo` 才允许删，否则返回 `not-empty` 和条数，页面据此提示「该区还有 N 条记录」。**不自动迁移到默认区**是刻意的：静默搬运 7 条记忆到默认区，用户下次看到的是「工作区没了、记录混进默认区了」，比拒绝删除更让人困惑。迁移必须是用户的决定。
+- **先搬记录、再写配置**（`updatePartitionsOp`）：搬迁失败就**不写配置**。反过来做（配置先改、记录没搬）会让那批记录的 `partition` 指向一个不存在的区，立刻变成孤儿、谁也召不回——这比「删除失败」糟得多。
+- **孤儿区单独列一行**：记录上的 `partition` 指向配置里已不存在的区时，那条记录对任何会话都不可见（`visiblePartitionsFor` 不会包含它）。手改配置或删除时没迁移都会造成这种情况。`partitionSummaries` 会补一行 `orphan: true` 让它在界面上显形，并提示「重新建一个同名分区即可恢复可见」——静默吞掉等于让用户永久丢记忆。
+- **默认区连改名都拒绝**：不只是可见性。它的名字是 `partitionOf` 的兜底值，改名会让 1211 条没有 `partition` 字段的老记录失去归属。
+- **新增路由**：`GET /partitions.get`（返回 `enabled`/`config`/`rows`）、`POST /partitions.update`（`add`/`update`/`remove`/`enable` 四选一）。服务未接线时返回 503 而不是空列表——空列表会被误读成「没有任何分区」，那是个完全不同的事实。
+- **`enabled` 与 `rows` 分开返回**：页面要能区分「分区未启用」和「没有任何分区」。靠 `rows.length` 判断会把这两件事混成一件。
+- **验证**：
+  - 新增 `test/partition-manage.test.js` **30 项**（纯逻辑：增删改、改名保留可见性、active 跟随、孤儿统计）。
+  - 新增 `test/partition-routes.test.js` **13 项**（HTTP 接线：405/400/503、守卫拒绝、**删除时记录真的被搬走**）。
+  - 端到端探针 **22/22**，用**真实 1211 条记录**跑完整链路（建区→统计→非空拒绝→指定迁移→确认搬走→总数未变→改名→删空区→配置落盘→孤儿显形），全程写临时配置，用户真实 `partitions.json` 一个字节没动。
+  - 部署冒烟 **15/15**（live 副本可加载、路由在、client.js 外壳完好）。
+  - 全量 **735 项 / 734 通过 / 0 失败 / 1 跳过**（此前 692 项）。
+- **一处调试记录**：`startLtmViewServer` 返回的 `close()` **不返回 Promise**（内部只调 `server.close()`），写 `new Promise(r => close(r))` 会永久挂住，测试表现为整个进程卡死而非报错。另外 `port 0` 时 `handle.port` 在 `listening` 事件前读到的是 `0`，必须轮询等它绑定。
+- **已部署** `profiles/desktop`：4 个文件（`index.js`、`ltm-view.js`、`partition.js`、`client.js`）哈希一致，ESM 加载与真实路由均验证通过，旧副本备份为 `.ignored/dsh-memory.bak-v14p2-<时间戳>`。**需要重启 DSH 生效**（client.js 还需要刷新页面）。
+
+### Added — v14 阶段1+4：记忆分区（数据层与边界隔离）
+
+> **一句话**：长期记忆现在可以按「区」（默认/工作/论文…）隔离存储与召回，每个区可设公开或私有。这一版只做**数据层与边界隔离**，没有 UI——开关 `partitionsEnabled` 默认 `false`，关闭时行为与 v13 逐字节一致。
+
+- **为什么先做数据层再做 UI**：分区最容易出错的地方不在界面，而在**边界语义**——缺省值怎么算、默认区能不能被藏起来、老枢轴还认不认得。这些错了，UI 做得再漂亮也是在错的语义上做界面。所以先把纯逻辑和隔离做对、用测试钉死，UI 之后补。
+- **为什么必须同时改三处 schema（本次最大的坑）**：`ltm-domain.js` 的 `buildLtmRecordSchema` 返回的是裸 `z.object({...})`，**全文没有 `.passthrough()`**，zod 会静默剔除未知字段。如果只给记录加 `partition` 而不改 schema，字段会在写入时被丢掉——UI 显示正常、选择正常、重启后一切归零，且**不报任何错**。三处必须同一次改：`promote.js` 的 `toLtmRecord`、`ltm-domain.js` 的 `buildLtmRecordSchema`、`ltm-domain.js` 的 `checkLtmRecordShape`。该文件 31-36 行的注释早就写明了这个约束，是历史上踩坑后补的。
+- **不迁移 1210 条老记录**：`partition` 是可选字段，缺省读作 `"default"`（`partitionOf`）。全表重写有写入失败风险且零收益。默认区写入的是 `null` 而不是 `"default"`，这样默认区记录的字节形态与 v13 完全一致。
+- **默认区永远公开、不可删除**（决策 ②）：`normalizePartitionConfig` 强制把默认区放在首位且 `visibility: "public"`，无论配置文件里写了什么。理由：全部 1210 条老记录都在默认区，若默认区可私有，任何非默认区会话都会看到记忆「消失」——用户不会去翻配置，只会觉得插件坏了。
+- **枢轴 id 零迁移**（决策 ①）：`pivotIdFor(work, partition)` 对默认区返回**与 v13 完全相同的裸哈希 id**（`ltm-<16hex>`），只有非默认区才加 `partition:<区名>/` 前缀。因此现有枢轴一个都不用重写。
+- **三处边界隔离（阶段4）**，不做的话前三步是假隔离：
+  1. **冲突候选池**（`conflict.js`）：`findConflictCandidates` 新增 `options.visible`。过滤放在 `isSearchable` 旁边**一次性**做，不是在 topK 之后——否则跨区记录会先占掉名额再被丢弃，候选池静默缩水。
+  2. **subject 覆盖**（`promote.js`）：新增 `samePartition` 约束，subject 只在同区 retire。`subject` 仍跨区**分组**（只影响排序，无害），但 retire 是唯一会销毁值的操作，必须区内。
+  3. **work 枢轴**（`promote.js`）：`applyWorkPivots` 按 `(work, partition)` 分组，不再只按 work。否则两个区的同名工作会被合成一棵树，隔离就成了装饰。
+- **配置**：新增 `partitionsEnabled`（默认 `false`）与 `defaultPartition`（默认空）。配置文件 `~/.dsh/storages/dsh_memory_partitions.json`，会话映射 `dsh_memory_session_partitions.json`（上限 2000 条，超了按时间淘汰）。两者读取失败一律降级，绝不因配置坏了挡住召回。
+- **验证**：
+  - 新增 `test/partition.test.js` **32 项**（纯逻辑）+ `test/partition-isolation.test.js` **10 项**（边界隔离）。
+  - 全量 **692 项 / 691 通过 / 0 失败 / 1 跳过**（此前 650 项）。
+  - 端到端探针 `_probe_partition.mjs` **7/7**，用**宿主的真实 zod**（不是替代品）验证 schema 确实不剔除 `partition`，并验证真实 1210 条记录在默认区下 **1006 条可召回全部可见**、零丢失。
+- **一处口径修正**：`isSearchable` 只过滤 `archived`/`forgottenAt`/`supersededAt` **三个字段，不过滤 `work-summary`**。所以 207 个枢轴里有 113 个是可召回的。写统计或 UI 时不要假设「枢轴不进召回」，会算错 113 条。
+- **已部署** `profiles/desktop`：6 个 lib 文件哈希与源码一致，`node --check` 与 ESM 实际 import 均通过，旧副本备份为 `.ignored/dsh-memory.bak-v14-<时间戳>`。**需要重启 DSH 生效。**
+- **未做**：阶段 2（设置页分区管理）、阶段 3（输入框下方会话选择控件）。目前只能手改配置文件，且开关默认关闭。
+
 ### Fixed — 召回块在同一个 turn 内被重复注入 107 次（92.5% 的注入是逐字重复）
 
 > **一句话**：`agent/pre-step` 是**每步**触发一次的，但召回查询来自用户的话——用户没说话，查询就没变，于是同一个 turn 的每一步都重新发一遍一模一样的召回块。实测一个 turn 注入了 107 次，全会话 5,206 次注入里 4,607 次是**同一 turn 内的逐字重复**（涉及 215 个 turn）。后果不只是浪费：surface 被塞满重复块，每一步都要重发全部历史召回内容，开销随步数平方增长。

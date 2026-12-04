@@ -321,3 +321,139 @@ test("server: GET /self.get with no self store wired → 503", async () => {
     handle.close();
   }
 });
+
+// ── v16: 每个记忆区一页 ─────────────────────────────────────────────────────
+// 这些用例把「页面按区收窄」的口径钉死，重点是两条容易出错的事实：
+//   1) 记录上没写 partition 字段 ⇒ 属于默认区（老记忆不能被默认区页漏掉）；
+//   2) 指定了一个配置里不存在的区 ⇒ 空结果 + known:false，页面据此报警而不是静默显示 0 条。
+
+const PCFG = {
+  version: 1,
+  active: "default",
+  partitions: [
+    { name: "default", visibility: "public", builtin: true },
+    { name: "工作", visibility: "public" },
+    { name: "小空间", visibility: "private" },
+  ],
+};
+
+test("buildLtmView: 不传 partition ⇒ 全库视图，与旧行为一致", () => {
+  const store = tempStore([
+    rec("a", { title: "默认区记录" }),
+    rec("b", { title: "工作区记录", partition: "工作" }),
+    rec("c", { title: "私区记录", partition: "小空间" }),
+  ]);
+  const v = buildLtmView(store, { partitionConfig: PCFG });
+  assert.equal(v.counts.total, 3, "全库应包含全部三个区的记录");
+  assert.equal(v.partition.scope, null, "未指定区时 scope 为 null");
+  assert.equal(v.partition.list.length, 3);
+});
+
+test("buildLtmView: 按区收窄 —— 默认区包含所有没写 partition 的老记录", () => {
+  const store = tempStore([
+    rec("a", { title: "老记录（无 partition 字段）" }),
+    rec("b", { title: "空串 partition", partition: "  " }),
+    rec("c", { title: "工作区记录", partition: "工作" }),
+  ]);
+  const v = buildLtmView(store, { partition: "default", partitionConfig: PCFG });
+  assert.equal(v.counts.total, 2, "无字段 + 空串都应归入默认区");
+  assert.equal(v.partition.scope, "default");
+  assert.equal(v.partition.known, true);
+  assert.equal(v.partition.entry.visibility, "public");
+  assert.ok(
+    v.works.every((w) => w.members.every((m) => m.id !== "c")),
+    "工作区的记录不能出现在默认区页",
+  );
+});
+
+test("buildLtmView: 按区收窄 —— 私有区只看得到自己的记录", () => {
+  const store = tempStore([
+    rec("a", { title: "默认区记录" }),
+    rec("c", { title: "私区记录", partition: "小空间" }),
+  ]);
+  const v = buildLtmView(store, { partition: "小空间", partitionConfig: PCFG });
+  assert.equal(v.counts.total, 1);
+  assert.equal(v.partition.entry.visibility, "private");
+  assert.equal(v.works[0].members[0].id, "c");
+});
+
+test("buildLtmView: 标签栏每区的条数按全库统计，不受当前 scope 影响", () => {
+  const store = tempStore([
+    rec("a", {}),
+    rec("b", {}),
+    rec("c", { partition: "工作" }),
+  ]);
+  const v = buildLtmView(store, { partition: "工作", partitionConfig: PCFG });
+  assert.equal(v.counts.total, 1, "当前页只有工作区的 1 条");
+  assert.equal(v.partition.allTotal, 3, "但标签栏要显示全库总数");
+  const def = v.partition.list.find((p) => p.name === "default");
+  const work = v.partition.list.find((p) => p.name === "工作");
+  assert.equal(def.count, 2, "默认区标签显示 2（全库统计，不是当前页）");
+  assert.equal(work.count, 1);
+});
+
+test("buildLtmView: 未知区 ⇒ 空结果且 known:false（页面要报警，不能静默 0 条）", () => {
+  const store = tempStore([rec("a", {})]);
+  const v = buildLtmView(store, { partition: "查无此区", partitionConfig: PCFG });
+  assert.equal(v.counts.total, 0);
+  assert.equal(v.partition.known, false);
+  assert.equal(v.partition.entry, null);
+  assert.equal(v.partition.scope, "查无此区");
+});
+
+test("buildLtmView: 记录上有配置里不存在的区名 ⇒ 列为孤儿区", () => {
+  const store = tempStore([rec("a", { partition: "已删掉的区" })]);
+  const v = buildLtmView(store, { partitionConfig: PCFG });
+  assert.deepEqual(v.partition.orphans, ["已删掉的区"]);
+});
+
+test("server: GET /data.json?partition= 只返回该区的记录", async () => {
+  const store = tempStore([
+    rec("a", { title: "默认区" }),
+    rec("b", { title: "工作区", partition: "工作" }),
+  ]);
+  const cfgFile = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "dsh-mem-pcfg-")), "p.json");
+  fs.writeFileSync(cfgFile, JSON.stringify(PCFG), "utf8");
+  const handle = startLtmViewServer({ port: 0, store, partitionConfigFile: cfgFile });
+  let port = handle.port;
+  for (let i = 0; i < 50 && !port; i++) {
+    await new Promise((r) => setTimeout(r, 20));
+    port = handle.port;
+  }
+  try {
+    const all = await (await fetch(`http://127.0.0.1:${port}/data.json`)).json();
+    assert.equal(all.counts.total, 2, "不带参数 ⇒ 全库");
+    assert.equal(all.partition.scope, null);
+
+    const work = await (await fetch(`http://127.0.0.1:${port}/data.json?partition=%E5%B7%A5%E4%BD%9C`)).json();
+    assert.equal(work.counts.total, 1, "带 partition=工作 ⇒ 只有 1 条");
+    assert.equal(work.partition.scope, "工作");
+    assert.equal(work.partition.entry.visibility, "public");
+
+    const dflt = await (await fetch(`http://127.0.0.1:${port}/data.json?partition=default`)).json();
+    assert.equal(dflt.counts.total, 1, "默认区只有那条没写 partition 的");
+  } finally {
+    handle.close();
+  }
+});
+
+test("server: 带 ?partition= 的深链也要返回页面 HTML（不能 404 白屏）", async () => {
+  // 回归：根路由曾只判 url === "/"，于是 /?partition=xxx 落进 404，
+  // 而标签栏切换正是靠这个地址，导致点标签直接白屏。
+  const store = tempStore([rec("a", {})]);
+  const handle = startLtmViewServer({ port: 0, store });
+  let port = handle.port;
+  for (let i = 0; i < 50 && !port; i++) {
+    await new Promise((r) => setTimeout(r, 20));
+    port = handle.port;
+  }
+  try {
+    const r = await fetch(`http://127.0.0.1:${port}/?partition=default`);
+    assert.equal(r.status, 200, "带查询串的首页必须是 200");
+    const html = await r.text();
+    assert.match(html, /id="ptabs"/, "返回的应是带标签栏的页面，而不是 not found");
+    assert.ok(!/^not found$/.test(html.trim()));
+  } finally {
+    handle.close();
+  }
+});

@@ -180,3 +180,80 @@ test("save-tool END-TO-END: a declared subject really supersedes the old value i
   assert.equal(third.replaced, 0, "a different fact with no declared subject supersedes nothing");
   assert.equal(store.filter((r) => r.supersededAt == null).length, 2, "now two live records: the date + the room");
 });
+
+// --- v15: memory_save must stamp the session's partition -------------------
+//
+// The bug this pins: `saveRecord` received a record with NO `partition` field, and
+// `partitionOf()` reads a missing field as the DEFAULT partition. So a fact saved inside
+// a private partition landed in the default partition and became visible to every
+// session — the exact opposite of what "private" promises.
+
+test("save-tool v15: the session's partition is stamped onto the record", async () => {
+  const saved = [];
+  const tool = createSaveTool({
+    saveRecord: async ({ record }) => {
+      saved.push(record);
+      return { written: 1, errors: [] };
+    },
+    partition: () => "小空间",
+  });
+  const res = await tool.execute({ title: "论文 DOI", body: "10.1021/acsami.2c20176" });
+  assert.equal(res.ok, true);
+  assert.equal(saved.length, 1);
+  assert.equal(saved[0].partition, "小空间", "记录必须带上会话所在分区");
+});
+
+test("save-tool v15: default partition stays ABSENT (pre-v15 records byte-identical)", async () => {
+  const saved = [];
+  const tool = createSaveTool({
+    saveRecord: async ({ record }) => {
+      saved.push(record);
+      return { written: 1, errors: [] };
+    },
+    // 默认区约定返回 null —— 记录上不应出现 partition 字段，保持与 v14 之前一致。
+    partition: () => null,
+  });
+  await tool.execute({ title: "T", body: "B" });
+  assert.equal(saved[0].partition, null, "默认区写 null，不写 \"default\"");
+});
+
+test("save-tool v15: no partition provider ⇒ null (unchanged pre-v15 behaviour)", async () => {
+  const saved = [];
+  const tool = createSaveTool({
+    saveRecord: async ({ record }) => {
+      saved.push(record);
+      return { written: 1, errors: [] };
+    },
+  });
+  await tool.execute({ title: "T", body: "B" });
+  assert.equal(saved[0].partition, null);
+});
+
+test("save-tool v15: a throwing provider must not lose the save (falls back to default)", async () => {
+  const saved = [];
+  const tool = createSaveTool({
+    saveRecord: async ({ record }) => {
+      saved.push(record);
+      return { written: 1, errors: [] };
+    },
+    partition: () => {
+      throw new Error("config file is corrupt");
+    },
+  });
+  const res = await tool.execute({ title: "T", body: "B" });
+  assert.equal(res.ok, true, "存储失败绝不能因为读分区失败而丢数据");
+  assert.equal(saved[0].partition, null, "退回默认区");
+});
+
+test("save-tool v15: blank/whitespace partition name is treated as default", async () => {
+  const saved = [];
+  const tool = createSaveTool({
+    saveRecord: async ({ record }) => {
+      saved.push(record);
+      return { written: 1, errors: [] };
+    },
+    partition: () => "   ",
+  });
+  await tool.execute({ title: "T", body: "B" });
+  assert.equal(saved[0].partition, null);
+});

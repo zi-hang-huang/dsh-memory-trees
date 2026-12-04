@@ -12,6 +12,7 @@
 import * as React from "react";
 import { MemoryView } from "./MemoryView.tsx";
 import { SettingsPage } from "./SettingsPage.tsx";
+import { registerPartitionPicker } from "./PartitionPicker.tsx";
 
 /** tab 类型身份（也是 body-seat 的 key）。命名空间化，避免与 dsh-context 撞名。 */
 const PANEL_ID = "dsh-memory";
@@ -98,11 +99,18 @@ export function registerMemoryPanel(ctx: any) {
  * 我们注册右侧栏 tab 只需要 `slots`（sidebarRightTabs 由 ctx.inject 运行时拉取）。
  */
 export const name = "dsh-memory";
-export const inject = ["slots"];
+// v14-b: `conversation` 是拦截发送的前提——未选区时通过
+// `ctx.conversation.blocks.set()` 把输入框置为 inert。不声明它，`ctx.conversation`
+// 就是 undefined，拦截会静默失效（用户仍能发消息），所以必须显式依赖。
+export const inject = ["slots", "conversation"];
 
 export function apply(ctx: any) {
   registerMemoryPanel(ctx);
   registerSettingsSection(ctx);
+  // v14 阶段3：输入框左侧的「记忆区」选择控件。
+  // 只在宿主声明了 `conversation.input.left` 槽位时出现；老 harness 无此槽位则静默跳过。
+  // 控件内部还会再判断一次 partitionsEnabled —— 分区没启用时它渲染 null。
+  registerPartitionPicker(ctx);
 }
 
 /**
