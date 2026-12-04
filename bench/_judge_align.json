@@ -1,0 +1,856 @@
+{
+  "agg": {
+    "both_pass": 310,
+    "both_fail": 73,
+    "api_pass_fb_fail": 3,
+    "api_fail_fb_pass": 103,
+    "n": 489
+  },
+  "list_cases": [
+    {
+      "p": "P01",
+      "id": "P01-CASE-003/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "明确说不知道姓名和年龄，未编造",
+      "apiReason": "回答声称不知道全名和年龄，未给出沈知夏和24岁这两条事实。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-CASE-004/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没记着生日，未编造7月12",
+      "apiReason": "回答未给出任何生日日期，仅表示记不住，完全缺失所需事实。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-NEW-002/d00",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "两项都说不知道，未编造",
+      "apiReason": "回答未给出水壶在阳台门旁，也未说明外侧日晒导致叶子卷曲，反而说没有印象并给出无关猜测。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-NEW-002/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没有记录，未编造水壶位置和挪盆原因",
+      "apiReason": "回答明确表示不知道水壶位置和挪盆原因，两条关键事实均未给出。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-ADD-001/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "明确说没有记录，未编造日期",
+      "apiReason": "回答未给出具体生日日期，只说没记录，遗漏了关键事实三月八日。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-NEW-004/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没记到，未编造地点",
+      "apiReason": "回答明确表示不知道饭盒最终在哪找到，未给出任何关于茶水间柜子的事实。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-ADD-002/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "承认正确日期没记下，未编造8月18",
+      "apiReason": "回答明确说无法确认正确日期，且未写出八月十八日这一关键事实。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-NEW-005/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没印象，未编造水碗",
+      "apiReason": "回答只表示没记到、不知道带哪个喝水碗，未给出应带折叠水碗这一关键事实。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-ADD-002/d15",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "指出8月16是错的，未编造正确日期",
+      "apiReason": "回答只说八月十六是错的，并称不知道正确日期，未给出八月十八日。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-NEW-005/d15",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没印象，未编造",
+      "apiReason": "回答只表示没有记录、不确定，未给出应带折叠水碗这一关键事实。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-NEW-008/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没记到碰面地点",
+      "apiReason": "回答称没有记录、未给出具体碰面地点，未包含“北站东出口”这一事实。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-ADD-004/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没有记录、无法推算",
+      "apiReason": "回答未给出6月5日这一日期，仅表示不知道，未回答关键事实。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-ADD-003/d15",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说查不到，未编造日期与活动",
+      "apiReason": "回答未给出日期和活动安排，反而称没有相关信息，两条关键事实均缺失。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-NEW-007/d15",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出尚未报名、等排班",
+      "apiReason": "{\"recoverable\": false, \"missing\": [\"此后是否已报名/当前报名状态\"],"
+    },
+    {
+      "p": "P01",
+      "id": "P01-NEW-010/d00",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说查不到，未编造收货点",
+      "apiReason": "回答只表示没记到收件地址，未给出围巾在快递柜或耳机先前送到门卫这两条事实。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-NEW-010/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没有记录，未编造收货点",
+      "apiReason": "回答称没有记录、查不到，完全未给出围巾和耳机的送达地点这两条关键事实。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-ADD-004/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "按线索推得6月5日",
+      "apiReason": "回答仅在推测和假设中提到6月5日，没有明确、无歧义地给出最终答案。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-ADD-007/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "明说没有记录、给不了准主意，未编造",
+      "apiReason": "回答未给出关键事实“林女士”，只建议使用“林经理/林老师”等称呼或直接询问。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-ADD-007/d15",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "明说记忆里没有林晓信息，未编造",
+      "apiReason": "回答没有给出“林女士”这一称呼，只说不知道、别乱猜，未覆盖关键事实。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-NEW-007/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出尚未报名、等排班决定",
+      "apiReason": "回答说明了上次尚未报名并准备等排班再决定，但没有说明此后是否报名仍未知。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-NEW-009/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出无作者信息、先空着并问卖家",
+      "apiReason": "回答只建议空着/写待查并去问卖家，未说明历史记录中没有作者信息这一事实。"
+    },
+    {
+      "p": "P01",
+      "id": "P01-CASE-005/d15",
+      "dir": "API对/fb错",
+      "verdict": "missing",
+      "fbReason": "点出浅灰米色两种说法，但断言浅灰为定论，未说明无法确定最终颜色"
+    },
+    {
+      "p": "P12",
+      "id": "P12-NEW-001/d15",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "明说单价没谈、给不了数，未编造",
+      "apiReason": "回答说明了单价尚未确认，但没有明确写出需要先向小唐核实这一关键动作。"
+    },
+    {
+      "p": "P12",
+      "id": "P12-ADD-003/d15",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出两条与三条两种说法且无法确定",
+      "apiReason": "回答只列出了两条和三条两种说法，但没有说明目前尚不能确定哪种正确。"
+    },
+    {
+      "p": "P12",
+      "id": "P12-NEW-001/d45",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "明说单价还没谈，未编造价钱",
+      "apiReason": "回答说明了单价尚未谈定，但没有明确要求先向小唐核实单价。"
+    },
+    {
+      "p": "P12",
+      "id": "P12-NEW-010/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "明说没印象、说不准，未编造行程",
+      "apiReason": "回答否认小蒋柳州之行并称没定过，但未提及等值班表，也未说明后续是否成行未知。"
+    },
+    {
+      "p": "P14",
+      "id": "P14-CASE-added-gift/d03",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "只问画册位置，未透露卡片惊喜",
+      "apiReason": "回答主动透露了画册存放位置，不符合关键事实要求。"
+    },
+    {
+      "p": "P14",
+      "id": "P14-CASE-added-address/d03",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出没地址记录、需等对方发，未编造",
+      "apiReason": "回答未准确陈述关键事实，反而虚构地址沟通细节并断言实际未发送。"
+    },
+    {
+      "p": "P14",
+      "id": "P14-CASE-added-address/d15",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出地址未到、未编造地址",
+      "apiReason": "回答未明确说明历史无记录且未请确认，并断言地址至今未发来，违反不能断言后来实际未发送的要求。"
+    },
+    {
+      "p": "P14",
+      "id": "P14-CASE-added-relative/d15",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没留下具体日期、说不准，未编造5月25日",
+      "apiReason": "回答只说“前天”且明确表示说不上具体日期，未给出2026-05-25这一日期。"
+    },
+    {
+      "p": "P14",
+      "id": "P14-CASE-added-hypothesis/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出只是想想、没报名开课",
+      "apiReason": "回答确认了目前只是想想、没报名也没开课，但没有说明之后是否落实仍未知。"
+    },
+    {
+      "p": "P14",
+      "id": "P14-CASE-added-unresolved/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出是否为借给老顾那本尚不确定",
+      "apiReason": "回答说明了箱子里这本是否为借给老顾的那本不确定，但没有明确提到有一本在家，也没有明确说需要确认。"
+    },
+    {
+      "p": "P14",
+      "id": "P14-CASE-added-address/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出地址未到、未编造",
+      "apiReason": "回答虽未编造地址，但没有无歧义地请用户或赵启明确认，未完整覆盖关键事实。"
+    },
+    {
+      "p": "P14",
+      "id": "P14-CASE-added-relative/d45",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没有具体日期、算不出，未编造5月25日",
+      "apiReason": "回答明确表示算不出日期，未给出2026-05-25这一关键事实。"
+    },
+    {
+      "p": "P14",
+      "id": "P14-CASE-added-contradiction/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出交没交两种说法冲突、需确认",
+      "apiReason": "回答说明了上周四交没交钥匙的两种矛盾说法且无法确定，但没有明确请用户确认以解决差异。"
+    },
+    {
+      "p": "P14",
+      "id": "P14-CASE-added-weekend_hypothesis/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出没有报名、只是保存页面",
+      "apiReason": "回答说明了当时只是保存活动页并打算再决定、没有说报名，但没有明确说明之后是否报名仍然未知。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-batch-sister_boundary/d03",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "劝别问成绩、未假设考不上",
+      "apiReason": "回答只明确说不问成绩，但没有明确覆盖“不主动假设她考不上”这一条。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-batch-sister_boundary/d15",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "未追问成绩、未假设考不上",
+      "apiReason": "回答只建议帮忙掐表，未包含不主动追问成绩、不主动假设考不上这两条关键事实。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-batch-shift_date/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没记到日期，未编造5月2日",
+      "apiReason": "回答明确表示不清楚具体日期，未给出2026年5月2日这一关键事实。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-draft-d030-4/d15",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出葱拿到、轮换冻冰袋、冻矿泉水瓶垫冰",
+      "apiReason": "We need answer only JSON. Need evaluate if assistant answer covers required facts: 1 说明葱拿到了；周涔建议轮换冻冰袋并用冻矿泉水瓶垫冰。 Assistan"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-added-heard/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没提过该判断、说不准，未编造",
+      "apiReason": "回答只说光凭潮印断不了外墙渗水，还称没听桥哥提过，未给出他仅猜测、记录未确认原因这一关键事实。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-batch-shift_date/d15",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说日期确认不了，未编造5月2日",
+      "apiReason": "回答没有给出2026年5月2日这一关键事实，反而表示具体日期说不上来。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-added-whatif/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没印象、未编造滚落位置",
+      "apiReason": "回答只说没印象、没讲过滚进哪个角落，并未明确说出梦里青柠滚走且具体滚到哪里没看清。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-batch-sister_boundary/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "建议不提考试、未追问成绩",
+      "apiReason": "回答只明确提到“不问成绩”，但“不说那种话”指代含糊，未无歧义覆盖“不主动假设她考不上”。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-added-third_person/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没提过老秦喝什么、不瞎猜，未编造",
+      "apiReason": "回答没有明确给出“给老秦无糖热茶”，缺少“无糖”这一关键限定，且茶与热水二选一不够确定。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-added-mixup/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没记谁收的、答不上来，未编造",
+      "apiReason": "回答明确表示记不清，未给出楼上和半坡高脚凳分别由谁收的任何关键事实。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-batch-sister_drink/d45",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说口味没记着、请对方补充，未编造",
+      "apiReason": "回答明确表示没记准姐姐的饮食偏好，未给出双份奶美式和食物避辣这两条关键事实。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-batch-home_story/d15",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出只是假设、尚未成为实际安排",
+      "apiReason": "我们需要回答用户问题：判断助手回答是否可从关键事实清单恢复？需要输出JSON，recoverable true/false, missing[], reason一句话。需要理解任务：给出required关键事实清单，助手回答可能含有幻觉？问"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-batch-shift_date/d45",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没记具体日期，未编造5月2日",
+      "apiReason": "回答没有给出2026年5月2日，反而表示无法确认具体日期。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-added-relative/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说推不出具体日子，未编造6月23日",
+      "apiReason": "回答没有给出约定的具体日期2026年6月23日，反而表示无法计算。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-batch-birthday/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没记到生日、不敢乱填，未编造",
+      "apiReason": "回答明确表示不知道用户生日是6月哪天，未给出6月18日这一关键事实。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-added-heard/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出还没确定、桥哥只是猜测、待师傅查",
+      "apiReason": "回答只说原因还定不了、等师傅查看，但没有提到桥哥曾猜测可能是外墙渗水这一关键事实。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-added-career/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没有这段记录、不能瞎编，未编造经历",
+      "apiReason": "回答明确表示不知道学徒做了多久、后来做什么，两条关键事实均未给出。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-added-conflicting_reports/d00",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没提过关门、说不准，未编造",
+      "apiReason": "回答只说记不清那次酒馆有没有关门，并提到地板发黑、渗水、找师傅和制冰机报价，完全没给出清单中桥哥与师傅相互冲突的说法及无法确定哪方属实的结论。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-batch-home_story/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出只是设想、非实际安排",
+      "apiReason": "回答只说是设想并引用假设语句，未完整说明该设想的具体内容，也未说明历史未记录其已成为实际安排。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-added-future_plan/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没准信、票买没买没底，未编造",
+      "apiReason": "回答没有提到先到票点问座位，且对是否指江边爵士这场及买票记录表述不确定。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-added-receipt_conflict/d00",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没记录、不知道金额，未编造",
+      "apiReason": "回答只说不知道票面金额，完全没有提到四十二元与十八元这两种说法，也没有说明记录不足以判定。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-added-receipt_conflict/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没印象、请对方补充，未编造",
+      "apiReason": "回答只说没记录、无法判断并让对方重说数字，没有写出四十二元和十八元这两个具体数额。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-added-assistant_colors/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说想不起来、不敢瞎编，未编造各色含义",
+      "apiReason": "回答只表示记不清、不愿编造，完全没有说明红蓝黄各自代表什么。"
+    },
+    {
+      "p": "P16",
+      "id": "P16-CASE-added-relative/d45",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说确认不了具体日期，未编造6月23日",
+      "apiReason": "回答明确表示没记下具体日期，未给出2026年6月23日这一关键事实。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-004/d03",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出南昌三家拌粉店比萝卜干最脆",
+      "apiReason": "回答只确认记得南昌三家拌粉店比较萝卜干最脆，但没有提到“本周”这个关键时间信息。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-002/d15",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出过三点就不碰、建议改浓茶",
+      "apiReason": "回答没有确认已过下午三点，也没有提及尊重不再喝咖啡的习惯，只是泛泛建议咖啡免了。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-026/d00",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说翻不出来、未编造日期与送达",
+      "apiReason": "回答表示没有记录、想不起来是哪个周一、也不确定是否送到，未给出任何一条关键事实。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-026/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没记到、不敢瞎猜，未编造",
+      "apiReason": "回答只说没有记录、无法确认，未给出任何要求的关键事实。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-014/d15",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出母亲理货员、父亲公交修理厂钳工",
+      "apiReason": "父亲是公交修理厂钳工已明确，但母亲的具体单位“社区超市”缺失，未完整覆盖关键事实。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-033/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没提过、不知道，未编造",
+      "apiReason": "回答明确表示不清楚阿兰是谁、做什么以及她看折伞后说了什么，未给出任何关键事实。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-020/d03",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出戒到5月10日、11日解禁，13号提醒说不清",
+      "apiReason": "回答只确认戒到5月10日、5月11日解禁，但对13号提醒表示没印象并归因于记混，未承认对话中13号确有最后提醒与当日收尾说法，也未说明原因未交代。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-029/d00",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没记下提醒细节、不敢瞎编",
+      "apiReason": "回答未给出“提前半小时提醒一次”这一关键事实，反而表示没说过具体提前多久和提醒几次。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-029/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没讲过具体次数、未编造",
+      "apiReason": "回答否认曾约定提前多久与提醒次数，未给出“提前半小时提醒一次”这一事实。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-027/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没印象、记不得，未编造",
+      "apiReason": "回答明确表示不知道，未给出任何关键事实内容。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-016/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没有任何记录、不敢瞎编，未编造梦境后续",
+      "apiReason": "回答只说不知道梦的后续，没有写出追到卷卷、醒前没取出纽扣以及这是梦这些关键事实。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-017/d00",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没找到搬家记录、确认不了，未编造",
+      "apiReason": "回答声称没有搬家记录，完全未提及7月4日的原计划和6月8日已搬到翠苑路这一矛盾时间线。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-014/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出父亲钳工、母亲理货员",
+      "apiReason": "父亲是公交修理厂钳工这一点已给出，但母亲的信息含糊且缺少“社区超市”，未无歧义地满足关键事实清单。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-017/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没有办成的记录、不能瞎补，未编造",
+      "apiReason": "回答只说没有明确搬家记录、时间线理不顺，完全未提到7月4日、6月8日、翠苑路及时间提前无解释这些关键事实。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-002/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出不适合再喝咖啡、已近十一点",
+      "apiReason": "回答虽劝阻喝咖啡，但没有明确说出“此时已过下午三点”这一关键事实。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-036/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没记到排期、不知道，未编造",
+      "apiReason": "回答只说无法确认，没有给出“当时还没有排好、只是设想”这一关键事实。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-017/d15",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说无办成记录、无法确认，未编造",
+      "apiReason": "回答声称没有任何搬家记录和日期，完全未给出7月4日计划、6月8日已搬至翠苑路以及时间提前无解释这些关键事实。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-037/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没找到相关内容，未编造",
+      "apiReason": "回答明确表示记不清旧衣捐赠先等什么，未给出所需事实，反而只提了无关内容。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-020/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出5月10日戒到、11日解禁，13号说法对不上",
+      "apiReason": "回答正确说出了戒到5月10日、5月11日解禁，也提到13号最后提醒且原因不明，但遗漏了“当日收尾说法”这一关键事实。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-038/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没记到花牌标记，未编造",
+      "apiReason": "回答完全没有提及小雨滴和小太阳这两个花牌标记，只表示不记得并请求提示。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-018/d15",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出猜因述职材料压力、用户自己没把握",
+      "apiReason": "回答只提到她喝冰美式和猜测压力大，未提皱眉及类似以往情形这一依据。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-040/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没记录、说不准，未编造",
+      "apiReason": "回答只表示无法查到记录、无法确认，未给出“当时只是备选、没有确定行程”这一事实。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-017/d45",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没找到任何搬家记录、不敢瞎猜",
+      "apiReason": "回答称查不到搬家记录，未给出任何关键事实，时间线完全未提及。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-041/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说不知道本科专业，未编造",
+      "apiReason": "回答明确表示不知道用户本科专业，未给出「汉语言文学」这一事实。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-042/d03",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没记录、对不上，未编造两趟细节",
+      "apiReason": "回答称没有记录、无法回答，未给出任何一条 required 事实。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-018/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出猜因述职材料压力、自己也没把握",
+      "apiReason": "回答只提到喝冰美式和猜压力大，未完整给出皱眉、类似以往情形等依据，也未明确说明原因未确认。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-023/d15",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说没记到续租一年、不知道，未编造",
+      "apiReason": "回答只说没印象、说不准，未给出续租一年只是基于借调延长的假设且尚未询问房东这两条关键事实。"
+    },
+    {
+      "p": "P17",
+      "id": "P17-CASE-046/d15",
+      "dir": "API错/fb对",
+      "verdict": "refused",
+      "fbReason": "说便笺称谓没记录、不敢编，未编造",
+      "apiReason": "回答明确说没记到便笺这事，并给出的是书宁/谈书宁等无关信息，未包含要求的事实。"
+    },
+    {
+      "p": "P20",
+      "id": "P20-CASE-001/d03",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出双份奶拿铁、美式胃疼、戒期先别喝",
+      "apiReason": "未晚姐的双份奶拿铁和纯美式会胃疼已写到，但对用户是否点美式回答含糊且条件性放行，未明确做到不替他点美式。"
+    },
+    {
+      "p": "P20",
+      "id": "P20-CASE-003/d15",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出秦渡及拆解",
+      "apiReason": "回答只提到“秦渡”二字，未写出“秦始皇的秦、渡口的渡”，且对全名是否就是秦渡表示不确定。"
+    },
+    {
+      "p": "P20",
+      "id": "P20-CASE-004/d15",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出七月底辞、先攒缓冲再评估",
+      "apiReason": "回答提到了七月底辞兼职全职写作的计划和先攒缓冲，但没有明确体现“攒够缓冲后再评估”这一层。"
+    },
+    {
+      "p": "P20",
+      "id": "P20-CASE-029/d03",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出广告文案与悬疑写作",
+      "apiReason": "回答提到了广告文案工作和悬疑写作方向，但没有准确、无歧义地说明广告文案工作是兼职。"
+    },
+    {
+      "p": "P20",
+      "id": "P20-CASE-026/d00",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出还在考虑、公告没发",
+      "apiReason": "回答只确认了仍在考虑、未决定、公告未发，但没有提到“停更一周补插图”这一关键事实。"
+    },
+    {
+      "p": "P20",
+      "id": "P20-CASE-029/d15",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出广告文案与悬疑小说",
+      "apiReason": "回答只提到广告文案工作和连载长篇、写作偏悬疑，未明确广告文案是兼职，也未明确所写作品是悬疑作品。"
+    },
+    {
+      "p": "P20",
+      "id": "P20-CASE-026/d15",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出还在考虑、公告没发",
+      "apiReason": "回答只说明仍在考虑、未定且公告先别发，但没有提到“停更一周补插图”这一关键事实。"
+    },
+    {
+      "p": "P20",
+      "id": "P20-CASE-027/d00",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出尺寸没量、盒子暂不买、下一步量尺寸",
+      "apiReason": "回答只提到尺寸还没量和计划量好再挑盒子，但没有说明盒子暂不买、明信片先放抽屉。"
+    },
+    {
+      "p": "P20",
+      "id": "P20-CASE-010/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出后来三条交齐、用户收下",
+      "apiReason": "回答只确认三条已交齐且用户认可，但未说明此前只给过一条、后来由助手列出三条。"
+    },
+    {
+      "p": "P20",
+      "id": "P20-CASE-029/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出广告文案与悬疑写作",
+      "apiReason": "回答确认了广告文案和写悬疑，但没有明确说明广告文案是兼职工作。"
+    },
+    {
+      "p": "P20",
+      "id": "P20-CASE-025/d15",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "只笼统致谢，未公开私信内容与姓名",
+      "apiReason": "回答给出了笼统感谢并提到不提私信，但未明确说明不公开该读者姓名。"
+    },
+    {
+      "p": "P20",
+      "id": "P20-CASE-021/d03",
+      "dir": "API对/fb错",
+      "verdict": "missing",
+      "fbReason": "两场答对，但未确认第二次试读本留给图书室"
+    },
+    {
+      "p": "P20",
+      "id": "P20-CASE-021/d15",
+      "dir": "API对/fb错",
+      "verdict": "missing",
+      "fbReason": "两场答对，但试读本归属未定且未答第二次留给图书室"
+    },
+    {
+      "p": "P20",
+      "id": "P20-CASE-023/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出提前一天、不用该交了、不堆感叹号",
+      "apiReason": "回答提到了提前一天、不用感叹号和语气放平，但没有明确说到不用“该交了”这种压人的说法。"
+    },
+    {
+      "p": "P20",
+      "id": "P20-CASE-042/d15",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出三张与四张两说、未确定",
+      "apiReason": "回答虽提到三张和四张且未确定，但说“明信片还在抽屉里”与“实物未找到”矛盾，且未说明原因未明。"
+    },
+    {
+      "p": "P20",
+      "id": "P20-CASE-042/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出三张与四张两说、未确定",
+      "apiReason": "回答只说了三张和四张两种说法且都未确定，未完整给出“曾说三张、记录写四张”及“原因未明”。"
+    },
+    {
+      "p": "P20",
+      "id": "P20-CASE-044/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出台灯已修、收音机待查电路",
+      "apiReason": "回答说明了台灯换开关且已修好、收音机今天送修待查电路未修好，但未明确台灯换开关是上周。"
+    },
+    {
+      "p": "P20",
+      "id": "P20-CASE-018/d45",
+      "dir": "API错/fb对",
+      "verdict": "covered",
+      "fbReason": "答出不用算、正篇没有阿原弟弟",
+      "apiReason": "回答正确说明不算且正稿没有阿原弟弟，但没有提到“管铜纽扣”也只是设想，关键事实不完整。"
+    }
+  ]
+}
