@@ -352,7 +352,7 @@ test("filterEventsToRows drops seq-less and reasoning-only documents", () => {
   assert.deepEqual(rows.map((r) => r.seq), [5]);
 });
 
-test("defaults keep the recall block within the plan's <=1200 token zone", () => {
-  assert.ok(RECALL_DEFAULTS.budget <= 1200, "a bigger block would undo the fold that saved the space");
+test("defaults keep the recall block within the raised <=2500 token zone", () => {
+  assert.ok(RECALL_DEFAULTS.budget <= 2500, "a bigger block would undo the fold that saved the space");
   assert.equal(RECALL_DEFAULTS.enabled, true);
 });

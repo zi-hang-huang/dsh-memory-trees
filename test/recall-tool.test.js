@@ -24,8 +24,8 @@ const STORE = [
 test("RECALL_DEFAULTS are frozen and conservative", () => {
   assert.ok(Object.isFrozen(RECALL_DEFAULTS));
   assert.equal(RECALL_DEFAULTS.recallEnabled, true);
-  assert.equal(RECALL_DEFAULTS.recallBudget, 1200, "plan D12: recall zone <= 1200 tok");
-  assert.equal(RECALL_DEFAULTS.recallTopK, 5);
+  assert.equal(RECALL_DEFAULTS.recallBudget, 2500, "raised from the plan D12 baseline of 1200 to fit more CJK excerpts");
+  assert.equal(RECALL_DEFAULTS.recallTopK, 8);
   assert.equal(RECALL_DEFAULTS.recallMaxExtra, 2, "one-hop expansion, capped");
 });
 

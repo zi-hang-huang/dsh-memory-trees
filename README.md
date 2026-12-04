@@ -104,7 +104,7 @@ dsh plugin --profile <你的 profile> add D:\path\to\dsh-memory
 | `embeddingMaxNewPerCall` | 256 | 每轮最多新编码多少条（增量预热，避免卡顿） |
 | `selfEnabled` | `true` | 是否发布 `memory:self` |
 | `ltmEnabled` | `true` | 是否启用长期记忆（晋升 + 召回） |
-| `ltmMaxNodes` / `ltmMaxTokens` | 500 / 200000 | 长期记忆的节点与 token 上限 |
+| `ltmMaxNodes` / `ltmMaxTokens` | 5000 / 700000 | 长期记忆的节点与 token 上限。**超限不报错、不丢数据，而是把最不重要的记录归档挤出活跃区**——详见下方「超限会怎样」。 |
 | `workEnabled` | `true` | 是否把同一工作的几条记忆归组（≥2 条自动生成"枢轴"） |
 | `saveEnabled` | `true` | 是否暴露 `memory_save` 工具 |
 | `ltmTitleEnabled` | `false` | 晋升新记录时让模型拟 ≤40 字短标题；也是 LTM 页「整理旧记录标题」按钮的开关 |
@@ -120,6 +120,15 @@ dsh plugin --profile <你的 profile> add D:\path\to\dsh-memory
 | `verbose` | `false` | 把每次折叠决策写进插件日志 |
 
 `retainTokens` 低于 1000 会**拒绝启动**：窗口比一次自我认知提交（约 250 tok）还小的话，每步都会折掉整段历史再重发一遍人格，看起来像抖动，实际是每步付一次全量重编码。
+
+### 超限会怎样（`ltmMaxNodes` / `ltmMaxTokens`）
+
+写满上限**不报错、不丢数据**。每次 `mergeLtm`（晋升合并）之后有一个淘汰 pass：只要活跃条数 > `ltmMaxNodes` **或** 活跃 token > `ltmMaxTokens`（任一超线即触发），就从**最不重要的**记录开始打上 `archived = true`，移出活跃区，直到两个指标都回到线下。
+
+- **淘汰顺序是确定的**：按 `weight` 升序 → `born`（创建时间）升序 → `id` 兜底排序。同样的库每次淘汰结果一致——`weight` 最低、最老的先出局，不是随机删。
+- **归档 ≠ 删除**：被淘汰的记录保留在 `records` 里，只是 `archived = true`，作为审计痕迹留着，不再占预算、不再进召回。
+- **`pinned` / `frozen` 免疫淘汰**：这两类记录永不被动。极端情况下活跃集全是 `pinned`/`frozen` 时，淘汰会**停止**，库合法地停在超过上限的状态，而不是强行删保护记录。代价是——被 `frozen` 的错记录从此改不掉也删不掉，只能手动解冻（`undoAutoFreeze` 的取舍见上表）。
+- **被作废的旧值不占预算**：`supersededAt` 非空的墓碑记录不算 token/条数，只统计真正的活知识。所以「改口覆盖」不会因为旧版本堆积而提前触发淘汰。
 
 ## 召回是怎么实现的（以及它做不到什么）
 
