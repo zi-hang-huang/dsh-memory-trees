@@ -2,7 +2,7 @@
 
 本文件记录 dsh-memory 的功能变更与修复。格式参考 Keep a Changelog，日期为本地时间。
 
-## [Unreleased]
+## [1.0.0] - 2026-12-04
 
 ### Changed — 「整理全部记忆」改成一次点完（v17）
 

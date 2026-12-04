@@ -1,6 +1,6 @@
 {
   "name": "dsh-memory",
-  "version": "0.4.0",
+  "version": "1.0.0",
   "description": "DeepSeek Harness 记忆架构：短期记忆 / 长期记忆 / 自我认知三棵记忆树，以 surface 折叠驱动上下文。",
   "type": "module",
   "main": "lib/index.js",
@@ -19,7 +19,7 @@
   },
   "files": [
     "cordis.patch.yml",
-    "lib/"
+    "lib/*.js"
   ],
   "dsh": {
     "bundle": {
